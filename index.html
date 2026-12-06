@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="xuan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>观草 GuanCao · 东方节气食养与「体质寒热 × 养生茶配伍」互动罗盘</title>
+  <meta
+    name="description"
+    content="观草 (GuanCao) — 零依赖开源药食同源养生茶配伍、四气五味升降、三焦寒热模拟与二十四节气食养互动罗盘。直观揭秘黄芪苹果水为何越喝越上火，一键智能反佐配平。"
+  />
+  <meta name="theme-color" content="#f6f0e2" />
+
+  <!-- OpenGraph & Social Preview (2x Retina 2880x1800) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="观草 GuanCao · Herbal Tea Compass" />
+  <meta property="og:title" content="观草 GuanCao · 东方节气食养与「体质寒热 × 养生茶配伍」互动罗盘" />
+  <meta
+    property="og:description"
+    content="Interactive Oriental Botanical Tea Pairing, Four-Qi Thermal Balance, Three-Jiao Simulator & 24-Solar-Term Apothecary Compass. Zero external runtime dependencies."
+  />
+  <meta property="og:url" content="https://aicuc.github.io/herbal-tea-compass/" />
+  <meta property="og:image" content="https://aicuc.github.io/herbal-tea-compass/assets/preview.png" />
+  <meta property="og:image:width" content="2880" />
+  <meta property="og:image:height" content="1800" />
+  <meta property="og:image:alt" content="GuanCao Oriental Botanical Tea Pairing & Thermal Balance Compass Preview" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="观草 GuanCao · Oriental Botanical Tea Pairing & Thermal Balance Compass" />
+  <meta
+    name="twitter:description"
+    content="Why do viral herbal teas cause sore throats & breakouts in night-owls? Simulate Four-Qi, Three-Jiao & 1-click counterweights on a celestial Xuan-paper compass."
+  />
+  <meta name="twitter:image" content="https://aicuc.github.io/herbal-tea-compass/assets/preview.png" />
+
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c0392b'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23f6f0e2' stroke-width='2.2'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%23fff8ec' font-family='serif' font-weight='bold'%3E草%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <!-- Subtle SVG Botanical Line-Art Watermark -->
+  <svg class="botanical-watermark" aria-hidden="true" viewBox="0 0 240 240" fill="none">
+    <path d="M25 215 C65 160, 115 110, 205 30" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M90 145 C75 112, 92 84, 124 80 C118 112, 106 134, 90 145 Z" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M126 112 C154 106, 178 122, 184 150 C154 148, 136 132, 126 112 Z" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M150 82 C138 56, 150 34, 178 28 C174 56, 164 72, 150 82 Z" stroke="currentColor" stroke-width="1.2"/>
+  </svg>
+
+  <!-- Top Apothecary Scroll Bar -->
+  <header class="topbar">
+    <div class="brand-cluster">
+      <div class="chop-seal" id="brandSeal" aria-hidden="true">本草<br/>合方</div>
+      <div class="brand-titles">
+        <div class="brand-heading-row">
+          <h1 id="brandTitle">观草 · 节气食养与养生茶配伍罗盘</h1>
+          <span class="version-pill">v1.1.0</span>
+        </div>
+        <p id="brandSubtitle">GuanCao — Oriental Botanical Tea Pairing, Thermal Balance &amp; 24-Solar-Term Compass</p>
+      </div>
+    </div>
+
+    <div class="toolbar-actions" role="toolbar" aria-label="Apothecary Controls">
+      <button type="button" class="tool-btn accent-celadon" id="quickCheckBtn">🩺 30秒体质自测</button>
+      <button type="button" class="tool-btn" id="quizToggleBtn">🍵 辨证配茶盲测</button>
+      <button type="button" class="tool-btn" id="exportScrollBtn">📜 导出宣纸茶方笺</button>
+      <button type="button" class="tool-btn" id="shareBrewBtn">🔗 分享茶方链接</button>
+      <button type="button" class="tool-btn" id="themeToggleBtn" aria-label="Switch Theme">🌙 夜读煎茶</button>
+      <button type="button" class="tool-btn lang-btn" id="langToggleBtn" aria-label="Switch Language">🌐 EN</button>
+      <button type="button" class="tool-btn accent-amber" id="contributeBtn">➕ 贡献茶方/本草</button>
+      <a
+        class="tool-btn star-link"
+        id="starRepoLink"
+        href="https://github.com/aicuc/herbal-tea-compass"
+        target="_blank"
+        rel="noopener"
+      >⭐ Star</a>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Zero-Outer-Scroll Stage -->
+  <main class="workspace">
+    <!-- LEFT COLUMN: 9+1 Constitution Lens + 12 Presets + 64 Botanicals Cabinet -->
+    <aside class="panel left-cabinet" aria-label="Botanical Apothecary Cabinet">
+      <section class="cabinet-block constitution-block">
+        <div class="section-head">
+          <h2 id="cabinetTitle">一 · 体质底色透镜（9 + 1 辨证）</h2>
+          <button type="button" class="mini-link-btn" id="inlineQuickCheckBtn">舌象快测 →</button>
+        </div>
+        <p class="section-sub" id="cabinetSub">选定体质底色，罗盘内景三焦即刻显影寒热虚实</p>
+        <div class="constitution-grid" id="constitutionGrid" role="radiogroup" aria-label="Constitutions"></div>
+      </section>
+
+      <section class="cabinet-block presets-block">
+        <div class="section-head">
+          <h2 id="presetsTitle">二 · 十二网红与古法茶方对比</h2>
+          <span class="count-badge" id="presetCountBadge">12 方</span>
+        </div>
+        <div class="preset-strip" id="presetStrip"></div>
+      </section>
+
+      <section class="cabinet-block drawer-block">
+        <div class="section-head">
+          <h2 id="drawerTitle">三 · 药食同源百草药屉</h2>
+          <span class="count-badge" id="herbCountBadge">64 味</span>
+        </div>
+        <div class="drawer-controls">
+          <input
+            type="search"
+            id="herbSearchInput"
+            class="search-input"
+            placeholder="搜本草 / 英文 / 性味 / 症状（如：麦冬、熬夜、祛湿）…"
+            autocomplete="off"
+          />
+          <div class="filter-tabs" id="herbFilterTabs" role="tablist"></div>
+        </div>
+        <div class="herb-drawer-list" id="herbDrawerList"></div>
+      </section>
+    </aside>
+
+    <!-- CENTER COLUMN: Celestial 24-Solar-Term / Five-Flavors / Three-Jiao Compass + Active Brewing Pot -->
+    <section class="panel center-stage" aria-label="Celestial Alchemy Compass">
+      <div class="solar-banner" id="solarBanner">
+        <div class="solar-banner-main">
+          <span class="solar-seal" id="solarTermSeal">大雪</span>
+          <div class="solar-copy">
+            <div class="solar-title-line">
+              <strong id="solarTermHeading">当令节气 · 大雪 Daxue</strong>
+              <span class="solar-climate-pill" id="solarClimatePill">仲冬严寒 · 进补最易郁火上冲</span>
+              <button type="button" class="mini-link-btn" id="resetSolarBtn" hidden>回到今日</button>
+            </div>
+            <p id="solarTipText">大雪进补黄金期，现代人久坐熬夜多属「上热下寒」，喝黄芪红枣茶务必佐麦冬陈皮！</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="compass-viewport">
+        <canvas id="compassCanvas" aria-label="Interactive Four-Qi Five-Flavors Three-Jiao Compass"></canvas>
+      </div>
+
+      <p class="compass-hint" id="compassHint">点击外圈二十四节气可切换时令 · 悬停本草节点查看升降气机</p>
+
+      <!-- Active Brewing Vessel Dock (1 to 6 botanicals + 3g/5g/10g/15g steppers) -->
+      <div class="vessel-dock" id="vesselDock">
+        <div class="vessel-head">
+          <div class="vessel-title-wrap">
+            <span class="soup-cup" id="soupSwatch" title="Brewed Tea Soup Color"></span>
+            <h3 id="vesselTitle">当前煎茶席 · 投壶克重微调（1–6 味）</h3>
+          </div>
+          <div class="vessel-meta">
+            <span id="totalWeightBadge">总克重 43g</span>
+            <button type="button" class="mini-danger-btn" id="clearPotBtn">清空茶壶</button>
+          </div>
+        </div>
+        <div class="vessel-items" id="vesselItems"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Pairing Diagnosis, 1-Click Rebalance, Safety Engine & GuanXue Acupoint Synergy -->
+    <aside class="panel right-dossier" aria-label="Pairing Diagnosis and Acupoint Synergy">
+      <div class="dossier-scroll">
+        <div class="section-head">
+          <h2 id="dossierTitle">辨证合方笺 · 三焦寒热与反佐诊断</h2>
+          <span class="harmony-pill" id="harmonyPill">契合度 38 / 100</span>
+        </div>
+
+        <!-- Primary Diagnosis & 1-Click Smart Rebalance Card -->
+        <article class="diagnosis-card" id="diagnosisCard" data-status="fire-trap">
+          <div class="diagnosis-header">
+            <h3 id="diagnosisHeadline">🔥 上焦郁火预警 · 虚不受补</h3>
+          </div>
+          <p class="diagnosis-body" id="diagnosisBody"></p>
+          <p class="preset-story-note" id="presetStoryNote" hidden></p>
+
+          <button type="button" class="rebalance-cta" id="rebalanceBtn">
+            ⚖️ 一键配平改良
+          </button>
+          <p class="rebalance-sub" id="rebalanceReason"></p>
+        </article>
+
+        <!-- 4-Axis Physics Readout Grid -->
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <span class="metric-label" id="lblFourQi">四气寒热</span>
+            <strong class="metric-value" id="valFourQi">+2.2 微温</strong>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label" id="lblMoistDry">润燥化湿</span>
+            <strong class="metric-value" id="valMoistDry">-0.6 微润</strong>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label" id="lblLiftSink">升降浮沉</span>
+            <strong class="metric-value" id="valLiftSink">+0.42 升浮</strong>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label" id="lblPivot">中焦枢机</span>
+            <strong class="metric-value" id="valPivot">壅滞待通</strong>
+          </div>
+        </div>
+
+        <!-- Personal Physiological Safety Toggles -->
+        <section class="dossier-section">
+          <div class="sub-head">
+            <h4 id="physioTitle">特殊生理状态安全筛查</h4>
+            <button type="button" class="mini-link-btn" id="demoShibafanBtn" title="Test 18-Incompatibilities">🧪 测十八反</button>
+          </div>
+          <div class="physio-flags">
+            <label class="flag-chip">
+              <input type="checkbox" id="flagFever" />
+              <span id="lblFlagFever">😷 正处感冒发烧咽剧痛</span>
+            </label>
+            <label class="flag-chip">
+              <input type="checkbox" id="flagPregnant" />
+              <span id="lblFlagPregnant">🤰 孕期 / 备孕</span>
+            </label>
+            <label class="flag-chip">
+              <input type="checkbox" id="flagSugar" />
+              <span id="lblFlagSugar">🩸 控糖 / 高血糖</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Classical Safety & Contraindication Alerts -->
+        <section class="dossier-section">
+          <h4 id="safetySectionTitle">配伍红线与安全提示（十八反 · 十九畏 · 剂量）</h4>
+          <div class="safety-list" id="safetyList"></div>
+        </section>
+
+        <!-- Brewing Guide -->
+        <section class="dossier-section">
+          <h4 id="brewingSectionTitle">煎煮火候与体质法度</h4>
+          <div class="brewing-box">
+            <p id="brewingGuideText"></p>
+            <p class="constitution-principle" id="constitutionPrincipleText"></p>
+          </div>
+        </section>
+
+        <!-- Sister Project GuanXue (3d-acupoint-atlas) Integration -->
+        <section class="dossier-section">
+          <div class="sub-head">
+            <h4 id="acupointSectionTitle">姐妹项目「观穴」经穴同调推荐</h4>
+            <a
+              href="https://aicuc.github.io/3d-acupoint-atlas/"
+              target="_blank"
+              rel="noopener"
+              class="mini-link-btn"
+            >观穴主站 ↗</a>
+          </div>
+          <div class="acupoint-cards" id="acupointCards"></div>
+        </section>
+
+        <p class="disclaimer-foot" id="disclaimerFoot">
+          食养科普声明：本工具聚焦《中国药典》药食同源目录与传统茶饮配伍文化可视化，不替代执业中医师面诊与疾病处方。
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="appToast" role="status" aria-live="polite" hidden></div>
+
+  <!-- MODAL 1: 30-Second Quick Tongue & Symptom Constitution Check -->
+  <div class="modal-backdrop" id="constitutionModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="quickModalTitle">
+      <div class="modal-header">
+        <h3 id="quickModalTitle">🩺 30 秒舌象与体感底色快测</h3>
+        <button type="button" class="modal-close" data-close-modal="constitutionModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="quickCheckBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Interactive Blind-Test Case Quiz (#quizToggleBtn) -->
+  <div class="modal-backdrop" id="quizModal" hidden>
+    <div class="modal-dialog modal-wide" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
+      <div class="modal-header">
+        <h3 id="quizModalTitle">🍵 辨证配茶盲测 · 真实翻车案例实战</h3>
+        <button type="button" class="modal-close" data-close-modal="quizModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="quizModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Zero-Code Contributor Wizard (Star & Fork Builder) -->
+  <div class="modal-backdrop" id="contributeModal" hidden>
+    <div class="modal-dialog modal-wide" role="dialog" aria-modal="true" aria-labelledby="contributeModalTitle">
+      <div class="modal-header">
+        <h3 id="contributeModalTitle">➕ 零代码贡献茶方 / 本草向导（Star &amp; Fork 共建）</h3>
+        <button type="button" class="modal-close" data-close-modal="contributeModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="contributeModalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

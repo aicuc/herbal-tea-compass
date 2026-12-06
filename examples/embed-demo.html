@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>&lt;herbal-tea-compass&gt; Web Component Embed Demo · 观草组件嵌入示例</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      background: #efe6d4;
+      color: #22302a;
+      font-family: "Songti SC", "STSong", "PingFang SC", Georgia, serif;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 24px; }
+    a { color: #287271; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    pre {
+      background: #1c1814;
+      color: #efe6d5;
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>🧩 <code>&lt;herbal-tea-compass&gt;</code> 零依赖嵌入示例 (Embed Demo)</h1>
+        <p style="margin:6px 0 0;color:#5b685f;">一行标签即可嵌入任何博客、文档站、React、Vue 或原生网页 · Zero external runtime dependencies</p>
+      </div>
+      <a href="../index.html">← 返回「观草」完整交互主站</a>
+    </header>
+
+    <div class="grid">
+      <div>
+        <h3 style="margin:0 0 10px;">1. 宣纸日读模式（对比网红易上火方 + 一键配平）</h3>
+        <herbal-tea-compass
+          constitution="upper-heat-lower-cold"
+          pot="huangqi:10,hongzao:10,guiyuan:8,pingguo:15"
+          theme="xuan"
+          lang="zh"
+          style="height: 480px;">
+        </herbal-tea-compass>
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 10px;">2. Night Lantern English Mode (`theme="night" lang="en"`)</h3>
+        <herbal-tea-compass
+          constitution="upper-heat-lower-cold"
+          preset="cinnamon-ophiopogon-fire-return"
+          theme="night"
+          lang="en"
+          style="height: 480px;">
+        </herbal-tea-compass>
+      </div>
+    </div>
+
+    <h3>快速接入代码 · Quick Snippet</h3>
+    <pre><code>&lt;script type="module" src="https://aicuc.github.io/herbal-tea-compass/src/lib/herbal-tea-compass.js"&gt;&lt;/script&gt;
+
+&lt;herbal-tea-compass
+  constitution="upper-heat-lower-cold"
+  pot="huangqi:10,hongzao:10,guiyuan:8,pingguo:15"
+  theme="xuan"
+  lang="zh"
+  style="width: 100%; height: 480px;"&gt;
+&lt;/herbal-tea-compass&gt;</code></pre>
+  </div>
+
+  <script type="module" src="../src/lib/herbal-tea-compass.js"></script>
+</body>
+</html>

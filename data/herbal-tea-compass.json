@@ -1,0 +1,5089 @@
+{
+  "schemaVersion": "1.1.0",
+  "project": "guancao-herbal-tea-compass",
+  "titleZh": "观草 · 东方节气食养与体质寒热养生茶配伍互动罗盘",
+  "titleEn": "GuanCao — Interactive Oriental Botanical Tea Pairing, Thermal Balance & 24-Solar-Term Apothecary Compass",
+  "repository": "https://github.com/aicuc/herbal-tea-compass",
+  "liveDemo": "https://aicuc.github.io/herbal-tea-compass/",
+  "sisterAcupointAtlas": "https://aicuc.github.io/3d-acupoint-atlas/",
+  "counts": {
+    "botanicals": 64,
+    "constitutions": 10,
+    "presets": 12,
+    "solarTerms": 24,
+    "classicalPairRules": 5,
+    "quizzes": 4
+  },
+  "categories": [
+    {
+      "id": "all",
+      "zh": "全部百草",
+      "en": "All Botanicals"
+    },
+    {
+      "id": "qi-tonic",
+      "zh": "补气健脾",
+      "en": "Qi & Spleen"
+    },
+    {
+      "id": "yin-moist",
+      "zh": "滋阴润燥",
+      "en": "Yin & Moistening"
+    },
+    {
+      "id": "qi-pivot",
+      "zh": "理气枢机",
+      "en": "Qi Pivot & Flow"
+    },
+    {
+      "id": "damp-drain",
+      "zh": "祛湿利水",
+      "en": "Damp-Draining"
+    },
+    {
+      "id": "clear-heat",
+      "zh": "清热降火",
+      "en": "Heat-Clearing"
+    },
+    {
+      "id": "warm-yang",
+      "zh": "温阳散寒",
+      "en": "Yang-Warming"
+    },
+    {
+      "id": "blood-calm",
+      "zh": "养血安神",
+      "en": "Blood & Sleep"
+    },
+    {
+      "id": "fruit-grain",
+      "zh": "果谷食养",
+      "en": "Fruits & Grains"
+    }
+  ],
+  "constitutions": [
+    {
+      "id": "upper-heat-lower-cold",
+      "zh": "上热下寒质",
+      "shortZh": "上热下寒",
+      "en": "Upper-Heat & Lower-Cold",
+      "badgeZh": "🔥❄️ 现代熬夜头号痛点",
+      "badgeEn": "🔥❄️ #1 Night-Owl Pattern",
+      "prevalenceNote": {
+        "zh": "久坐熬夜刷手机、吹空调喝冰饮人群最常见：头面咽喉虚火飘浮，中焦脾胃枢机淤堵，下焦腰腹双脚冰凉。",
+        "en": "Classic modern night-owl & desk-worker pattern: floating heat in face/throat/acne trapped above a sluggish Middle Jiao and icy belly/feet."
+      },
+      "tongueSign": {
+        "zh": "舌尖边偏红或起刺，舌中苔厚微腻，舌根偏淡白",
+        "en": "Reddish tongue tip/edges, slightly thick middle coating, pale root"
+      },
+      "symptoms": {
+        "zh": [
+          "反复长痘口腔溃疡咽干",
+          "肚子怕冷或吃凉易泻",
+          "手脚冰凉入睡难",
+          "一喝黄芪红枣桂圆就上火"
+        ],
+        "en": [
+          "Acne, dry throat, mouth ulcers",
+          "Cold belly & loose stools from iced drinks",
+          "Cold hands & feet with light sleep",
+          "Instant flare-up from viral Astragalus/Longan teas"
+        ]
+      },
+      "baselineJiao": {
+        "upper": 2.25,
+        "middle": -0.85,
+        "lower": -2.35
+      },
+      "dampness": 1.2,
+      "yinDeficit": 1.4,
+      "stagnation": 1.5,
+      "idealQiRange": [
+        -0.9,
+        1.1
+      ],
+      "idealMoistRange": [
+        -1.8,
+        1.2
+      ],
+      "needsPivot": true,
+      "pairingPrinciple": {
+        "zh": "清上 · 畅中 · 温下（忌纯温升腻补，宜陈皮/佛手通中焦，麦冬/乌梅敛上火，五指毛桃或微佐肉桂引火归元）",
+        "en": "Cool Upper · Unblock Middle · Gently Anchor Lower (avoid pure warm-lifting tonics; pair Ophiopogon/Plum with Tangerine Peel pivot)"
+      },
+      "acupoints": [
+        {
+          "code": "KI1",
+          "zh": "涌泉穴",
+          "en": "Yongquan (KI1)",
+          "roleZh": "引上焦浮游虚火下行温足底",
+          "roleEn": "Guides floating Upper-Jiao fire down to warm icy soles"
+        },
+        {
+          "code": "CV12",
+          "zh": "中脘穴",
+          "en": "Zhongwan (CV12)",
+          "roleZh": "斡旋中焦脾胃升降枢机",
+          "roleEn": "Unblocks the Middle-Jiao Spleen-Stomach pivot"
+        }
+      ]
+    },
+    {
+      "id": "qi-deficiency",
+      "zh": "气虚质",
+      "shortZh": "气虚质",
+      "en": "Qi Deficiency",
+      "badgeZh": "💨 易累气短汗多",
+      "badgeEn": "💨 Low Energy & Short Breath",
+      "prevalenceNote": {
+        "zh": "元气不足、说话低微、动则出虚汗、容易反复感冒，脾肺气弱而无明显内热。",
+        "en": "Low stamina, soft voice, spontaneous sweating on light exertion, and frequent colds without internal heat."
+      },
+      "tongueSign": {
+        "zh": "舌淡红胖嫩，边有明显齿痕，苔薄白",
+        "en": "Pale-pink plump tongue with scalloped tooth marks, thin white coat"
+      },
+      "symptoms": {
+        "zh": [
+          "稍微活动就累气短",
+          "舌边齿痕明显",
+          "动则易出虚汗",
+          "换季容易感冒"
+        ],
+        "en": [
+          "Easily fatigued & short of breath",
+          "Scalloped tongue edges",
+          "Sweating easily",
+          "Catches colds frequently"
+        ]
+      },
+      "baselineJiao": {
+        "upper": -0.7,
+        "middle": -1.1,
+        "lower": -0.6
+      },
+      "dampness": 1,
+      "yinDeficit": 0.3,
+      "stagnation": 0.5,
+      "idealQiRange": [
+        0.3,
+        2.5
+      ],
+      "idealMoistRange": [
+        -1.2,
+        1.6
+      ],
+      "needsPivot": false,
+      "pairingPrinciple": {
+        "zh": "甘温益气 · 健脾固表（宜黄芪、党参、五指毛桃、怀山药，少佐陈皮防壅滞，忌莱菔子破气或苦寒泻火）",
+        "en": "Gently tonify Lung-Spleen Qi (Astragalus, Codonopsis, Ficus Hirta, Yam + touch of Tangerine Peel; avoid bitter-cold or Qi-breaking herbs)"
+      },
+      "acupoints": [
+        {
+          "code": "ST36",
+          "zh": "足三里",
+          "en": "Zusanli (ST36)",
+          "roleZh": "培补后天脾胃生化之源",
+          "roleEn": "Fortifies postnatal Spleen-Stomach Qi generation"
+        },
+        {
+          "code": "CV6",
+          "zh": "气海穴",
+          "en": "Qihai (CV6)",
+          "roleZh": "温培元气之海、提振精神",
+          "roleEn": "Replenishes the Sea of Source Qi"
+        }
+      ]
+    },
+    {
+      "id": "yang-deficiency",
+      "zh": "阳虚质",
+      "shortZh": "阳虚质",
+      "en": "Yang Deficiency",
+      "badgeZh": "❄️ 畏寒手脚冰凉",
+      "badgeEn": "❄️ Deep Chill & Cold Limbs",
+      "prevalenceNote": {
+        "zh": "全身火力不足，一年四季手脚背脊发凉，吃一点生冷水果绿茶就胃痛腹泻，夜尿偏清长。",
+        "en": "Systemic low warmth: cold hands, feet, and lower back year-round; raw fruit or green tea triggers stomach chill or loose stools."
+      },
+      "tongueSign": {
+        "zh": "舌质淡白胖嫩，舌面水滑津多",
+        "en": "Pale, plump, wet glossy tongue"
+      },
+      "symptoms": {
+        "zh": [
+          "畏寒怕风喜热饮",
+          "手脚腰膝常年冰凉",
+          "吃凉物即腹痛便溏",
+          "精神偏倦夜尿多"
+        ],
+        "en": [
+          "Aversion to cold & craves hot drinks",
+          "Cold hands, feet, and knees",
+          "Loose stools after cold food",
+          "Clear frequent night urination"
+        ]
+      },
+      "baselineJiao": {
+        "upper": -1.1,
+        "middle": -2.1,
+        "lower": -2.6
+      },
+      "dampness": 1.3,
+      "yinDeficit": 0,
+      "stagnation": 0.6,
+      "idealQiRange": [
+        1.2,
+        3.6
+      ],
+      "idealMoistRange": [
+        -0.6,
+        2.5
+      ],
+      "needsPivot": false,
+      "pairingPrinciple": {
+        "zh": "温中助阳 · 散寒化饮（宜干姜、生姜、肉桂、桂圆、红枣、紫苏、桂花；严忌金银花、蒲公英、绿豆等苦寒冰镇饮）",
+        "en": "Warm Yang & scatter cold (Ginger, Cinnamon, Perilla, Longan, Osmanthus; avoid cold-bitter teas like Dandelion or Honeysuckle)"
+      },
+      "acupoints": [
+        {
+          "code": "CV4",
+          "zh": "关元穴",
+          "en": "Guanyuan (CV4)",
+          "roleZh": "温补下元命门真阳",
+          "roleEn": "Warms original Kidney-Mingmen Yang"
+        },
+        {
+          "code": "GV4",
+          "zh": "命门穴",
+          "en": "Mingmen (GV4)",
+          "roleZh": "振奋督脉阳气驱散腰背寒气",
+          "roleEn": "Kindles Governing Vessel warmth across the lower back"
+        }
+      ]
+    },
+    {
+      "id": "yin-deficiency",
+      "zh": "阴虚质",
+      "shortZh": "阴虚质",
+      "en": "Yin Deficiency",
+      "badgeZh": "🔥 口干手足心热",
+      "badgeEn": "🔥 Dryness & Warm Palms",
+      "prevalenceNote": {
+        "zh": "体内津液阴血亏少，如同锅中缺水干烧：五心烦热、口燥咽干、皮肤干痒、失眠盗汗、大便偏干。",
+        "en": "Depleted body fluids (“low water in the kettle”): warm palms/soles, dry mouth & eyes, night sweats, and dry stools."
+      },
+      "tongueSign": {
+        "zh": "舌质偏红瘦薄，少苔或有细裂纹，少津",
+        "en": "Red, slender dry tongue with scant coating or fine cracks"
+      },
+      "symptoms": {
+        "zh": [
+          "手心脚心发热盗汗",
+          "口干眼干咽喉燥",
+          "舌红少苔大便偏干",
+          "喝姜枣肉桂易流鼻血咽痛"
+        ],
+        "en": [
+          "Warm palms/soles & night sweats",
+          "Dry mouth, throat, and eyes",
+          "Red scant-coated tongue & dry stools",
+          "Overheats quickly on ginger/cinnamon"
+        ]
+      },
+      "baselineJiao": {
+        "upper": 1.85,
+        "middle": 1.25,
+        "lower": 1.55
+      },
+      "dampness": 0,
+      "yinDeficit": 2.7,
+      "stagnation": 0.6,
+      "idealQiRange": [
+        -2.8,
+        0.2
+      ],
+      "idealMoistRange": [
+        -3.5,
+        -0.8
+      ],
+      "needsPivot": false,
+      "pairingPrinciple": {
+        "zh": "甘寒滋阴 · 润燥生津（宜麦冬、玉竹、百合、石斛、桑葚、乌梅、西洋参、雪梨；忌干姜、肉桂、丁香等辛温燥烈）",
+        "en": "Nourish Yin & generate fluids (Ophiopogon, Solomon’s Seal, Lily, Dendrobium, Mulberry, Pear; avoid hot-drying spices)"
+      },
+      "acupoints": [
+        {
+          "code": "KI3",
+          "zh": "太溪穴",
+          "en": "Taixi (KI3)",
+          "roleZh": "滋补肾水真阴以制虚火",
+          "roleEn": "Replenishes Kidney Yin water to calm deficiency heat"
+        },
+        {
+          "code": "SP6",
+          "zh": "三阴交",
+          "en": "Sanyinjiao (SP6)",
+          "roleZh": "肝脾肾三阴同调、养血润燥",
+          "roleEn": "Harmonizes Liver, Spleen, and Kidney Yin together"
+        }
+      ]
+    },
+    {
+      "id": "phlegm-dampness",
+      "zh": "痰湿质",
+      "shortZh": "痰湿质",
+      "en": "Phlegm-Dampness",
+      "badgeZh": "💧 困重油腻舌苔厚",
+      "badgeEn": "💧 Heavy Fog & Dampness",
+      "prevalenceNote": {
+        "zh": "脾失健运、水湿内停聚湿生痰：腹部松软肥满、头昏沉如裹湿巾、面部T区油亮、大便黏滞冲不净。",
+        "en": "Sluggish Spleen water metabolism: heavy limbs, foggy head, oily skin, soft belly fullness, and sticky stools."
+      },
+      "tongueSign": {
+        "zh": "舌体胖大有齿痕，舌苔白厚腻滑",
+        "en": "Plump scalloped tongue with thick white greasy coating"
+      },
+      "symptoms": {
+        "zh": [
+          "饭后犯困身重如裹",
+          "舌苔白厚腻大便黏马桶",
+          "面部油多胸口闷痰多",
+          "喝甜腻红枣冰糖茶更胀闷"
+        ],
+        "en": [
+          "Post-meal drowsiness & heavy body",
+          "Thick white coat & sticky stools",
+          "Oily T-zone & phlegm",
+          "Bloats after sweet jujube/rock-sugar drinks"
+        ]
+      },
+      "baselineJiao": {
+        "upper": -0.3,
+        "middle": -1.1,
+        "lower": -0.7
+      },
+      "dampness": 2.8,
+      "yinDeficit": 0.1,
+      "stagnation": 1.2,
+      "idealQiRange": [
+        -0.5,
+        2.2
+      ],
+      "idealMoistRange": [
+        0.8,
+        3.2
+      ],
+      "needsPivot": true,
+      "pairingPrinciple": {
+        "zh": "健脾燥湿 · 芳香醒脾（宜陈皮、茯苓、炒薏苡仁、五指毛桃、荷叶、广藿香；严忌红糖、老冰糖、桂圆、黑芝麻等甘腻助湿）",
+        "en": "Strengthen Spleen & drain dampness (Tangerine Peel, Poria, Roasted Coix, Lotus Leaf, Ficus Hirta; avoid sugary cloying ingredients)"
+      },
+      "acupoints": [
+        {
+          "code": "ST40",
+          "zh": "丰隆穴",
+          "en": "Fenglong (ST40)",
+          "roleZh": "治痰第一要穴，化浊降脂祛湿",
+          "roleEn": "Premier acupoint for transforming phlegm and turbidity"
+        },
+        {
+          "code": "SP9",
+          "zh": "阴陵泉",
+          "en": "Yinlingquan (SP9)",
+          "roleZh": "健脾利水渗湿通调水道",
+          "roleEn": "Opens Spleen water passages to drain dampness"
+        }
+      ]
+    },
+    {
+      "id": "damp-heat",
+      "zh": "湿热质",
+      "shortZh": "湿热质",
+      "en": "Damp-Heat",
+      "badgeZh": "🌡️ 油痘口苦舌苔黄",
+      "badgeEn": "🌡️ Oily Acne & Bitter Mouth",
+      "prevalenceNote": {
+        "zh": "湿与热裹结难分（常因熬夜外卖烧烤奶茶）：满面油光红肿痘、口苦口臭、心烦倦怠、小便黄赤大便黏臭。",
+        "en": "Entangled dampness and heat (late nights + spicy takeout/milk tea): inflamed oily acne, bitter taste, dark urine, sticky smelly stools."
+      },
+      "tongueSign": {
+        "zh": "舌质偏红，舌苔黄腻而厚",
+        "en": "Reddish tongue with thick yellow greasy coating"
+      },
+      "symptoms": {
+        "zh": [
+          "脸背油光红肿大痘",
+          "晨起口苦口干不想喝水",
+          "舌苔黄厚腻小便偏黄",
+          "一补黄芪红枣桂圆立刻爆痘"
+        ],
+        "en": [
+          "Inflamed oily facial/back acne",
+          "Bitter sticky mouth in morning",
+          "Yellow greasy tongue coat",
+          "Breaks out immediately on warm-sweet tonics"
+        ]
+      },
+      "baselineJiao": {
+        "upper": 1.6,
+        "middle": 1.8,
+        "lower": 1.5
+      },
+      "dampness": 2.7,
+      "yinDeficit": 0.6,
+      "stagnation": 1.3,
+      "idealQiRange": [
+        -2.8,
+        -0.3
+      ],
+      "idealMoistRange": [
+        0.6,
+        3
+      ],
+      "needsPivot": true,
+      "pairingPrinciple": {
+        "zh": "清热利湿 · 分消走泄（宜赤小豆、炒薏苡仁、淡竹叶、荷叶、菊花、绿豆、陈皮；忌温补及甘甜黏腻）",
+        "en": "Clear heat & drain dampness cleanly (Adzuki, Roasted Coix, Bamboo Leaf, Lotus Leaf, Chrysanthemum; strictly avoid warm-sweet tonics)"
+      },
+      "acupoints": [
+        {
+          "code": "LI11",
+          "zh": "曲池穴",
+          "en": "Quchi (LI11)",
+          "roleZh": "清泻阳明湿热毒火、消炎祛痘",
+          "roleEn": "Clears Yangming damp-heat and skin inflammation"
+        },
+        {
+          "code": "SP9",
+          "zh": "阴陵泉",
+          "en": "Yinlingquan (SP9)",
+          "roleZh": "分利脾经水湿使湿去热孤",
+          "roleEn": "Drains Spleen dampness so trapped heat resolves"
+        }
+      ]
+    },
+    {
+      "id": "qi-stagnation",
+      "zh": "气郁质",
+      "shortZh": "气郁质",
+      "en": "Qi Stagnation",
+      "badgeZh": "🌿 压力叹气胸胁胀",
+      "badgeEn": "🌿 Stress, Sighing & Rib Tension",
+      "prevalenceNote": {
+        "zh": "职场高压情绪内耗、肝气郁结不舒：喜欢长吁短叹、胸胁乳房胀闷、咽喉似有梅核卡住、压力大就胃胀失眠。",
+        "en": "High-pressure Liver-Qi constraint: frequent sighing, rib/breast distension, plum-pit throat sensation, stress bloating, and light sleep."
+      },
+      "tongueSign": {
+        "zh": "舌边偏红或微鼓胀，苔薄白或微黄",
+        "en": "Slightly red or tense tongue edges, thin coating"
+      },
+      "symptoms": {
+        "zh": [
+          "不自觉叹气情绪紧绷",
+          "经前胸胁胀或胃口随情绪波动",
+          "嗓子像有东西咽不下吐不出",
+          "多梦易醒郁久化火"
+        ],
+        "en": [
+          "Frequent sighing & emotional tension",
+          "Pre-menstrual or stress rib/stomach fullness",
+          "Plum-pit sensation in throat",
+          "Vivid dreams &郁火 irritability"
+        ]
+      },
+      "baselineJiao": {
+        "upper": 0.9,
+        "middle": 0.4,
+        "lower": -0.2
+      },
+      "dampness": 0.8,
+      "yinDeficit": 0.8,
+      "stagnation": 2.8,
+      "idealQiRange": [
+        -1.2,
+        1.5
+      ],
+      "idealMoistRange": [
+        -1,
+        1.8
+      ],
+      "needsPivot": true,
+      "pairingPrinciple": {
+        "zh": "芳香疏肝 · 理气解郁（宜玫瑰花、佛手、陈皮、茉莉花、薄荷、炒麦芽；少用酸涩重镇收敛太过之品）",
+        "en": "Fragrantly course Liver Qi & harmonize the Stomach (Rose, Bergamot Citron, Tangerine Peel, Jasmine, Peppermint)"
+      },
+      "acupoints": [
+        {
+          "code": "LR3",
+          "zh": "太冲穴",
+          "en": "Taichong (LR3)",
+          "roleZh": "疏泄肝经郁气与无名火总开关",
+          "roleEn": "Master switch for releasing Liver Qi stagnation and irritability"
+        },
+        {
+          "code": "PC6",
+          "zh": "内关穴",
+          "en": "Neiguan (PC6)",
+          "roleZh": "宽胸解郁、宁心和胃安眠",
+          "roleEn": "Opens the chest, calms the Shen, and eases stress nausea"
+        }
+      ]
+    },
+    {
+      "id": "blood-stasis",
+      "zh": "血瘀质",
+      "shortZh": "血瘀质",
+      "en": "Blood Stasis",
+      "badgeZh": "🩸 暗沉黑眼圈痛经",
+      "badgeEn": "🩸 Dark Circles & Stasis",
+      "prevalenceNote": {
+        "zh": "久坐不动或寒凝气滞致血行不畅：肤色唇色偏暗、顽固黑眼圈色斑、经血紫暗有块痛经、身体偶有固定刺痛。",
+        "en": "Sluggish micro-circulation from sedentary work or chill: dull complexion, dark circles, clotty menstrual cramps, fixed aches."
+      },
+      "tongueSign": {
+        "zh": "舌质偏紫暗或有瘀点，舌下静脉粗胀青紫",
+        "en": "Purplish tongue or petechiae, distended dark sublingual veins"
+      },
+      "symptoms": {
+        "zh": [
+          "面色唇色偏暗黑眼圈重",
+          "经血暗紫有血块痛经",
+          "刷牙易出血或皮肤易青紫",
+          "久坐肩颈腰背酸痛固定"
+        ],
+        "en": [
+          "Dull lips & stubborn dark eye circles",
+          "Clotty painful periods",
+          "Bruises easily",
+          "Stiff fixed neck/lower-back soreness"
+        ]
+      },
+      "baselineJiao": {
+        "upper": -0.2,
+        "middle": -0.5,
+        "lower": -1.1
+      },
+      "dampness": 0.8,
+      "yinDeficit": 0.6,
+      "stagnation": 2.4,
+      "idealQiRange": [
+        0.2,
+        2.4
+      ],
+      "idealMoistRange": [
+        -1.2,
+        1.5
+      ],
+      "needsPivot": true,
+      "pairingPrinciple": {
+        "zh": "温通和血 · 行气散瘀（气行则血行！宜玫瑰花、山楂、陈皮、桂花、黑豆、桃仁；忌大寒冰镇凝涩血脉）",
+        "en": "Move Qi to circulate Blood smoothly (Rose, Hawthorn, Tangerine Peel, Osmanthus; avoid icy-cold astringent brews)"
+      },
+      "acupoints": [
+        {
+          "code": "SP10",
+          "zh": "血海穴",
+          "en": "Xuehai (SP10)",
+          "roleZh": "活血化瘀、调畅一身血行",
+          "roleEn": "Invigorates and harmonizes systemic blood circulation"
+        },
+        {
+          "code": "LI4",
+          "zh": "合谷穴",
+          "en": "Hegu (LI4)",
+          "roleZh": "配太冲开四关，推气行血止痛",
+          "roleEn": "Drives Qi to move Blood and relieve stagnation pain"
+        }
+      ]
+    },
+    {
+      "id": "allergic",
+      "zh": "特禀质",
+      "shortZh": "特禀质",
+      "en": "Allergic / Sensitive",
+      "badgeZh": "🌸 换季鼻敏感风团",
+      "badgeEn": "🌸 Seasonal Rhinitis & Sensitive",
+      "prevalenceNote": {
+        "zh": "卫表不固、禀赋敏感：吹冷风或换季连打喷嚏流清涕、易起荨麻疹皮肤瘙痒，对刺激性食物敏感。",
+        "en": "Delicate defensive Wei-Qi: sneezing fits in cool air or pollen seasons, sensitive skin/hives, reactive to harsh foods."
+      },
+      "tongueSign": {
+        "zh": "舌淡红或有地图舌剥苔，苔薄",
+        "en": "Pale-red or geographic patchy tongue coating"
+      },
+      "symptoms": {
+        "zh": [
+          "早起吹冷风连打喷嚏鼻痒",
+          "换季皮肤易起风团红痒",
+          "卫气偏弱易受风邪",
+          "对海鲜腥发浓烈药材敏感"
+        ],
+        "en": [
+          "Morning sneezing & itchy nose in cool air",
+          "Seasonal hives or itchy skin",
+          "Sensitive defensive immunity",
+          "Reacts to pungent/fishy triggers"
+        ]
+      },
+      "baselineJiao": {
+        "upper": -0.8,
+        "middle": -0.7,
+        "lower": -0.5
+      },
+      "dampness": 0.9,
+      "yinDeficit": 0.7,
+      "stagnation": 0.7,
+      "idealQiRange": [
+        -0.4,
+        1.8
+      ],
+      "idealMoistRange": [
+        -1.5,
+        1.2
+      ],
+      "needsPivot": false,
+      "pairingPrinciple": {
+        "zh": "益气固表 · 温和润肺（宜黄芪少许配乌梅、红枣、怀山药、紫苏叶、茯苓；忌猛烈寒凉或复杂杂投）",
+        "en": "Consolidate defensive Lung-Spleen Qi gently (Smoked Plum, Astragalus, Perilla, Chinese Yam; keep formulas simple & mild)"
+      },
+      "acupoints": [
+        {
+          "code": "LI20",
+          "zh": "迎香穴",
+          "en": "Yingxiang (LI20)",
+          "roleZh": "宣通鼻窍、缓解换季喷嚏鼻塞",
+          "roleEn": "Opens nasal passages for seasonal allergic rhinitis"
+        },
+        {
+          "code": "LU7",
+          "zh": "列缺穴",
+          "en": "Lieque (LU7)",
+          "roleZh": "宣肺固表、统调头项卫气",
+          "roleEn": "Strengthens Lung defensive Wei-Qi across head and neck"
+        }
+      ]
+    },
+    {
+      "id": "balanced",
+      "zh": "平和质",
+      "shortZh": "平和质",
+      "en": "Balanced Harmony",
+      "badgeZh": "☯️ 阴阳匀平顺时食养",
+      "badgeEn": "☯️ Balanced Seasonal Care",
+      "prevalenceNote": {
+        "zh": "阴阳气血调和、胃纳睡眠二便俱佳；养生茶无需纠偏猛药，顺应二十四节气寒暑润燥微调即可。",
+        "en": "Harmonious Yin-Yang, sound sleep, and strong digestion; sip gentle brews aligned with the 24 Solar Terms rather than heavy remedies."
+      },
+      "tongueSign": {
+        "zh": "舌淡红润泽，苔薄白均匀",
+        "en": "Rosy moist tongue with even thin white coating"
+      },
+      "symptoms": {
+        "zh": [
+          "精力充沛睡眠安稳",
+          "胃口好二便通调",
+          "耐受寒暑不偏寒热",
+          "顺应节气清润平补即可"
+        ],
+        "en": [
+          "Steady energy & restorative sleep",
+          "Healthy appetite & digestion",
+          "Adapts comfortably to seasons",
+          "Best served by light seasonal teas"
+        ]
+      },
+      "baselineJiao": {
+        "upper": 0,
+        "middle": 0,
+        "lower": 0
+      },
+      "dampness": 0.2,
+      "yinDeficit": 0.2,
+      "stagnation": 0.2,
+      "idealQiRange": [
+        -1.4,
+        1.4
+      ],
+      "idealMoistRange": [
+        -1.6,
+        1.6
+      ],
+      "needsPivot": false,
+      "pairingPrinciple": {
+        "zh": "顺时平调 · 中正不过偏（春疏花茶、夏清豆饮、秋润梨百合、冬温陈皮熟水，避免大热大寒久饮）",
+        "en": "Follow seasonal rhythms lightly (floral in spring, bean-plum in summer, pear-lily in autumn, warm citrus-yam in winter)"
+      },
+      "acupoints": [
+        {
+          "code": "ST36",
+          "zh": "足三里",
+          "en": "Zusanli (ST36)",
+          "roleZh": "日常保健长寿第一要穴",
+          "roleEn": "Classic daily vitality and digestive harmony point"
+        },
+        {
+          "code": "KI1",
+          "zh": "涌泉穴",
+          "en": "Yongquan (KI1)",
+          "roleZh": "睡前温水泡脚搓擦引气归根",
+          "roleEn": "Evening warm foot-soak point for grounded sleep"
+        }
+      ]
+    }
+  ],
+  "solarTerms": [
+    {
+      "id": "lichun",
+      "index": 0,
+      "zh": "立春",
+      "pinyin": "Lì Chūn",
+      "en": "Start of Spring",
+      "season": "spring",
+      "month": 2,
+      "day": 4,
+      "climateZh": "阳气初升 · 春寒犹峭",
+      "climateEn": "Rising Yang · Lingering Chill",
+      "tipZh": "宜省酸增甘、微辛升发肝气，少投生冷酸涩收敛之品。",
+      "tipEn": "Gently sprout Liver Qi with light floral-pungent herbs; avoid heavy sour-cold astringents.",
+      "recommendedHerbs": [
+        "meiguihua",
+        "zisuye",
+        "chenpi",
+        "hongzao"
+      ]
+    },
+    {
+      "id": "yushui",
+      "index": 1,
+      "zh": "雨水",
+      "pinyin": "Yǔ Shuǐ",
+      "en": "Rain Water",
+      "season": "spring",
+      "month": 2,
+      "day": 19,
+      "climateZh": "湿气渐起 · 肝旺乘脾",
+      "climateEn": "Early Dampness · Spleen Vulnerable",
+      "tipZh": "唐代孙思邈云「春时宜省酸增甘以养脾气」，宜茯苓、怀山药、陈皮健脾祛春湿。",
+      "tipEn": "Protect Spleen earth against rising spring dampness with Poria, Chinese Yam, and Tangerine Peel.",
+      "recommendedHerbs": [
+        "fuling",
+        "shanyao",
+        "chenpi",
+        "foshou"
+      ]
+    },
+    {
+      "id": "jingzhe",
+      "index": 2,
+      "zh": "惊蛰",
+      "pinyin": "Jīng Zhé",
+      "en": "Awakening of Insects",
+      "season": "spring",
+      "month": 3,
+      "day": 5,
+      "climateZh": "春雷阳动 · 肝火易萌",
+      "climateEn": "Thunderous Yang · Rising Liver Heat",
+      "tipZh": "春燥目赤口苦渐多，宜玫瑰佛手疏肝、雪梨菊花微清春火。",
+      "tipEn": "Soothe restless spring Liver heat and dry throat with Rose, Citron, Pear, and Chrysanthemum.",
+      "recommendedHerbs": [
+        "meiguihua",
+        "foshou",
+        "juhua",
+        "xueli"
+      ]
+    },
+    {
+      "id": "chunfen",
+      "index": 3,
+      "zh": "春分",
+      "pinyin": "Chūn Fēn",
+      "en": "Spring Equinox",
+      "season": "spring",
+      "month": 3,
+      "day": 20,
+      "climateZh": "昼夜均平 · 阴阳调燮",
+      "climateEn": "Equinox Balance · Harmonize Pivot",
+      "tipZh": "寒热最忌偏执，茶方宜取平性茉莉、陈皮、枸杞，调畅气血升降。",
+      "tipEn": "Honor equinox equilibrium with balanced Jasmine, Tangerine Peel, and Goji infusions.",
+      "recommendedHerbs": [
+        "molihua",
+        "chenpi",
+        "gouqi",
+        "fuling"
+      ]
+    },
+    {
+      "id": "qingming",
+      "index": 4,
+      "zh": "清明",
+      "pinyin": "Qīng Míng",
+      "en": "Pure Brightness",
+      "season": "spring",
+      "month": 4,
+      "day": 4,
+      "climateZh": "雨纷纷湿 · 肝木极旺",
+      "climateEn": "Misty Rains · Peak Liver Wood",
+      "tipZh": "防肝气过旺克伤脾土及春困头重，宜菊花桑叶平肝、荷叶茯苓升清祛湿。",
+      "tipEn": "Calm peak Liver wood and misty dampness with Mulberry Leaf, Chrysanthemum, and Poria.",
+      "recommendedHerbs": [
+        "sangye",
+        "juhua",
+        "fuling",
+        "meiguihua"
+      ]
+    },
+    {
+      "id": "guyu",
+      "index": 5,
+      "zh": "谷雨",
+      "pinyin": "Gǔ Yǔ",
+      "en": "Grain Rain",
+      "season": "spring",
+      "month": 4,
+      "day": 20,
+      "climateZh": "雨生百谷 · 脾湿易困",
+      "climateEn": "Lush Rainfall · Heavy Dampness",
+      "tipZh": "暮春湿气大增，身体困重舌苔白腻者宜五指毛桃、炒薏苡仁、赤小豆健脾渗湿。",
+      "tipEn": "Drain late-spring humidity and limb heaviness with Ficus Hirta, Roasted Coix, and Adzuki Bean.",
+      "recommendedHerbs": [
+        "wuzhimaotao",
+        "chaoyiyiren",
+        "chixiaodou",
+        "chenpi"
+      ]
+    },
+    {
+      "id": "lixia",
+      "index": 6,
+      "zh": "立夏",
+      "pinyin": "Lì Xià",
+      "en": "Start of Summer",
+      "season": "summer",
+      "month": 5,
+      "day": 5,
+      "climateZh": "暑气初临 · 夏气通心",
+      "climateEn": "Early Heat · Heart Qi Active",
+      "tipZh": "立夏养心为先，宜酸枣仁、百合、麦冬、莲子清心宁神，勿贪冰饮伤阳。",
+      "tipEn": "Nourish the Heart in early summer with Lily, Lotus Seed, and Ophiopogon—skip icy drinks.",
+      "recommendedHerbs": [
+        "lianzi",
+        "baihe",
+        "maidong",
+        "wumei"
+      ]
+    },
+    {
+      "id": "xiaoman",
+      "index": 7,
+      "zh": "小满",
+      "pinyin": "Xiǎo Mǎn",
+      "en": "Grain Buds",
+      "season": "summer",
+      "month": 5,
+      "day": 21,
+      "climateZh": "暑湿并起 · 易发油痘湿疹",
+      "climateEn": "Heat + Humidity · Skin Flare-ups",
+      "tipZh": "湿热初蒸最易爆痘口苦，宜赤小豆、炒薏米、淡竹叶清利湿热而不寒伤胃。",
+      "tipEn": "Prevent humid-heat breakouts with Adzuki Bean, Roasted Coix, and Bamboo Leaf.",
+      "recommendedHerbs": [
+        "chixiaodou",
+        "chaoyiyiren",
+        "danzhuye",
+        "chenpi"
+      ]
+    },
+    {
+      "id": "mangzhong",
+      "index": 8,
+      "zh": "芒种",
+      "pinyin": "Máng Zhòng",
+      "en": "Grain in Ear",
+      "season": "summer",
+      "month": 6,
+      "day": 5,
+      "climateZh": "梅雨闷蒸 · 汗多伤津困脾",
+      "climateEn": "Plum Rains · Humid Fatigue",
+      "tipZh": "黄梅天胸闷食欲差，宜古法乌梅三豆饮或广藿香荷叶醒脾生津。",
+      "tipEn": "Cut through sultry plum-rain fatigue with Smoked Plum Three-Bean Brew or Patchouli & Lotus Leaf.",
+      "recommendedHerbs": [
+        "wumei",
+        "lvdou",
+        "huoxiang",
+        "heye"
+      ]
+    },
+    {
+      "id": "xiazhi",
+      "index": 9,
+      "zh": "夏至",
+      "pinyin": "Xià Zhì",
+      "en": "Summer Solstice",
+      "season": "summer",
+      "month": 6,
+      "day": 21,
+      "climateZh": "阳极一阴生 · 外热内寒",
+      "climateEn": "Peak Yang · Hidden Interior Chill",
+      "tipZh": "空调冷饮季开始「外热内寒」，清暑茶中宜佐紫苏或陈皮护住脾胃阳气！",
+      "tipEn": "Peak external heat hides cool digestion from AC & iced drinks—protect Spleen Yang with Perilla or Ginger.",
+      "recommendedHerbs": [
+        "wumei",
+        "zisuye",
+        "maidong",
+        "chenpi"
+      ]
+    },
+    {
+      "id": "xiaoshu",
+      "index": 10,
+      "zh": "小暑",
+      "pinyin": "Xiǎo Shǔ",
+      "en": "Minor Heat",
+      "season": "summer",
+      "month": 7,
+      "day": 7,
+      "climateZh": "溽暑蒸腾 · 气津两耗",
+      "climateEn": "Steaming Heat · Qi & Fluid Loss",
+      "tipZh": "大汗耗气伤阴，宜西洋参配麦冬五味/乌梅（生脉饮化裁），消暑益气。",
+      "tipEn": "Replenish sweat-depleted Qi and fluids with American Ginseng, Ophiopogon, and Smoked Plum.",
+      "recommendedHerbs": [
+        "xiyangshen",
+        "maidong",
+        "wumei",
+        "heye"
+      ]
+    },
+    {
+      "id": "dashu",
+      "index": 11,
+      "zh": "大暑",
+      "pinyin": "Dà Shǔ",
+      "en": "Major Heat",
+      "season": "summer",
+      "month": 7,
+      "day": 22,
+      "climateZh": "湿热交蒸极点 · 伏湿内困",
+      "climateEn": "Peak Dog-Days · Humid Scorch",
+      "tipZh": "三伏天既防中暑心烦又防贪凉腹泻，宜绿豆黑豆乌梅汤或炒白扁豆荷叶饮。",
+      "tipEn": "Balance dog-day heat and AC chill with Three-Bean Plum Brew or White Hyacinth Bean & Lotus Leaf.",
+      "recommendedHerbs": [
+        "lvdou",
+        "heidou",
+        "wumei",
+        "baibiandou"
+      ]
+    },
+    {
+      "id": "liqiu",
+      "index": 12,
+      "zh": "立秋",
+      "pinyin": "Lì Qiū",
+      "en": "Start of Autumn",
+      "season": "autumn",
+      "month": 8,
+      "day": 7,
+      "climateZh": "秋老虎余暑 · 温燥渐萌",
+      "climateEn": "Indian Summer · Early Dryness",
+      "tipZh": "初秋「贴秋膘」切忌骤投桂圆红枣黄芪猛补，宜先用五指毛桃茯苓清余湿、玉竹润初燥。",
+      "tipEn": "Clear lingering summer dampness before autumn tonics—pair Ficus Hirta & Poria with Solomon’s Seal.",
+      "recommendedHerbs": [
+        "wuzhimaotao",
+        "fuling",
+        "yuzhu",
+        "chenpi"
+      ]
+    },
+    {
+      "id": "chushu",
+      "index": 13,
+      "zh": "处暑",
+      "pinyin": "Chǔ Shǔ",
+      "en": "End of Heat",
+      "season": "autumn",
+      "month": 8,
+      "day": 23,
+      "climateZh": "暑退秋爽 · 肺燥津亏",
+      "climateEn": "Retreating Heat · Crisp Lung Dryness",
+      "tipZh": "昼热夜凉易秋乏咽干，宜百合、麦冬、雪梨、西洋参益气滋阴润肺。",
+      "tipEn": "Ease autumn fatigue and dry throat with Snow Pear, Lily Bulb, and Ophiopogon.",
+      "recommendedHerbs": [
+        "xueli",
+        "baihe",
+        "maidong",
+        "xiyangshen"
+      ]
+    },
+    {
+      "id": "bailu",
+      "index": 14,
+      "zh": "白露",
+      "pinyin": "Bái Lù",
+      "en": "White Dew",
+      "season": "autumn",
+      "month": 9,
+      "day": 7,
+      "climateZh": "昼夜温差大 · 凉燥袭肺",
+      "climateEn": "Cool Dew · Crisp Autumn Dryness",
+      "tipZh": "白露身不露，凉燥干咳鼻干多发，宜玉竹、沙参/百合配少许陈皮桂花温润护肺。",
+      "tipEn": "Guard against cool-dryness coughs with Fragrant Solomon’s Seal, Lily, and warm Osmanthus.",
+      "recommendedHerbs": [
+        "yuzhu",
+        "baihe",
+        "guihua",
+        "pingguo"
+      ]
+    },
+    {
+      "id": "qiufen",
+      "index": 15,
+      "zh": "秋分",
+      "pinyin": "Qiū Fēn",
+      "en": "Autumn Equinox",
+      "season": "autumn",
+      "month": 9,
+      "day": 23,
+      "climateZh": "燥气当令 · 津液易伤",
+      "climateEn": "Peak Autumn Dryness · Yin Care",
+      "tipZh": "润燥为第一要义！雪梨百合玉竹润肺肠，脾弱者加陈皮3g防寒凉。",
+      "tipEn": "Moisten autumn dryness across Lung and Intestines with Pear, Lily, Mulberry, and Tangerine Peel.",
+      "recommendedHerbs": [
+        "xueli",
+        "baihe",
+        "yuzhu",
+        "sangshen"
+      ]
+    },
+    {
+      "id": "hanlu",
+      "index": 16,
+      "zh": "寒露",
+      "pinyin": "Hán Lù",
+      "en": "Cold Dew",
+      "season": "autumn",
+      "month": 10,
+      "day": 8,
+      "climateZh": "露寒欲霜 · 寒从足下起",
+      "climateEn": "Chilly Dew · Cold Enters Soles",
+      "tipZh": "寒露脚不露，手脚渐凉而鼻咽犹燥，宜怀山药、枸杞、桂花、苹果温润平补。",
+      "tipEn": "Keep ankles warm while moistening dryness with Chinese Yam, Goji, Apple, and Osmanthus.",
+      "recommendedHerbs": [
+        "shanyao",
+        "gouqi",
+        "guihua",
+        "pingguo"
+      ]
+    },
+    {
+      "id": "shuangjiang",
+      "index": 17,
+      "zh": "霜降",
+      "pinyin": "Shuāng Jiàng",
+      "en": "Frost’s Descent",
+      "season": "autumn",
+      "month": 10,
+      "day": 23,
+      "climateZh": "深秋肃杀 · 脾胃易受寒滞",
+      "climateEn": "First Frost · Fortify Spleen Earth",
+      "tipZh": "谚云「一年补透透，不如补霜降」，宜平补脾胃（党参、山药、陈皮、苹果），打好冬藏底子。",
+      "tipEn": "Prime Spleen digestion before winter tonics using Codonopsis, Yam, Apple, and Tangerine Peel.",
+      "recommendedHerbs": [
+        "dangshen",
+        "shanyao",
+        "chenpi",
+        "pingguo"
+      ]
+    },
+    {
+      "id": "lidong",
+      "index": 18,
+      "zh": "立冬",
+      "pinyin": "Lì Dōng",
+      "en": "Start of Winter",
+      "season": "winter",
+      "month": 11,
+      "day": 7,
+      "climateZh": "水冰地坼 · 闭藏养肾",
+      "climateEn": "Winter Storage · Nourish Kidney Root",
+      "tipZh": "冬藏重在养肾精而非盲目燥补，黑豆、黑芝麻、黄精、枸杞配陈皮润藏不腻。",
+      "tipEn": "Anchor Kidney essence gently with Black Bean, Solomon’s Seal, Goji, and Tangerine Peel.",
+      "recommendedHerbs": [
+        "heidou",
+        "huangjing",
+        "gouqi",
+        "chenpi"
+      ]
+    },
+    {
+      "id": "xiaoxue",
+      "index": 19,
+      "zh": "小雪",
+      "pinyin": "Xiǎo Xuě",
+      "en": "Minor Snow",
+      "season": "winter",
+      "month": 11,
+      "day": 22,
+      "climateZh": "外寒内燥 · 暖气房上火高发",
+      "climateEn": "Cold Outside · Indoor Heating Fire",
+      "tipZh": "门窗紧闭暖气空调大开，最易「外寒内热、上热下寒」，喝黄芪茶务必配麦冬雪梨！",
+      "tipEn": "Indoor heating + heavy winter food triggers Upper-Heat flare-ups; pair any warm tonic with Ophiopogon.",
+      "recommendedHerbs": [
+        "maidong",
+        "chenpi",
+        "pingguo",
+        "huangqi"
+      ]
+    },
+    {
+      "id": "daxue",
+      "index": 20,
+      "zh": "大雪",
+      "pinyin": "Dà Xuě",
+      "en": "Major Snow",
+      "season": "winter",
+      "month": 12,
+      "day": 7,
+      "climateZh": "仲冬严寒 · 进补最易郁火上冲",
+      "climateEn": "Midwinter Deep Cold · Peak Tonic-Fire Season",
+      "tipZh": "大雪进补黄金期，但现代人久坐熬夜多属「上热下寒」，忌纯投桂圆红枣黄芪，宜「麦冬陈皮配黄芪」或「肉桂少许配麦冬引火归元」！",
+      "tipEn": "Peak winter tonic season—yet modern night-owls get Upper-Jiao fire from raw Astragalus/Longan brews. Counterweight with Ophiopogon + Tangerine Peel or tiny Cinnamon to guide fire home!",
+      "recommendedHerbs": [
+        "huangqi",
+        "maidong",
+        "chenpi",
+        "rougui"
+      ]
+    },
+    {
+      "id": "dongzhi",
+      "index": 21,
+      "zh": "冬至",
+      "pinyin": "Dōng Zhì",
+      "en": "Winter Solstice",
+      "season": "winter",
+      "month": 12,
+      "day": 21,
+      "climateZh": "阴极一阳生 · 护持初阳",
+      "climateEn": "Solstice Rebirth of Yang · Guard Root Fire",
+      "tipZh": "冬至一阳初生如微弱火苗，宜温和守中（怀山药、党参、陈皮、生姜少许），勿大汗勿冰饮。",
+      "tipEn": "Nurture newborn Solstice Yang gently with Yam, Codonopsis, Tangerine Peel, and light Fresh Ginger.",
+      "recommendedHerbs": [
+        "shanyao",
+        "dangshen",
+        "chenpi",
+        "shengjiang"
+      ]
+    },
+    {
+      "id": "xiaohan",
+      "index": 22,
+      "zh": "小寒",
+      "pinyin": "Xiǎo Hán",
+      "en": "Minor Cold",
+      "season": "winter",
+      "month": 1,
+      "day": 5,
+      "climateZh": "三九严寒 · 温肾暖胃防内燥",
+      "climateEn": "Deepest Chill · Warm Kidney & Moisten Yin",
+      "tipZh": "小寒胜大寒，手脚冰凉者宜肉桂麦冬引火归元饮或紫苏生姜熟水，兼顾润肺。",
+      "tipEn": "Warm icy extremities during the coldest weeks with Cinnamon-Ophiopogon or Perilla-Ginger tea.",
+      "recommendedHerbs": [
+        "rougui",
+        "maidong",
+        "zisuye",
+        "shengjiang"
+      ]
+    },
+    {
+      "id": "dahan",
+      "index": 23,
+      "zh": "大寒",
+      "pinyin": "Dà Hán",
+      "en": "Major Cold",
+      "season": "winter",
+      "month": 1,
+      "day": 20,
+      "climateZh": "冬春交替 · 消食化滞迎立春",
+      "climateEn": "Year-End Chill · Clear Stagnation Before Spring",
+      "tipZh": "岁末聚餐肥甘厚味多，宜山楂、陈皮、炒麦芽、苹果消积理气，清净中焦迎新春。",
+      "tipEn": "Relieve year-end feast stagnation with Hawthorn, Tangerine Peel, Roasted Barley, and Apple.",
+      "recommendedHerbs": [
+        "shanzha",
+        "chenpi",
+        "chaomaiya",
+        "pingguo"
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "viral-astragalus-apple-raw",
+      "zh": "网红原版黄芪苹果红枣桂圆水",
+      "en": "Viral Raw Astragalus-Jujube-Longan Apple Tea",
+      "tagZh": "🔥 易上火反面对比",
+      "tagEn": "🔥 Viral Fire-Trap Demo",
+      "isContrastTrap": true,
+      "recommendedConstitution": "yang-deficiency",
+      "pot": [
+        {
+          "id": "huangqi",
+          "grams": 10
+        },
+        {
+          "id": "hongzao",
+          "grams": 10
+        },
+        {
+          "id": "guiyuan",
+          "grams": 8
+        },
+        {
+          "id": "pingguo",
+          "grams": 15
+        }
+      ],
+      "brewingZh": "苹果切块、红枣去核，同煮 20 分钟（仅气阳两虚无内热者宜饮）",
+      "brewingEn": "Core jujubes, slice apple, simmer 20 min (only suited for pure Cold/Qi-deficient patterns)",
+      "storyZh": "小红书/抖音百万收藏爆款原方：黄芪升提 + 红枣桂圆甘温黏腻，若遇现代人最常见的「上热下寒」或「湿热」底色，热气卡在咽喉脸面下不去，连喝两天即爆痘嗓子痛！",
+      "storyEn": "The viral social-media recipe that causes sore throats and acne in night-owls: warm-lifting Astragalus + sticky Longan/Jujube gets trapped above a sluggish Middle Jiao."
+    },
+    {
+      "id": "balanced-astragalus-ophiopogon-apple",
+      "zh": "改良版黄芪麦冬陈皮苹果水",
+      "en": "Balanced Astragalus-Ophiopogon-Citrus Apple Tea",
+      "tagZh": "⚖️ 上热下寒友好",
+      "tagEn": "⚖️ Night-Owl Safe",
+      "isContrastTrap": false,
+      "recommendedConstitution": "upper-heat-lower-cold",
+      "pot": [
+        {
+          "id": "huangqi",
+          "grams": 6
+        },
+        {
+          "id": "maidong",
+          "grams": 6
+        },
+        {
+          "id": "chenpi",
+          "grams": 3
+        },
+        {
+          "id": "pingguo",
+          "grams": 15
+        }
+      ],
+      "brewingZh": "冷水入壶小火慢煮 20 分钟，补气润肺、通畅中焦而不上火",
+      "brewingEn": "Simmer gently from cold water for 20 min; boosts Qi without trapping Upper-Jiao heat",
+      "storyZh": "撤去助火桂圆、减半黄芪，加入「麦冬 6g 清润上焦」与「陈皮 3g 拨转中焦枢机」，令补气之力顺畅周流全身而不顶在头面！",
+      "storyEn": "Removes fiery Longan, trims Astragalus, and adds Ophiopogon (cools Lung/Heart) + Tangerine Peel (opens Middle Jiao) for smooth Qi vitality."
+    },
+    {
+      "id": "classic-wumei-three-bean",
+      "zh": "古法乌梅三豆饮",
+      "en": "Classical Smoked Plum Three-Bean Brew",
+      "tagZh": "🌿 敛虚火生津名方",
+      "tagEn": "🌿 Anchors Floating Fire",
+      "isContrastTrap": false,
+      "recommendedConstitution": "upper-heat-lower-cold",
+      "pot": [
+        {
+          "id": "wumei",
+          "grams": 10
+        },
+        {
+          "id": "heidou",
+          "grams": 15
+        },
+        {
+          "id": "lvdou",
+          "grams": 15
+        },
+        {
+          "id": "chixiaodou",
+          "grams": 15
+        },
+        {
+          "id": "chenpi",
+          "grams": 3
+        }
+      ],
+      "brewingZh": "三豆提前浸泡 1 小时，与乌梅陈皮慢煮 40 分钟饮汤",
+      "brewingEn": "Soak beans 1 hr, simmer with Smoked Plum & Tangerine Peel for 40 min",
+      "storyZh": "源自彭子益《圆运动的古中医学》化裁：黑豆补肾木、绿豆清木火、赤小豆渗湿热、乌梅酸敛浮火归根，夏秋熬夜虚火烦渴神饮。",
+      "storyEn": "Inspired by classical circular TCM medicine: Black Bean roots Kidney water, Mung & Adzuki clear damp-heat, and Smoked Plum draws floating fire home."
+    },
+    {
+      "id": "song-perilla-shushui",
+      "zh": "宋代紫苏陈皮熟水",
+      "en": "Song-Dynasty Perilla & Aged Citrus Infusion",
+      "tagZh": "🍵 宽中散寒古雅饮",
+      "tagEn": "🍵 Song Dynasty Classic",
+      "isContrastTrap": false,
+      "recommendedConstitution": "allergic",
+      "pot": [
+        {
+          "id": "zisuye",
+          "grams": 5
+        },
+        {
+          "id": "chenpi",
+          "grams": 3
+        },
+        {
+          "id": "shengjiang",
+          "grams": 3
+        },
+        {
+          "id": "gancao",
+          "grams": 3
+        }
+      ],
+      "brewingZh": "陈皮生姜先煮 8 分钟，关火投紫苏叶焖泡 5 分钟（勿久煮挥发）",
+      "brewingEn": "Simmer Citrus, Ginger & Licorice 8 min; turn off heat and steep Perilla 5 min covered",
+      "storyZh": "宋徽宗赵佶与仁宗宫廷推崇的「紫苏熟水」化裁：外解空调凉气喷嚏，内宽胸脘冷胀，清香爽口不腻膈。",
+      "storyEn": "Celebrated in Song imperial tea treatises: releases AC chill, eases seafood/cold-fruit stomach tightness, and calms sensitive airways."
+    },
+    {
+      "id": "citrus-poria-coix-dampness",
+      "zh": "陈皮茯苓炒薏米祛湿饮",
+      "en": "Aged Citrus, Poria & Roasted Coix Dampness Tea",
+      "tagZh": "💧 舌苔厚腻救星",
+      "tagEn": "💧 Drains Heavy Damp",
+      "isContrastTrap": false,
+      "recommendedConstitution": "phlegm-dampness",
+      "pot": [
+        {
+          "id": "chenpi",
+          "grams": 5
+        },
+        {
+          "id": "fuling",
+          "grams": 10
+        },
+        {
+          "id": "chaoyiyiren",
+          "grams": 15
+        },
+        {
+          "id": "chixiaodou",
+          "grams": 15
+        }
+      ],
+      "brewingZh": "炒薏苡仁与赤小豆茯苓煮沸转小火 30 分钟，后下陈皮焖香",
+      "brewingEn": "Simmer Roasted Coix, Adzuki & Poria 30 min; add Aged Tangerine Peel for the last 5 min",
+      "storyZh": "专为久坐腹软、饭后昏沉、大便黏马桶设计：选用「炒薏苡仁」与「陈皮」温化护脾，克服纯红豆生薏米伤胃阳之弊。",
+      "storyEn": "Uses Roasted Coix and Aged Tangerine Peel so Spleen Yang stays warm while sticky dampness and water retention drain cleanly."
+    },
+    {
+      "id": "night-owl-chrysanthemum-goji",
+      "zh": "熬夜菊花枸杞决明子清肝饮",
+      "en": "Night-Owl Chrysanthemum, Goji & Cassia Eye Tea",
+      "tagZh": "👁️ 清肝火润干眼",
+      "tagEn": "👁️ Screen-Eye Relief",
+      "isContrastTrap": false,
+      "recommendedConstitution": "damp-heat",
+      "pot": [
+        {
+          "id": "juhua",
+          "grams": 5
+        },
+        {
+          "id": "gouqi",
+          "grams": 6
+        },
+        {
+          "id": "juemingzi",
+          "grams": 10
+        },
+        {
+          "id": "chenpi",
+          "grams": 3
+        }
+      ],
+      "brewingZh": "炒决明子与陈皮先煮 10 分钟，冲入菊花枸杞焖泡饮用",
+      "brewingEn": "Simmer Roasted Cassia & Citrus 10 min, then steep Chrysanthemum and Goji berries",
+      "storyZh": "针对刷屏熬夜双目干涩发红、晨起口苦便秘；妙在加枸杞滋肝血、陈皮护胃气，比单喝寒凉菊花更稳妥。",
+      "storyEn": "Clears Liver fire and red screen-fatigued eyes while Goji nourishes Liver blood and Tangerine Peel cushions the Stomach."
+    },
+    {
+      "id": "cinnamon-ophiopogon-fire-return",
+      "zh": "肉桂麦冬引火归元饮",
+      "en": "Cinnamon & Ophiopogon Fire-Returning Brew",
+      "tagZh": "☯️ 引浮火暖双足",
+      "tagEn": "☯️ Guides Fire to Soles",
+      "isContrastTrap": false,
+      "recommendedConstitution": "upper-heat-lower-cold",
+      "pot": [
+        {
+          "id": "maidong",
+          "grams": 10
+        },
+        {
+          "id": "rougui",
+          "grams": 3
+        },
+        {
+          "id": "wumei",
+          "grams": 6
+        },
+        {
+          "id": "chenpi",
+          "grams": 3
+        }
+      ],
+      "brewingZh": "麦冬乌梅陈皮先煮 15 分钟，关火前 2 分钟投入肉桂 3g 加盖焖泡",
+      "brewingEn": "Simmer Ophiopogon, Smoked Plum & Citrus 15 min; steep 3g Cinnamon covered for final 2 min",
+      "storyZh": "上热下寒冬日神方：重用麦冬乌梅清敛上浮虚火，少佐肉桂 3g 同气相求将虚火引归下焦命门，嗓子清爽而脚底生暖！",
+      "storyEn": "Classic winter remedy for sore throat + icy feet: generous Ophiopogon & Plum cool above while 3g Cinnamon draws floating heat down to Kidney Yang."
+    },
+    {
+      "id": "rose-bergamot-soothe-liver",
+      "zh": "玫瑰佛手疏肝解郁茶",
+      "en": "Rose & Bergamot Citron Liver-Soothing Tea",
+      "tagZh": "🌸 解内耗畅胸胁",
+      "tagEn": "🌸 Stress & Mood Unblocker",
+      "isContrastTrap": false,
+      "recommendedConstitution": "qi-stagnation",
+      "pot": [
+        {
+          "id": "meiguihua",
+          "grams": 5
+        },
+        {
+          "id": "foshou",
+          "grams": 5
+        },
+        {
+          "id": "chenpi",
+          "grams": 3
+        },
+        {
+          "id": "maidong",
+          "grams": 5
+        }
+      ],
+      "brewingZh": "85–90℃ 热水焖泡 8 分钟，花果幽香舒展肝胃郁结",
+      "brewingEn": "Steep at 85–90°C for 8 min in a covered porcelain cup to preserve floral aromatics",
+      "storyZh": "专解职场高压爱叹气、经前烦闷胸胀胃堵；佐麦冬 5g 防理气花草微燥伤阴，令疏肝而不耗血。",
+      "storyEn": "Gently releases emotional tension and rib/stomach fullness while 5g Ophiopogon protects Liver Yin from drying out."
+    },
+    {
+      "id": "ficus-hirta-poria-spleen",
+      "zh": "五指毛桃茯苓健脾茶",
+      "en": "Southern Astragalus (Ficus Hirta) & Poria Spleen Tea",
+      "tagZh": "🥥 椰香补气不上火",
+      "tagEn": "🥥 Gentle Qi Tonic",
+      "isContrastTrap": false,
+      "recommendedConstitution": "qi-deficiency",
+      "pot": [
+        {
+          "id": "wuzhimaotao",
+          "grams": 15
+        },
+        {
+          "id": "fuling",
+          "grams": 10
+        },
+        {
+          "id": "shanyao",
+          "grams": 15
+        },
+        {
+          "id": "chenpi",
+          "grams": 3
+        }
+      ],
+      "brewingZh": "洗净浸泡 15 分钟后慢煮 30 分钟，自带淡淡椰奶清香",
+      "brewingEn": "Rinse, soak 15 min, and simmer 30 min for a naturally fragrant coconut-wood infusion",
+      "storyZh": "国医大师邓铁涛推崇的岭南「南芪」配伍：补脾肺之气、行水湿之滞，最适合一吃北黄芪就上火的气虚痰湿人群！",
+      "storyEn": "Beloved Cantonese Spleen-Lung tonic with subtle coconut aroma—builds Qi and drains dampness without triggering heat."
+    },
+    {
+      "id": "pear-lily-polygonatum-moist",
+      "zh": "雪梨百合玉竹润燥汤",
+      "en": "Snow Pear, Lily Bulb & Solomon’s Seal Moistening Soup",
+      "tagZh": "🍐 秋冬暖气房润肺",
+      "tagEn": "🍐 Deep Yin Moisture",
+      "isContrastTrap": false,
+      "recommendedConstitution": "yin-deficiency",
+      "pot": [
+        {
+          "id": "xueli",
+          "grams": 15
+        },
+        {
+          "id": "baihe",
+          "grams": 10
+        },
+        {
+          "id": "yuzhu",
+          "grams": 10
+        },
+        {
+          "id": "maidong",
+          "grams": 6
+        },
+        {
+          "id": "chenpi",
+          "grams": 3
+        }
+      ],
+      "brewingZh": "雪梨带皮去核切块，与玉竹麦冬百合小火慢炖 25 分钟",
+      "brewingEn": "Core unpeeled Snow Pear and simmer gently with Lily, Solomon’s Seal & Ophiopogon for 25 min",
+      "storyZh": "秋分至大雪暖气房干咳咽痒、皮肤起皮救星；少佐陈皮 3g 润而不寒滞，不额外加冰糖亦清甜怡人。",
+      "storyEn": "Replenishes Lung-Stomach fluids against dry autumn air and winter indoor heating without sugary heaviness."
+    },
+    {
+      "id": "ginger-brown-sugar-perilla",
+      "zh": "生姜红糖紫苏驱寒饮",
+      "en": "Fresh Ginger, Perilla & Brown Sugar Chill-Chaser",
+      "tagZh": "🔥 淋雨受寒救急饮",
+      "tagEn": "🔥 Warms Wind-Chill",
+      "isContrastTrap": false,
+      "recommendedConstitution": "yang-deficiency",
+      "pot": [
+        {
+          "id": "shengjiang",
+          "grams": 6
+        },
+        {
+          "id": "zisuye",
+          "grams": 5
+        },
+        {
+          "id": "hongtang",
+          "grams": 10
+        },
+        {
+          "id": "hongzao",
+          "grams": 6
+        }
+      ],
+      "brewingZh": "生姜红枣煮沸 10 分钟，下红糖紫苏叶煮 3 分钟趁温热饮下微汗",
+      "brewingEn": "Boil Ginger & Jujube 10 min, stir in Brown Sugar & Perilla for 3 min, sip hot",
+      "storyZh": "专用于淋雨吹冷风初起打喷嚏畏寒、或阳虚宫寒小腹冷痛；注意咽喉红肿黄痰之风热或湿热质严禁饮用！",
+      "storyEn": "Rapidly warms wind-cold chills and cold menstrual cramping; strictly avoid if throat is red/swollen or tongue coat is yellow."
+    },
+    {
+      "id": "jujube-seed-lily-sleep",
+      "zh": "酸枣仁百合茯苓安神饮",
+      "en": "Spiny Jujube Seed, Lily & Poria Sleep Brew",
+      "tagZh": "🌙 敛神定志助眠",
+      "tagEn": "🌙 Peaceful Night Tea",
+      "isContrastTrap": false,
+      "recommendedConstitution": "yin-deficiency",
+      "pot": [
+        {
+          "id": "suanzaoren",
+          "grams": 10
+        },
+        {
+          "id": "baihe",
+          "grams": 10
+        },
+        {
+          "id": "fuling",
+          "grams": 10
+        },
+        {
+          "id": "maidong",
+          "grams": 5
+        }
+      ],
+      "brewingZh": "炒酸枣仁捣碎后与茯苓百合麦冬慢煮 25 分钟，睡前 2 小时温服",
+      "brewingEn": "Crush roasted Jujube Seeds, simmer 25 min with Lily, Poria & Ophiopogon; sip 2 hrs before bed",
+      "storyZh": "脱胎于医圣张仲景《金匮要略》酸枣仁汤思路：养肝血、清心烦、宁脾神，改善思虑过度多梦易醒。",
+      "storyEn": "Rooted in Zhang Zhongjing’s classical Suanzaoren Tang: nourishes Liver blood and cools restless Heart heat for deeper sleep."
+    }
+  ],
+  "classicalConflicts": [
+    {
+      "id": "shibafan-gancao-haizao",
+      "type": "shibafan",
+      "severity": "danger",
+      "pair": [
+        "gancao",
+        "haizao"
+      ],
+      "badgeZh": "⛔ 十八反红线禁忌",
+      "badgeEn": "⛔ 18-Incompatibilities Red Alert",
+      "titleZh": "甘草 × 海藻：藻戟遂芫俱战草（严禁同壶）",
+      "titleEn": "Licorice × Sargassum Seaweed: Strictly Forbidden Classical Pair",
+      "detailZh": "《本草纲目》与《中国药典》明确收载【十八反】：「甘草反甘遂、京大戟、海藻、芫花」，同煮可能产生毒性或激烈不良反应，严禁同投！",
+      "detailEn": "Listed in the Pharmacopoeia under the “Eighteen Incompatibilities”: Licorice Root must NEVER be brewed together with Sargassum seaweed.",
+      "removeId": "haizao"
+    },
+    {
+      "id": "shijiuwei-dingxiang-yujin",
+      "type": "shijiuwei",
+      "severity": "danger",
+      "pair": [
+        "dingxiang",
+        "yujin"
+      ],
+      "badgeZh": "⛔ 十九畏配伍禁忌",
+      "badgeEn": "⛔ 19-Antagonisms Red Alert",
+      "titleZh": "丁香 × 郁金：丁香莫与郁金见（十九畏禁忌）",
+      "titleEn": "Clove × Curcuma (Yujin): Classical Nineteen Antagonisms Conflict",
+      "detailZh": "《十九畏》歌诀：「丁香莫与郁金见」，一温降一寒散，性味相激且药典列为配伍禁忌，请移除其一。",
+      "detailEn": "Classical “Nineteen Antagonisms” rule: Clove bud and Curcuma root are pharmacologically incompatible and should not be brewed together.",
+      "removeId": "yujin"
+    },
+    {
+      "id": "xiangwu-renshen-laifuzi",
+      "type": "qi-clash",
+      "severity": "warning",
+      "pair": [
+        "renshen",
+        "laifuzi"
+      ],
+      "badgeZh": "⚠️ 补泻相冲（参莱相恶）",
+      "badgeEn": "⚠️ Qi-Tonic vs Qi-Breaker Clash",
+      "titleZh": "人参 × 莱菔子：莱菔子破气下泄，抵消人参补气之力",
+      "titleEn": "Asian Ginseng × Radish Seed: Radish Seed Disperses Supplemented Qi",
+      "detailZh": "人参大补元气，莱菔子专司破气消胀；若非食积气滞实证需消补兼施，日常养生茶同煮会令补气效果大打折扣。",
+      "detailEn": "Radish seed strongly descends and disperses Qi, canceling out Ginseng’s Qi-tonifying effect unless intentionally prescribed for food stagnation.",
+      "removeId": "laifuzi"
+    },
+    {
+      "id": "xiangwu-xiyangshen-laifuzi",
+      "type": "qi-clash",
+      "severity": "warning",
+      "pair": [
+        "xiyangshen",
+        "laifuzi"
+      ],
+      "badgeZh": "⚠️ 补泻相冲提示",
+      "badgeEn": "⚠️ Tonic Efficiency Clash",
+      "titleZh": "西洋参 × 莱菔子：一补一破，气阴难固",
+      "titleEn": "American Ginseng × Radish Seed: Opposing Qi Vectors",
+      "detailZh": "西洋参清补气阴，莱菔子辛降破气；建议错开饮用或改用温和理气的陈皮 3g 代替莱菔子。",
+      "detailEn": "Swap Radish Seed for 3g Aged Tangerine Peel so Qi circulates gently without stripping American Ginseng’s tonic benefit.",
+      "removeId": "laifuzi"
+    },
+    {
+      "id": "xiangwu-dangshen-laifuzi",
+      "type": "qi-clash",
+      "severity": "warning",
+      "pair": [
+        "dangshen",
+        "laifuzi"
+      ],
+      "badgeZh": "⚠️ 补泻相抵提示",
+      "badgeEn": "⚠️ Codonopsis × Radish Seed Clash",
+      "titleZh": "党参 × 莱菔子：破气泄补，建议以陈皮代莱菔子",
+      "titleEn": "Codonopsis × Radish Seed: Replace Radish Seed with Tangerine Peel",
+      "detailZh": "党参健脾益肺，同投莱菔子易泄耗脾肺正气；若防胀气，佐陈皮或佛手更佳。",
+      "detailEn": "Use Tangerine Peel or Bergamot Citron instead of Radish Seed when pairing with Codonopsis.",
+      "removeId": "laifuzi"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "case-night-owl-designer",
+      "titleZh": "案例一 · 熬夜设计师的「黄芪苹果水」翻车谜题",
+      "titleEn": "Case 1 · The Night-Owl Designer’s Viral Astragalus Tea Backfire",
+      "patientZh": "28 岁视觉设计师，常年凌晨 2 点睡：下巴反复长红痘、嗓子干痛口腔溃疡，但一摸小腹和双脚却冰凉怕冷，喝冰美式必拉肚子。她照抄网红方「黄芪10g+红枣10g+桂圆8g+苹果」想提气色，结果连喝两杯喉咙冒烟长包——该如何改良配伍？",
+      "patientEn": "A 28-year-old designer sleeping at 2 AM has jawline acne, dry sore throat, and mouth ulcers — yet icy feet and a cold belly. Copying a viral “Astragalus + Jujube + Longan + Apple” tea gave her an instant throat flare-up. How should you rebalance the pot?",
+      "constitutionId": "upper-heat-lower-cold",
+      "options": [
+        {
+          "zh": "A. 撤掉桂圆红枣、黄芪减半，加入「麦冬 6g + 陈皮 3g」清上通中",
+          "en": "A. Remove Longan/Jujube, halve Astragalus, and add Ophiopogon 6g + Aged Tangerine Peel 3g",
+          "correct": true,
+          "explainZh": "满分辨证！此乃典型「上热下寒、中焦枢机不通」。撤去助火黏腻之桂圆，以麦冬清润上焦虚火、陈皮拨转中焦脾胃令补气下达，方能提气色而不上火！",
+          "explainEn": "Spot-on! Classic Upper-Heat Lower-Cold with a blocked Middle Jiao. Removing fiery Longan while adding Ophiopogon (cools Lung/Heart) and Tangerine Peel (opens the Middle-Jiao pivot) restores smooth equilibrium.",
+          "applyPresetId": "balanced-astragalus-ophiopogon-apple"
+        },
+        {
+          "zh": "B. 直接狂加蒲公英 15g + 金银花 15g 猛泻火气",
+          "en": "B. Dump in 15g Dandelion + 15g Honeysuckle to blast the heat down",
+          "correct": false,
+          "explainZh": "不可！大苦大寒直折中下焦微弱阳气，虽然嗓子暂时凉了，但会导致严重胃寒腹泻，令下寒更寒、虚火更浮！",
+          "explainEn": "Too harsh! Heavy bitter-cold herbs crush weak Spleen-Kidney Yang, triggering diarrhea and making floating deficiency fire rebound worse."
+        },
+        {
+          "zh": "C. 觉得是补得不够，再加人参 6g + 红糖 15g 硬顶过去",
+          "en": "C. Double down with 6g Asian Ginseng + 15g Brown Sugar",
+          "correct": false,
+          "explainZh": "火上浇油！中焦未通时强投温升峻补，热气全堵在胸膈咽喉，必致鼻血、剧烈咽痛与失眠。",
+          "explainEn": "Fuel on the fire! Strong warm-lifting tonics trapped above a blocked Middle Jiao will worsen ulcers, sore throat, and insomnia."
+        }
+      ]
+    },
+    {
+      "id": "case-damp-heat-acne",
+      "titleZh": "案例二 · 外卖宵夜党的「红糖姜枣茶」误区",
+      "titleEn": "Case 2 · Late-Night Takeout & Oily Damp-Heat",
+      "patientZh": "31 岁程序员，爱吃麻辣烧烤配冰奶茶：满脸油光红肿痘、早上嘴苦口臭、舌苔黄厚腻、大便黏滞冲不净，总觉得下午犯困没劲。同事劝他喝「生姜红糖桂圆茶」提神，对吗？应改投何方？",
+      "patientEn": "A 31-year-old engineer loves spicy BBQ & milk tea: oily inflamed acne, bitter morning taste, thick yellow greasy tongue coat, sticky stools, and afternoon sluggishness. Should he drink Ginger-Longan-Brown-Sugar tea for energy?",
+      "constitutionId": "damp-heat",
+      "options": [
+        {
+          "zh": "A. 对，下午犯困就是阳虚，猛喝生姜红糖水发汗",
+          "en": "A. Yes — afternoon fatigue means Yang deficiency; drink hot Ginger Brown-Sugar tea",
+          "correct": false,
+          "explainZh": "误判！「但见舌苔黄厚腻、口苦油痘」实乃湿热困脾所致之假困倦（湿困而非阳虚），喝红糖姜茶必致满脸爆痘！",
+          "explainEn": "Misdiagnosis! His heaviness comes from Damp-Heat bogging down Spleen clarity—sweet-hot brown sugar and ginger will inflame damp-heat acne."
+        },
+        {
+          "zh": "B. 改投「赤小豆 + 炒薏苡仁 + 淡竹叶 + 陈皮」，清利湿热分消走泄",
+          "en": "B. Brew Adzuki Bean + Roasted Coix + Bamboo Leaf + Tangerine Peel to drain Damp-Heat",
+          "correct": true,
+          "explainZh": "精准！湿热困阻须「分消走泄」：赤小豆淡竹叶导湿热从小便出，炒薏米陈皮醒脾化湿，湿去则神清痘消！",
+          "explainEn": "Exact match! Draining dampness and heat downward through urination while awakening Spleen movement clears the fog without sugary stagnation.",
+          "applyPot": [
+            {
+              "id": "chixiaodou",
+              "grams": 15
+            },
+            {
+              "id": "chaoyiyiren",
+              "grams": 15
+            },
+            {
+              "id": "danzhuye",
+              "grams": 5
+            },
+            {
+              "id": "chenpi",
+              "grams": 3
+            }
+          ]
+        },
+        {
+          "zh": "C. 用黑芝麻 + 黄精 + 老冰糖滋补润燥",
+          "en": "C. Simmer Black Sesame + Solomon’s Seal + Crystal Rock Sugar",
+          "correct": false,
+          "explainZh": "忌投！甘甜油润之品如油入面，会把湿热死死裹在体内，舌苔更厚腻。",
+          "explainEn": "Avoid! Sweet oily tonics trap dampness like oil kneaded into flour, making the yellow greasy tongue coating even heavier."
+        }
+      ]
+    },
+    {
+      "id": "case-eighteen-incompatibilities",
+      "titleZh": "案例三 · 药食安全红线「十八反」排查",
+      "titleEn": "Case 3 · Spotting the Classical Eighteen-Incompatibilities Red Line",
+      "patientZh": "有人听说海藻能软坚消结，觉得海藻煮水太苦咸，想随手抓一把「甘草」同煮调甜味。罗盘安全引擎会触发什么警报？",
+      "patientEn": "Someone wants to brew Sargassum seaweed (Haizao) and tosses in Licorice Root (Gancao) to sweeten the salty-bitter taste. What safety rule triggers?",
+      "constitutionId": "phlegm-dampness",
+      "options": [
+        {
+          "zh": "A. 触发【十八反红线禁忌】：藻戟遂芫俱战草，甘草严禁与海藻同壶！",
+          "en": "A. Triggers 18-Incompatibilities Red Alert: Licorice & Sargassum must NEVER be combined!",
+          "correct": true,
+          "explainZh": "完全正确！《中国药典》明确记载甘草反海藻、甘遂、京大戟、芫花，属硬性配伍红线，切勿自行混煮调甜。",
+          "explainEn": "Correct! Pharmacopoeia red line (“Eighteen Incompatibilities”): Licorice Root and Sargassum seaweed are strictly contraindicated together.",
+          "applyPot": [
+            {
+              "id": "chenpi",
+              "grams": 5
+            },
+            {
+              "id": "fuling",
+              "grams": 10
+            },
+            {
+              "id": "chaomaiya",
+              "grams": 10
+            }
+          ]
+        },
+        {
+          "zh": "B. 甘草是调和诸药的和事佬，配任何药材都安全",
+          "en": "B. Licorice harmonizes everything, so it is universally safe with any herb",
+          "correct": false,
+          "explainZh": "危险误区！甘草虽号「国老」，唯独遇海藻、甘遂、大戟、芫花即成【十八反】死敌！",
+          "explainEn": "Dangerous myth! Despite its harmonizing reputation, Licorice clashes violently with Sargassum, Kansui, Knoxia, and Genkwa."
+        },
+        {
+          "zh": "C. 多加点冰糖就能抵消冲突",
+          "en": "C. Adding rock sugar neutralizes the incompatibility",
+          "correct": false,
+          "explainZh": "绝不能抵消！十八反属药理配伍禁忌，不可靠加糖化解。",
+          "explainEn": "Sugar never neutralizes pharmacological incompatibilities—never combine them."
+        }
+      ]
+    },
+    {
+      "id": "case-daxue-icy-feet",
+      "titleZh": "案例四 · 大雪节气「咽干脚冰凉」引火归元法",
+      "titleEn": "Case 4 · Major Snow (Daxue): Sore Throat Above, Icy Soles Below",
+      "patientZh": "时值十二月大雪节气，室内暖气干燥嗓子冒火，但钻进被窝半宿脚底板还是冰凉难眠。如何运用《本草》寒温反佐之妙配一杯晚间茶？",
+      "patientEn": "During December’s Major Snow solar term, indoor heating leaves the throat parched while feet stay ice-cold under the covers. Which classical counter-pairing guides floating heat back down?",
+      "constitutionId": "upper-heat-lower-cold",
+      "options": [
+        {
+          "zh": "A. 重用麦冬 10g + 乌梅 6g 清敛上焦，少佐肉桂 3g 后下「引火归元」",
+          "en": "A. Generous Ophiopogon 10g + Smoked Plum 6g, plus tiny 3g Cinnamon steeped late to guide fire home",
+          "correct": true,
+          "explainZh": "深得古人反佐精髓！麦冬乌梅滋阴敛浮火，少许肉桂（不超3g）顺势把飘在咽喉的虚火引回肾经涌泉，再配合睡前揉按涌泉穴 KI1 妙不可言！",
+          "explainEn": "Masterful classical counter-pairing! Ophiopogon & Smoked Plum moisten and gather floating heat while a tiny 3g dose of Cinnamon draws warmth down to Kidney Yongquan (KI1).",
+          "applyPresetId": "cinnamon-ophiopogon-fire-return"
+        },
+        {
+          "zh": "B. 单投肉桂 15g + 干姜 15g 猛烧火炉",
+          "en": "B. Boil 15g Cinnamon + 15g Dried Ginger alone",
+          "correct": false,
+          "explainZh": "过犹不及！无麦冬乌梅制衡而重投辛热，在暖气房无异于干柴烈火，必致咽喉肿痛流鼻血。",
+          "explainEn": "Overdose! Heavy hot spices without Yin-moistening counterweights will scorch the throat in heated winter rooms."
+        },
+        {
+          "zh": "C. 睡前喝一大杯冰镇绿豆汤灭咽喉火",
+          "en": "C. Drink iced Mung Bean soup before bed",
+          "correct": false,
+          "explainZh": "大雪严冬饮冰寒绿豆最伤脾肾真阳，双脚更寒彻骨！",
+          "explainEn": "Iced Mung Bean in midwinter extinguishes Kidney-Spleen Yang and worsens icy extremities."
+        }
+      ]
+    }
+  ],
+  "botanicals": [
+    {
+      "id": "huangqi",
+      "zh": "黄芪",
+      "pinyin": "Huáng Qí",
+      "en": "Astragalus Root",
+      "latin": "Radix Astragali",
+      "category": "qi-tonic",
+      "homology": true,
+      "qiScore": 2.2,
+      "moistDryScore": 0.45,
+      "liftSinkScore": 0.78,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 1,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肺",
+        "脾"
+      ],
+      "meridiansEn": [
+        "Lung",
+        "Spleen"
+      ],
+      "jiao": {
+        "upper": 0.9,
+        "middle": 0.65,
+        "lower": 0.1
+      },
+      "pivotPower": 0.05,
+      "fireReturnPower": 0,
+      "cloyingScore": 0.25,
+      "potency": 1.35,
+      "defaultGrams": 10,
+      "soupColor": "#d9a441",
+      "giLoad": 0,
+      "flags": {
+        "tonic": true
+      },
+      "summary": {
+        "zh": "补气升阳要药；单用或配桂圆红枣极易把热气顶在上焦（口干长痘咽痛），上热下寒者必佐麦冬、陈皮。",
+        "en": "Potent Qi-lifting tonic; taken alone or with jujube/longan it traps rising heat in the Upper Jiao unless balanced with Ophiopogon & Tangerine Peel."
+      },
+      "qiLabel": {
+        "zh": "温",
+        "en": "Warm"
+      }
+    },
+    {
+      "id": "maidong",
+      "zh": "麦冬",
+      "pinyin": "Mài Dōng",
+      "en": "Ophiopogon Tuber",
+      "latin": "Radix Ophiopogonis",
+      "category": "yin-moist",
+      "homology": true,
+      "qiScore": -2,
+      "moistDryScore": -2.9,
+      "liftSinkScore": -0.42,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.45,
+        "sweet": 0.9,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "心",
+        "肺",
+        "胃"
+      ],
+      "meridiansEn": [
+        "Heart",
+        "Lung",
+        "Stomach"
+      ],
+      "jiao": {
+        "upper": -0.85,
+        "middle": -0.45,
+        "lower": -0.15
+      },
+      "pivotPower": 0.1,
+      "fireReturnPower": 0.72,
+      "cloyingScore": 0.2,
+      "potency": 1.25,
+      "defaultGrams": 6,
+      "soupColor": "#e6cf8b",
+      "giLoad": 0,
+      "flags": {
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "清润肺胃心火之黄金反制草本，能制衡黄芪、肉桂、姜枣之温燥，令补而不燥、润而不伤正。",
+        "en": "Golden Yin-moistening counterweight that tames warm-dry tonics like Astragalus and Cinnamon while soothing dry throat and Heart-Lung heat."
+      },
+      "qiLabel": {
+        "zh": "微寒/凉",
+        "en": "Cool"
+      }
+    },
+    {
+      "id": "chenpi",
+      "zh": "陈皮",
+      "pinyin": "Chén Pí",
+      "en": "Aged Tangerine Peel",
+      "latin": "Pericarpium Citri Reticulatae",
+      "category": "qi-pivot",
+      "homology": true,
+      "qiScore": 1.5,
+      "moistDryScore": 1.9,
+      "liftSinkScore": -0.25,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.65,
+        "sweet": 0,
+        "pungent": 0.85,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "肺"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Lung"
+      ],
+      "jiao": {
+        "upper": -0.1,
+        "middle": 0.45,
+        "lower": 0.15
+      },
+      "pivotPower": 0.95,
+      "fireReturnPower": 0.45,
+      "cloyingScore": 0,
+      "potency": 1.4,
+      "defaultGrams": 3,
+      "soupColor": "#c97a2b",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "中焦升降枢机第一良佐！一味陈皮拨动脾胃气机，化解红枣熟地麦冬之滋腻，引上焦郁火顺畅下行。",
+        "en": "Premier Middle-Jiao pivot herb; awakens Spleen movement, cuts cloying sweetness, and opens the conduit so trapped Upper-Jiao heat can descend."
+      },
+      "qiLabel": {
+        "zh": "微温",
+        "en": "Slightly Warm"
+      }
+    },
+    {
+      "id": "fuling",
+      "zh": "茯苓",
+      "pinyin": "Fú Líng",
+      "en": "Poria",
+      "latin": "Poria Cocos",
+      "category": "damp-drain",
+      "homology": true,
+      "qiScore": 0,
+      "moistDryScore": 1.6,
+      "liftSinkScore": -0.48,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.6,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "心",
+        "脾",
+        "肾"
+      ],
+      "meridiansEn": [
+        "Heart",
+        "Spleen",
+        "Kidney"
+      ],
+      "jiao": {
+        "upper": -0.1,
+        "middle": 0.25,
+        "lower": -0.15
+      },
+      "pivotPower": 0.55,
+      "fireReturnPower": 0.3,
+      "cloyingScore": 0,
+      "potency": 1,
+      "defaultGrams": 10,
+      "soupColor": "#efe5cc",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "甘淡平补、利水渗湿而不伤正气，既能健脾祛湿，又能宁心安神，四季皆宜。",
+        "en": "Gentle, neutral dampness-draining sclerotium that strengthens the Spleen and calms the Heart without harsh dryness."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "gouqi",
+      "zh": "枸杞",
+      "pinyin": "Gǒu Qǐ",
+      "en": "Goji Berry",
+      "latin": "Fructus Lycii",
+      "category": "yin-moist",
+      "homology": true,
+      "qiScore": 0.5,
+      "moistDryScore": -1.8,
+      "liftSinkScore": -0.15,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 1,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肝",
+        "肾",
+        "肺"
+      ],
+      "meridiansEn": [
+        "Liver",
+        "Kidney",
+        "Lung"
+      ],
+      "jiao": {
+        "upper": 0.05,
+        "middle": 0.05,
+        "lower": 0.45
+      },
+      "pivotPower": 0,
+      "fireReturnPower": 0.2,
+      "cloyingScore": 0.42,
+      "potency": 1.05,
+      "defaultGrams": 6,
+      "soupColor": "#d95b2b",
+      "giLoad": 1,
+      "flags": {
+        "tonic": true
+      },
+      "summary": {
+        "zh": "平补肝肾精血、明目润燥；熬夜眼干配菊花最佳，但湿热苔黄厚腻或腹泻时少投。",
+        "en": "Nourishes Liver-Kidney Yin and brightens tired eyes; pairs ideally with Chrysanthemum, though damp-heat constitutions should keep dosage modest."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "hongzao",
+      "zh": "红枣",
+      "pinyin": "Hóng Zǎo",
+      "en": "Jujube Red Date",
+      "latin": "Fructus Jujubae",
+      "category": "qi-tonic",
+      "homology": true,
+      "qiScore": 2.1,
+      "moistDryScore": -1.1,
+      "liftSinkScore": 0.32,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 1,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "胃",
+        "心"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Stomach",
+        "Heart"
+      ],
+      "jiao": {
+        "upper": 0.45,
+        "middle": 0.65,
+        "lower": 0.1
+      },
+      "pivotPower": 0,
+      "fireReturnPower": 0,
+      "cloyingScore": 0.72,
+      "potency": 1,
+      "defaultGrams": 10,
+      "soupColor": "#b8562c",
+      "giLoad": 3,
+      "flags": {
+        "tonic": true
+      },
+      "summary": {
+        "zh": "甘温补中养血，去核可减燥热；但甘甜黏腻，痰湿、湿热及控糖人群多投易腹胀助火。",
+        "en": "Sweet-warm blood and Spleen builder (remove pits to reduce heat); excess amounts create sticky dampness and raise glycemic load."
+      },
+      "qiLabel": {
+        "zh": "温",
+        "en": "Warm"
+      }
+    },
+    {
+      "id": "guiyuan",
+      "zh": "桂圆",
+      "pinyin": "Guī Yuán",
+      "en": "Longan Aril",
+      "latin": "Arillus Longan",
+      "category": "warm-yang",
+      "homology": true,
+      "qiScore": 3.1,
+      "moistDryScore": -0.9,
+      "liftSinkScore": 0.58,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 1,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "心",
+        "脾"
+      ],
+      "meridiansEn": [
+        "Heart",
+        "Spleen"
+      ],
+      "jiao": {
+        "upper": 0.95,
+        "middle": 0.55,
+        "lower": 0.05
+      },
+      "pivotPower": 0,
+      "fireReturnPower": 0,
+      "cloyingScore": 0.85,
+      "potency": 1.3,
+      "defaultGrams": 8,
+      "soupColor": "#9e4d25",
+      "giLoad": 3,
+      "flags": {
+        "tonic": true
+      },
+      "summary": {
+        "zh": "温补心脾要果，亦是网红养生茶「一喝就爆痘咽痛失眠」头号导火索！上热下寒与湿热质慎投。",
+        "en": "Warm-sweet Heart-Spleen tonic and the #1 culprit behind viral tea breakouts and sore throats in Upper-Heat or Damp-Heat constitutions."
+      },
+      "qiLabel": {
+        "zh": "温",
+        "en": "Warm"
+      }
+    },
+    {
+      "id": "juhua",
+      "zh": "菊花",
+      "pinyin": "Jú Huā",
+      "en": "Chrysanthemum Flower",
+      "latin": "Flos Chrysanthemi",
+      "category": "clear-heat",
+      "homology": true,
+      "qiScore": -2,
+      "moistDryScore": -0.35,
+      "liftSinkScore": 0.35,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.55,
+        "sweet": 0.7,
+        "pungent": 0.35,
+        "salty": 0
+      },
+      "meridians": [
+        "肺",
+        "肝"
+      ],
+      "meridiansEn": [
+        "Lung",
+        "Liver"
+      ],
+      "jiao": {
+        "upper": -0.8,
+        "middle": -0.15,
+        "lower": -0.3
+      },
+      "pivotPower": 0.2,
+      "fireReturnPower": 0.55,
+      "cloyingScore": 0,
+      "potency": 1.3,
+      "defaultGrams": 5,
+      "soupColor": "#e5cd6b",
+      "giLoad": 0,
+      "flags": {
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "轻清升散以清头目肝火，专解熬夜目赤咽干；阳虚便溏者需配枸杞或红枣制其微寒。",
+        "en": "Clears Liver wind-heat and brightens screen-strained eyes; pair with Goji berries if your digestion leans cool."
+      },
+      "qiLabel": {
+        "zh": "微寒/凉",
+        "en": "Cool"
+      }
+    },
+    {
+      "id": "jinyinhua",
+      "zh": "金银花",
+      "pinyin": "Jīn Yín Huā",
+      "en": "Honeysuckle Flower",
+      "latin": "Flos Lonicerae",
+      "category": "clear-heat",
+      "homology": true,
+      "qiScore": -3.2,
+      "moistDryScore": 0.2,
+      "liftSinkScore": 0.25,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.25,
+        "sweet": 0.85,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肺",
+        "心",
+        "胃"
+      ],
+      "meridiansEn": [
+        "Lung",
+        "Heart",
+        "Stomach"
+      ],
+      "jiao": {
+        "upper": -1,
+        "middle": -0.55,
+        "lower": -0.15
+      },
+      "pivotPower": 0.15,
+      "fireReturnPower": 0.5,
+      "cloyingScore": 0,
+      "potency": 1.45,
+      "defaultGrams": 5,
+      "soupColor": "#d8cf84",
+      "giLoad": 0,
+      "flags": {
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "清热解毒、疏散风热猛将，适于实火咽痛痘肿；中病即止，脾胃虚寒与上热下寒不宜久饮。",
+        "en": "Brisk heat-clearing blossom for acute sore throat or summer heat; avoid prolonged use in cold-stomach or Yang-deficient constitutions."
+      },
+      "qiLabel": {
+        "zh": "寒",
+        "en": "Cold"
+      }
+    },
+    {
+      "id": "meiguihua",
+      "zh": "玫瑰花",
+      "pinyin": "Méi Guī Huā",
+      "en": "Rose Bud",
+      "latin": "Flos Rosae Rugosae",
+      "category": "qi-pivot",
+      "homology": true,
+      "qiScore": 1.4,
+      "moistDryScore": 0.4,
+      "liftSinkScore": 0.22,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.45,
+        "sweet": 0.85,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肝",
+        "脾"
+      ],
+      "meridiansEn": [
+        "Liver",
+        "Spleen"
+      ],
+      "jiao": {
+        "upper": 0.2,
+        "middle": 0.4,
+        "lower": 0.35
+      },
+      "pivotPower": 0.8,
+      "fireReturnPower": 0.25,
+      "cloyingScore": 0,
+      "potency": 1.35,
+      "defaultGrams": 5,
+      "soupColor": "#c95a73",
+      "giLoad": 0,
+      "flags": {
+        "pregnancyCaution": "caution"
+      },
+      "summary": {
+        "zh": "芳香行气解郁、和血散瘀而不燥烈，专调生闷气胸胁胀与经前郁结；孕期及月经过多慎投。",
+        "en": "Aromatic Liver-Qi unblocker that gently moves blood stasis and eases emotional tension; use caution during pregnancy."
+      },
+      "qiLabel": {
+        "zh": "微温",
+        "en": "Slightly Warm"
+      }
+    },
+    {
+      "id": "shanzha",
+      "zh": "山楂",
+      "pinyin": "Shān Zhā",
+      "en": "Hawthorn Berry",
+      "latin": "Fructus Crataegi",
+      "category": "qi-pivot",
+      "homology": true,
+      "qiScore": 1,
+      "moistDryScore": 0.2,
+      "liftSinkScore": -0.52,
+      "flavors": {
+        "sour": 0.95,
+        "bitter": 0,
+        "sweet": 0.65,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "胃",
+        "肝"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Stomach",
+        "Liver"
+      ],
+      "jiao": {
+        "upper": -0.05,
+        "middle": 0.35,
+        "lower": 0.25
+      },
+      "pivotPower": 0.68,
+      "fireReturnPower": 0.2,
+      "cloyingScore": 0,
+      "potency": 1.15,
+      "defaultGrams": 6,
+      "soupColor": "#c4493a",
+      "giLoad": 1,
+      "flags": {
+        "pregnancyCaution": "caution"
+      },
+      "summary": {
+        "zh": "消肉食油腻积滞、活血化瘀；胃酸过多忌空腹浓饮，孕期慎大量投壶。",
+        "en": "Dissolves heavy greasy food stagnation and invigorates blood; avoid on an empty acid-sensitive stomach or in high doses during pregnancy."
+      },
+      "qiLabel": {
+        "zh": "微温",
+        "en": "Slightly Warm"
+      }
+    },
+    {
+      "id": "wumei",
+      "zh": "乌梅",
+      "pinyin": "Wū Méi",
+      "en": "Smoked Plum",
+      "latin": "Fructus Mume",
+      "category": "yin-moist",
+      "homology": true,
+      "qiScore": -0.2,
+      "moistDryScore": -2.2,
+      "liftSinkScore": -0.68,
+      "flavors": {
+        "sour": 1,
+        "bitter": 0,
+        "sweet": 0.2,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肝",
+        "脾",
+        "肺",
+        "大肠"
+      ],
+      "meridiansEn": [
+        "Liver",
+        "Spleen",
+        "Lung",
+        "Large Intestine"
+      ],
+      "jiao": {
+        "upper": -0.45,
+        "middle": -0.1,
+        "lower": 0.2
+      },
+      "pivotPower": 0.35,
+      "fireReturnPower": 0.82,
+      "cloyingScore": 0.1,
+      "potency": 1.25,
+      "defaultGrams": 10,
+      "soupColor": "#6d3d2e",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "酸甘化阴、敛浮火归下元！古法乌梅三豆饮核心，专收熬夜虚火外越、口渴欲饮而不解。",
+        "en": "Sour-astringent plum that generates fluids with sweet herbs and anchors floating deficiency fire back to its root."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "sangshen",
+      "zh": "桑葚",
+      "pinyin": "Sāng Shèn",
+      "en": "Mulberry Fruit",
+      "latin": "Fructus Mori",
+      "category": "yin-moist",
+      "homology": true,
+      "qiScore": -1.8,
+      "moistDryScore": -2.6,
+      "liftSinkScore": -0.45,
+      "flavors": {
+        "sour": 0.6,
+        "bitter": 0,
+        "sweet": 0.95,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "心",
+        "肝",
+        "肾"
+      ],
+      "meridiansEn": [
+        "Heart",
+        "Liver",
+        "Kidney"
+      ],
+      "jiao": {
+        "upper": -0.25,
+        "middle": -0.25,
+        "lower": -0.45
+      },
+      "pivotPower": 0,
+      "fireReturnPower": 0.55,
+      "cloyingScore": 0.45,
+      "potency": 1.05,
+      "defaultGrams": 10,
+      "soupColor": "#5c2849",
+      "giLoad": 2,
+      "flags": {
+        "tonic": true,
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "滋肝肾真阴、乌发润燥佳果；脾虚便溏及控糖人群宜少投并佐陈皮生姜。",
+        "en": "Deeply nourishes Liver-Kidney Yin and blood; balance with Tangerine Peel if digestion is loose."
+      },
+      "qiLabel": {
+        "zh": "微寒/凉",
+        "en": "Cool"
+      }
+    },
+    {
+      "id": "heizhima",
+      "zh": "黑芝麻",
+      "pinyin": "Hēi Zhī Ma",
+      "en": "Black Sesame Seed",
+      "latin": "Semen Sesami Nigrum",
+      "category": "yin-moist",
+      "homology": true,
+      "qiScore": 0.2,
+      "moistDryScore": -2.4,
+      "liftSinkScore": -0.4,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.95,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肝",
+        "肾",
+        "大肠"
+      ],
+      "meridiansEn": [
+        "Liver",
+        "Kidney",
+        "Large Intestine"
+      ],
+      "jiao": {
+        "upper": 0,
+        "middle": -0.1,
+        "lower": 0.35
+      },
+      "pivotPower": 0,
+      "fireReturnPower": 0.3,
+      "cloyingScore": 0.65,
+      "potency": 0.85,
+      "defaultGrams": 10,
+      "soupColor": "#4c4643",
+      "giLoad": 0,
+      "flags": {
+        "tonic": true
+      },
+      "summary": {
+        "zh": "补肝肾益精血、润肠通便；富含油脂较滑润，痰湿腹泻者慎投。",
+        "en": "Replenishes Liver-Kidney essence and moistens dry intestines; rich oils require caution in loose-stool or phlegm-damp states."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "chaoyiyiren",
+      "zh": "炒薏苡仁",
+      "pinyin": "Chǎo Yì Yǐ Rén",
+      "en": "Roasted Job’s Tears",
+      "latin": "Semen Coicis Praeparatum",
+      "category": "damp-drain",
+      "homology": true,
+      "qiScore": -0.7,
+      "moistDryScore": 2.3,
+      "liftSinkScore": -0.52,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.65,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "胃",
+        "肺"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Stomach",
+        "Lung"
+      ],
+      "jiao": {
+        "upper": -0.1,
+        "middle": 0.15,
+        "lower": -0.35
+      },
+      "pivotPower": 0.45,
+      "fireReturnPower": 0.25,
+      "cloyingScore": 0,
+      "potency": 0.9,
+      "defaultGrams": 15,
+      "soupColor": "#e8dec3",
+      "giLoad": 1,
+      "flags": {
+        "pregnancyCaution": "avoid"
+      },
+      "summary": {
+        "zh": "麸炒或清炒后大减生薏米之寒性，健脾渗湿不伤胃；孕期仍须慎用/忌用。",
+        "en": "Roasting tames raw coix coldness so it drains dampness while supporting the Spleen; avoid during pregnancy."
+      },
+      "qiLabel": {
+        "zh": "微寒/凉",
+        "en": "Cool"
+      }
+    },
+    {
+      "id": "qianshi",
+      "zh": "芡实",
+      "pinyin": "Qiàn Shí",
+      "en": "Gordon Euryale Seed",
+      "latin": "Semen Euryales",
+      "category": "damp-drain",
+      "homology": true,
+      "qiScore": 0.2,
+      "moistDryScore": 1.4,
+      "liftSinkScore": -0.55,
+      "flavors": {
+        "sour": 0.25,
+        "bitter": 0,
+        "sweet": 0.75,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "肾"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Kidney"
+      ],
+      "jiao": {
+        "upper": 0,
+        "middle": 0.35,
+        "lower": 0.45
+      },
+      "pivotPower": 0.25,
+      "fireReturnPower": 0.25,
+      "cloyingScore": 0.15,
+      "potency": 0.85,
+      "defaultGrams": 10,
+      "soupColor": "#dfd1b4",
+      "giLoad": 1,
+      "flags": {
+        "tonic": true
+      },
+      "summary": {
+        "zh": "水中人参，脾肾双补、祛湿止泻固精；性质收涩，大便干结腹胀者少投。",
+        "en": "“Water Ginseng” that firms Kidney essence and drains Spleen dampness; use lightly if constipated."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "lianzi",
+      "zh": "莲子",
+      "pinyin": "Lián Zǐ",
+      "en": "Lotus Seed",
+      "latin": "Semen Nelumbinis",
+      "category": "qi-tonic",
+      "homology": true,
+      "qiScore": 0,
+      "moistDryScore": 0.6,
+      "liftSinkScore": -0.35,
+      "flavors": {
+        "sour": 0.2,
+        "bitter": 0,
+        "sweet": 0.85,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "肾",
+        "心"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Kidney",
+        "Heart"
+      ],
+      "jiao": {
+        "upper": -0.15,
+        "middle": 0.35,
+        "lower": 0.35
+      },
+      "pivotPower": 0.2,
+      "fireReturnPower": 0.35,
+      "cloyingScore": 0.15,
+      "potency": 0.85,
+      "defaultGrams": 10,
+      "soupColor": "#ece1c8",
+      "giLoad": 1,
+      "flags": {
+        "tonic": true
+      },
+      "summary": {
+        "zh": "平补脾肾、养心安神、交通上下焦，性质中正平和。",
+        "en": "Neutral, calming seed that strengthens Spleen digestion while anchoring Heart-Kidney harmony."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "baihe",
+      "zh": "百合",
+      "pinyin": "Bǎi Hé",
+      "en": "Lily Bulb",
+      "latin": "Bulbus Lilii",
+      "category": "yin-moist",
+      "homology": true,
+      "qiScore": -1.6,
+      "moistDryScore": -2.4,
+      "liftSinkScore": -0.32,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.25,
+        "sweet": 0.85,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "心",
+        "肺"
+      ],
+      "meridiansEn": [
+        "Heart",
+        "Lung"
+      ],
+      "jiao": {
+        "upper": -0.65,
+        "middle": -0.2,
+        "lower": 0
+      },
+      "pivotPower": 0.1,
+      "fireReturnPower": 0.55,
+      "cloyingScore": 0.15,
+      "potency": 1,
+      "defaultGrams": 10,
+      "soupColor": "#efe6cf",
+      "giLoad": 0,
+      "flags": {
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "清心安神、润肺止咳，专克秋冬干咳与思虑虚烦不眠。",
+        "en": "Moistens Lung dryness and clears restless Heart heat for peaceful sleep."
+      },
+      "qiLabel": {
+        "zh": "微寒/凉",
+        "en": "Cool"
+      }
+    },
+    {
+      "id": "yuzhu",
+      "zh": "玉竹",
+      "pinyin": "Yù Zhú",
+      "en": "Fragrant Solomon’s Seal",
+      "latin": "Rhizoma Polygonati Odorati",
+      "category": "yin-moist",
+      "homology": true,
+      "qiScore": -1.3,
+      "moistDryScore": -2.8,
+      "liftSinkScore": -0.22,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.95,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肺",
+        "胃"
+      ],
+      "meridiansEn": [
+        "Lung",
+        "Stomach"
+      ],
+      "jiao": {
+        "upper": -0.55,
+        "middle": -0.45,
+        "lower": 0
+      },
+      "pivotPower": 0.1,
+      "fireReturnPower": 0.5,
+      "cloyingScore": 0.18,
+      "potency": 1.05,
+      "defaultGrams": 10,
+      "soupColor": "#e2cb8f",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "养阴润燥而不恋邪、生津止渴而不腻膈，阴虚口干皮肤燥痒首选。",
+        "en": "Moistens Lung and Stomach Yin smoothly without trapping pathogens or feeling heavy."
+      },
+      "qiLabel": {
+        "zh": "微寒/凉",
+        "en": "Cool"
+      }
+    },
+    {
+      "id": "huangjing",
+      "zh": "黄精",
+      "pinyin": "Huáng Jīng",
+      "en": "King Solomon’s Seal",
+      "latin": "Rhizoma Polygonati",
+      "category": "yin-moist",
+      "homology": true,
+      "qiScore": 0.3,
+      "moistDryScore": -2.3,
+      "liftSinkScore": -0.35,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 1,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "肺",
+        "肾"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Lung",
+        "Kidney"
+      ],
+      "jiao": {
+        "upper": 0.05,
+        "middle": 0.25,
+        "lower": 0.55
+      },
+      "pivotPower": 0,
+      "fireReturnPower": 0.35,
+      "cloyingScore": 0.68,
+      "potency": 1.1,
+      "defaultGrams": 10,
+      "soupColor": "#6b4728",
+      "giLoad": 1,
+      "flags": {
+        "tonic": true
+      },
+      "summary": {
+        "zh": "九蒸九晒气阴双补、填精髓；质地较滋腻，宜配陈皮或砂仁同煮防胀闷。",
+        "en": "Deeply replenishes Qi, Yin, and Kidney essence; pair with Tangerine Peel or Amomum to prevent fullness."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "shihu",
+      "zh": "石斛",
+      "pinyin": "Shí Hú",
+      "en": "Dendrobium Stem",
+      "latin": "Caulis Dendrobii",
+      "category": "yin-moist",
+      "homology": true,
+      "qiScore": -2.2,
+      "moistDryScore": -3.1,
+      "liftSinkScore": -0.42,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.9,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "胃",
+        "肾"
+      ],
+      "meridiansEn": [
+        "Stomach",
+        "Kidney"
+      ],
+      "jiao": {
+        "upper": -0.35,
+        "middle": -0.65,
+        "lower": -0.45
+      },
+      "pivotPower": 0,
+      "fireReturnPower": 0.68,
+      "cloyingScore": 0.25,
+      "potency": 1.35,
+      "defaultGrams": 5,
+      "soupColor": "#cfd38f",
+      "giLoad": 0,
+      "flags": {
+        "tonic": true,
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "中华滋阴仙草，专救熬夜烟酒伤胃阴、口干舌红少苔；阳虚苔白滑腻者忌单饮。",
+        "en": "Premier Yin-restoring stem for night-owl dry mouth and peeled red tongue; avoid if tongue coating is thick white and cold."
+      },
+      "qiLabel": {
+        "zh": "微寒/凉",
+        "en": "Cool"
+      }
+    },
+    {
+      "id": "xiyangshen",
+      "zh": "西洋参",
+      "pinyin": "Xī Yáng Shēn",
+      "en": "American Ginseng",
+      "latin": "Radix Panacis Quinquefolii",
+      "category": "qi-tonic",
+      "homology": true,
+      "qiScore": -2,
+      "moistDryScore": -1.8,
+      "liftSinkScore": -0.2,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.45,
+        "sweet": 0.85,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "心",
+        "肺",
+        "肾"
+      ],
+      "meridiansEn": [
+        "Heart",
+        "Lung",
+        "Kidney"
+      ],
+      "jiao": {
+        "upper": -0.5,
+        "middle": 0.1,
+        "lower": -0.15
+      },
+      "pivotPower": 0.1,
+      "fireReturnPower": 0.6,
+      "cloyingScore": 0.1,
+      "potency": 1.5,
+      "defaultGrams": 3,
+      "soupColor": "#e6d69d",
+      "giLoad": 0,
+      "flags": {
+        "tonic": true,
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "清补气阴、补而不燥！气虚兼阴虚上火（吃黄芪党参上火者）之理想替代，忌配莱菔子破气。",
+        "en": "Cool Qi-and-Yin tonic ideal for fatigued night-owls who overheat on Astragalus or Asian Ginseng; do not combine with Radish Seed."
+      },
+      "qiLabel": {
+        "zh": "微寒/凉",
+        "en": "Cool"
+      }
+    },
+    {
+      "id": "dangshen",
+      "zh": "党参",
+      "pinyin": "Dǎng Shēn",
+      "en": "Codonopsis Root",
+      "latin": "Radix Codonopsis",
+      "category": "qi-tonic",
+      "homology": true,
+      "qiScore": 0.9,
+      "moistDryScore": -0.5,
+      "liftSinkScore": 0.35,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 1,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "肺"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Lung"
+      ],
+      "jiao": {
+        "upper": 0.4,
+        "middle": 0.55,
+        "lower": 0.05
+      },
+      "pivotPower": 0.05,
+      "fireReturnPower": 0,
+      "cloyingScore": 0.3,
+      "potency": 1.2,
+      "defaultGrams": 10,
+      "soupColor": "#d4a659",
+      "giLoad": 0,
+      "flags": {
+        "tonic": true
+      },
+      "summary": {
+        "zh": "性味比黄芪人参平缓温润，健脾益肺养血生津；外感发烧时禁投。",
+        "en": "Gentler Spleen-Lung Qi and blood builder than Astragalus; avoid during acute colds or fevers."
+      },
+      "qiLabel": {
+        "zh": "微温",
+        "en": "Slightly Warm"
+      }
+    },
+    {
+      "id": "wuzhimaotao",
+      "zh": "五指毛桃",
+      "pinyin": "Wǔ Zhǐ Máo Táo",
+      "en": "Ficus Hirta Root (Southern Astragalus)",
+      "latin": "Radix Fici Hirtae",
+      "category": "qi-tonic",
+      "homology": true,
+      "qiScore": 0.8,
+      "moistDryScore": 1.35,
+      "liftSinkScore": 0.22,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.9,
+        "pungent": 0.25,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "肺",
+        "肝"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Lung",
+        "Liver"
+      ],
+      "jiao": {
+        "upper": 0.2,
+        "middle": 0.6,
+        "lower": 0.1
+      },
+      "pivotPower": 0.65,
+      "fireReturnPower": 0.2,
+      "cloyingScore": 0,
+      "potency": 1.05,
+      "defaultGrams": 15,
+      "soupColor": "#d9b577",
+      "giLoad": 0,
+      "flags": {
+        "tonic": true
+      },
+      "summary": {
+        "zh": "岭南「南芪」，带淡淡椰奶香，补气健脾化湿而极少上火，气虚痰湿与上热下寒皆宜！",
+        "en": "“Southern Astragalus” with natural coconut aroma; tonifies Spleen Qi and drains dampness without triggering Upper-Jiao fire."
+      },
+      "qiLabel": {
+        "zh": "微温",
+        "en": "Slightly Warm"
+      }
+    },
+    {
+      "id": "rougui",
+      "zh": "肉桂",
+      "pinyin": "Ròu Guì",
+      "en": "Cinnamon Bark",
+      "latin": "Cortex Cinnamomi",
+      "category": "warm-yang",
+      "homology": true,
+      "qiScore": 4.5,
+      "moistDryScore": 2.6,
+      "liftSinkScore": -0.55,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.65,
+        "pungent": 1,
+        "salty": 0
+      },
+      "meridians": [
+        "肾",
+        "脾",
+        "心",
+        "肝"
+      ],
+      "meridiansEn": [
+        "Kidney",
+        "Spleen",
+        "Heart",
+        "Liver"
+      ],
+      "jiao": {
+        "upper": 0.25,
+        "middle": 0.6,
+        "lower": 1.15
+      },
+      "pivotPower": 0.35,
+      "fireReturnPower": 0.88,
+      "cloyingScore": 0,
+      "potency": 1.85,
+      "defaultGrams": 3,
+      "soupColor": "#a4532b",
+      "giLoad": 0,
+      "flags": {
+        "pregnancyCaution": "avoid"
+      },
+      "summary": {
+        "zh": "少佐 1.5–3g 配麦冬可「引火归元」，导上浮虚火下温肾足；量大 (>5g) 则大热助火伤阴，孕期忌用。",
+        "en": "At tiny doses (1.5–3g) paired with Ophiopogon, it guides floating fire back to warm icy feet; large doses overheat Yin."
+      },
+      "qiLabel": {
+        "zh": "大热",
+        "en": "Great Heat"
+      }
+    },
+    {
+      "id": "ganjiang",
+      "zh": "干姜",
+      "pinyin": "Gān Jiāng",
+      "en": "Dried Ginger Rhizome",
+      "latin": "Rhizoma Zingiberis",
+      "category": "warm-yang",
+      "homology": true,
+      "qiScore": 3.9,
+      "moistDryScore": 2.9,
+      "liftSinkScore": 0.2,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0,
+        "pungent": 1,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "胃",
+        "肾",
+        "心",
+        "肺"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Stomach",
+        "Kidney",
+        "Heart",
+        "Lung"
+      ],
+      "jiao": {
+        "upper": 0.35,
+        "middle": 1,
+        "lower": 0.65
+      },
+      "pivotPower": 0.45,
+      "fireReturnPower": 0,
+      "cloyingScore": 0,
+      "potency": 1.65,
+      "defaultGrams": 3,
+      "soupColor": "#d19d47",
+      "giLoad": 0,
+      "flags": {
+        "pregnancyCaution": "caution"
+      },
+      "summary": {
+        "zh": "守而不走，专温中焦脾胃冷痛、寒饮腹泻；阴虚内热口干咽痛者忌单投。",
+        "en": "Deeply warms Middle-Jiao Spleen Yang against cold belly pain; avoid in Yin-deficient dry heat."
+      },
+      "qiLabel": {
+        "zh": "热",
+        "en": "Hot"
+      }
+    },
+    {
+      "id": "shengjiang",
+      "zh": "生姜",
+      "pinyin": "Shēng Jiāng",
+      "en": "Fresh Ginger",
+      "latin": "Rhizoma Zingiberis Recens",
+      "category": "warm-yang",
+      "homology": true,
+      "qiScore": 2.3,
+      "moistDryScore": 1.5,
+      "liftSinkScore": 0.65,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0,
+        "pungent": 0.95,
+        "salty": 0
+      },
+      "meridians": [
+        "肺",
+        "脾",
+        "胃"
+      ],
+      "meridiansEn": [
+        "Lung",
+        "Spleen",
+        "Stomach"
+      ],
+      "jiao": {
+        "upper": 0.6,
+        "middle": 0.65,
+        "lower": 0.05
+      },
+      "pivotPower": 0.55,
+      "fireReturnPower": 0,
+      "cloyingScore": 0,
+      "potency": 1.15,
+      "defaultGrams": 5,
+      "soupColor": "#e2c56e",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "走而不守，发散风寒、温胃止呕，亦可佐制凉茶寒性。",
+        "en": "Disperses wind-cold, warms the Stomach, and softens the chill of cooling herbs."
+      },
+      "qiLabel": {
+        "zh": "温",
+        "en": "Warm"
+      }
+    },
+    {
+      "id": "zisuye",
+      "zh": "紫苏叶",
+      "pinyin": "Zǐ Sū Yè",
+      "en": "Perilla Leaf",
+      "latin": "Folium Perillae",
+      "category": "qi-pivot",
+      "homology": true,
+      "qiScore": 2,
+      "moistDryScore": 1.35,
+      "liftSinkScore": 0.52,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0,
+        "pungent": 0.9,
+        "salty": 0
+      },
+      "meridians": [
+        "肺",
+        "脾"
+      ],
+      "meridiansEn": [
+        "Lung",
+        "Spleen"
+      ],
+      "jiao": {
+        "upper": 0.45,
+        "middle": 0.55,
+        "lower": 0.05
+      },
+      "pivotPower": 0.82,
+      "fireReturnPower": 0.15,
+      "cloyingScore": 0,
+      "potency": 1.3,
+      "defaultGrams": 5,
+      "soupColor": "#8d5b6c",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "宋代第一熟水香草！外散空调风寒、内宽胸腹气滞，海鲜寒凉后饮之尤佳，不宜久煮以免挥发。",
+        "en": "Beloved Song-Dynasty aromatic infusion leaf; releases chill and unblocks chest/stomach Qi—steep briefly rather than overboiling."
+      },
+      "qiLabel": {
+        "zh": "温",
+        "en": "Warm"
+      }
+    },
+    {
+      "id": "bohe",
+      "zh": "薄荷",
+      "pinyin": "Bò He",
+      "en": "Peppermint Leaf",
+      "latin": "Herba Menthae",
+      "category": "clear-heat",
+      "homology": true,
+      "qiScore": -2.2,
+      "moistDryScore": 0.45,
+      "liftSinkScore": 0.68,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0,
+        "pungent": 0.95,
+        "salty": 0
+      },
+      "meridians": [
+        "肺",
+        "肝"
+      ],
+      "meridiansEn": [
+        "Lung",
+        "Liver"
+      ],
+      "jiao": {
+        "upper": -0.75,
+        "middle": 0.1,
+        "lower": -0.1
+      },
+      "pivotPower": 0.72,
+      "fireReturnPower": 0.35,
+      "cloyingScore": 0,
+      "potency": 1.4,
+      "defaultGrams": 3,
+      "soupColor": "#9fc590",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "清利头目咽喉、疏肝透郁，少佐 3g 即可拨散上焦闷热与肝郁。",
+        "en": "Refreshing aromatic leaf that clears head/throat heat and vents constrained Liver Qi."
+      },
+      "qiLabel": {
+        "zh": "微寒/凉",
+        "en": "Cool"
+      }
+    },
+    {
+      "id": "gancao",
+      "zh": "甘草",
+      "pinyin": "Gān Cǎo",
+      "en": "Licorice Root",
+      "latin": "Radix et Rhizoma Glycyrrhizae",
+      "category": "qi-tonic",
+      "homology": true,
+      "qiScore": 0,
+      "moistDryScore": -0.8,
+      "liftSinkScore": 0,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 1,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "心",
+        "肺",
+        "脾",
+        "胃"
+      ],
+      "meridiansEn": [
+        "Heart",
+        "Lung",
+        "Spleen",
+        "Stomach"
+      ],
+      "jiao": {
+        "upper": -0.1,
+        "middle": 0.25,
+        "lower": 0
+      },
+      "pivotPower": 0.3,
+      "fireReturnPower": 0.2,
+      "cloyingScore": 0.35,
+      "potency": 1.2,
+      "defaultGrams": 3,
+      "soupColor": "#dcb862",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "国老调和诸药、缓急利咽；注意【十八反】严禁与海藻、甘遂、大戟、芫花同投！水肿高血压勿久服。",
+        "en": "Harmonizes harsh herbs and soothes the throat; strictly contraindicated with Sargassum seaweed (Eighteen Incompatibilities)."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "juemingzi",
+      "zh": "决明子",
+      "pinyin": "Jué Míng Zǐ",
+      "en": "Roasted Cassia Seed",
+      "latin": "Semen Cassiae",
+      "category": "clear-heat",
+      "homology": true,
+      "qiScore": -2.4,
+      "moistDryScore": -1.1,
+      "liftSinkScore": -0.68,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.65,
+        "sweet": 0.5,
+        "pungent": 0,
+        "salty": 0.35
+      },
+      "meridians": [
+        "肝",
+        "大肠"
+      ],
+      "meridiansEn": [
+        "Liver",
+        "Large Intestine"
+      ],
+      "jiao": {
+        "upper": -0.45,
+        "middle": -0.35,
+        "lower": -0.65
+      },
+      "pivotPower": 0.2,
+      "fireReturnPower": 0.6,
+      "cloyingScore": 0,
+      "potency": 1.25,
+      "defaultGrams": 10,
+      "soupColor": "#8d6236",
+      "giLoad": 0,
+      "flags": {
+        "pregnancyCaution": "caution",
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "清肝明目、降火通便，炒熟用减寒滑；脾虚便溏、低血压及孕期慎投。",
+        "en": "Clears Liver fire for red eyes and dry constipation; avoid if prone to loose stools or during pregnancy."
+      },
+      "qiLabel": {
+        "zh": "寒",
+        "en": "Cold"
+      }
+    },
+    {
+      "id": "suanzaoren",
+      "zh": "酸枣仁",
+      "pinyin": "Suān Zǎo Rén",
+      "en": "Spiny Jujube Seed",
+      "latin": "Semen Ziziphi Spinosae",
+      "category": "blood-calm",
+      "homology": true,
+      "qiScore": 0,
+      "moistDryScore": -1.3,
+      "liftSinkScore": -0.52,
+      "flavors": {
+        "sour": 0.85,
+        "bitter": 0,
+        "sweet": 0.75,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肝",
+        "胆",
+        "心"
+      ],
+      "meridiansEn": [
+        "Liver",
+        "Gallbladder",
+        "Heart"
+      ],
+      "jiao": {
+        "upper": -0.25,
+        "middle": 0,
+        "lower": 0.25
+      },
+      "pivotPower": 0.1,
+      "fireReturnPower": 0.65,
+      "cloyingScore": 0.2,
+      "potency": 1.25,
+      "defaultGrams": 10,
+      "soupColor": "#9d744d",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "东方睡果，炒熟捣碎煎煮最佳，养心补肝、敛神助眠。",
+        "en": "Classic sleep-nourishing seed (crush roasted seeds before simmering) that anchors Liver魂 and calms Heart palpitations."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "foshou",
+      "zh": "佛手",
+      "pinyin": "Fó Shǒu",
+      "en": "Bergamot Citron",
+      "latin": "Fructus Citri Sarcodactylis",
+      "category": "qi-pivot",
+      "homology": true,
+      "qiScore": 1.3,
+      "moistDryScore": 1.4,
+      "liftSinkScore": -0.18,
+      "flavors": {
+        "sour": 0.35,
+        "bitter": 0.55,
+        "sweet": 0,
+        "pungent": 0.8,
+        "salty": 0
+      },
+      "meridians": [
+        "肝",
+        "脾",
+        "胃",
+        "肺"
+      ],
+      "meridiansEn": [
+        "Liver",
+        "Spleen",
+        "Stomach",
+        "Lung"
+      ],
+      "jiao": {
+        "upper": 0.05,
+        "middle": 0.45,
+        "lower": 0.15
+      },
+      "pivotPower": 0.9,
+      "fireReturnPower": 0.35,
+      "cloyingScore": 0,
+      "potency": 1.3,
+      "defaultGrams": 5,
+      "soupColor": "#dfc679",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "疏肝理气和胃而不伤阴燥烈，专治压力大胃胀嗳气，与玫瑰陈皮堪称绝配。",
+        "en": "Fragrant citrus finger that unblocks Liver-Stomach Qi stagnation gently without scorching Yin."
+      },
+      "qiLabel": {
+        "zh": "微温",
+        "en": "Slightly Warm"
+      }
+    },
+    {
+      "id": "laifuzi",
+      "zh": "莱菔子",
+      "pinyin": "Lái Fú Zǐ",
+      "en": "Radish Seed",
+      "latin": "Semen Raphani",
+      "category": "qi-pivot",
+      "homology": true,
+      "qiScore": -0.2,
+      "moistDryScore": 1.65,
+      "liftSinkScore": -0.78,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.55,
+        "pungent": 0.85,
+        "salty": 0
+      },
+      "meridians": [
+        "肺",
+        "脾",
+        "胃"
+      ],
+      "meridiansEn": [
+        "Lung",
+        "Spleen",
+        "Stomach"
+      ],
+      "jiao": {
+        "upper": -0.35,
+        "middle": -0.2,
+        "lower": -0.2
+      },
+      "pivotPower": 0.85,
+      "fireReturnPower": 0.35,
+      "cloyingScore": 0,
+      "potency": 1.35,
+      "defaultGrams": 6,
+      "soupColor": "#c9b377",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "降气化痰、消食除胀猛将；因破气下泄，气虚无食积者慎单用，且忌与人参/西洋参/党参同补相抵。",
+        "en": "Powerfully descends rebellious Qi and food bloating; avoid combining with Ginseng/Codonopsis tonics as it disperses supplemented Qi."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "pingguo",
+      "zh": "苹果",
+      "pinyin": "Píng Guǒ",
+      "en": "Apple Slice",
+      "latin": "Fructus Mali",
+      "category": "fruit-grain",
+      "homology": true,
+      "qiScore": -0.2,
+      "moistDryScore": -1.4,
+      "liftSinkScore": -0.15,
+      "flavors": {
+        "sour": 0.45,
+        "bitter": 0,
+        "sweet": 0.85,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "胃",
+        "肺"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Stomach",
+        "Lung"
+      ],
+      "jiao": {
+        "upper": -0.15,
+        "middle": 0.15,
+        "lower": 0
+      },
+      "pivotPower": 0.15,
+      "fireReturnPower": 0.2,
+      "cloyingScore": 0.1,
+      "potency": 0.55,
+      "defaultGrams": 15,
+      "soupColor": "#e8d089",
+      "giLoad": 1,
+      "flags": {},
+      "summary": {
+        "zh": "熟煮后果胶温和健脾、酸甘生津，能柔化草木药味；本身性平不致上火，上火多因同配了过量黄芪桂圆红枣。",
+        "en": "Simmered apple gently supports Spleen fluids and harmonizes herbal bitterness; neutral itself—fire usually comes from heavy Astragalus/Longan."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "xueli",
+      "zh": "雪梨",
+      "pinyin": "Xuě Lí",
+      "en": "Asian Snow Pear",
+      "latin": "Fructus Pyri",
+      "category": "fruit-grain",
+      "homology": true,
+      "qiScore": -2,
+      "moistDryScore": -2.8,
+      "liftSinkScore": -0.35,
+      "flavors": {
+        "sour": 0.25,
+        "bitter": 0,
+        "sweet": 0.9,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肺",
+        "胃"
+      ],
+      "meridiansEn": [
+        "Lung",
+        "Stomach"
+      ],
+      "jiao": {
+        "upper": -0.65,
+        "middle": -0.3,
+        "lower": 0
+      },
+      "pivotPower": 0.05,
+      "fireReturnPower": 0.45,
+      "cloyingScore": 0.15,
+      "potency": 0.65,
+      "defaultGrams": 15,
+      "soupColor": "#efe4b4",
+      "giLoad": 2,
+      "flags": {
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "秋燥暖气房润肺生津佳果，带皮同煮更润燥；脾胃虚寒腹泻者宜加陈皮或生姜两片。",
+        "en": "Classic autumn/winter Lung moistener for heated indoor air; add Tangerine Peel or Fresh Ginger if your stomach chills easily."
+      },
+      "qiLabel": {
+        "zh": "微寒/凉",
+        "en": "Cool"
+      }
+    },
+    {
+      "id": "heidou",
+      "zh": "黑豆",
+      "pinyin": "Hēi Dòu",
+      "en": "Black Soybean",
+      "latin": "Semen Sojae Nigrum",
+      "category": "fruit-grain",
+      "homology": true,
+      "qiScore": 0,
+      "moistDryScore": -0.6,
+      "liftSinkScore": -0.48,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.85,
+        "pungent": 0,
+        "salty": 0.25
+      },
+      "meridians": [
+        "脾",
+        "肾"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Kidney"
+      ],
+      "jiao": {
+        "upper": -0.1,
+        "middle": 0.1,
+        "lower": 0.45
+      },
+      "pivotPower": 0.15,
+      "fireReturnPower": 0.65,
+      "cloyingScore": 0.2,
+      "potency": 0.75,
+      "defaultGrams": 15,
+      "soupColor": "#5a4e5c",
+      "giLoad": 0,
+      "flags": {
+        "tonic": true
+      },
+      "summary": {
+        "zh": "肾之谷！炒香煮水引虚火归肾元、补肾水制相火，乌梅三豆饮核心底料。",
+        "en": "“Grain of the Kidneys”; roasted black beans nourish Kidney water and anchor floating Ministerial Fire."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "lvdou",
+      "zh": "绿豆",
+      "pinyin": "Lǜ Dòu",
+      "en": "Mung Bean",
+      "latin": "Semen Vignae Radiatae",
+      "category": "clear-heat",
+      "homology": true,
+      "qiScore": -2.8,
+      "moistDryScore": 0.6,
+      "liftSinkScore": -0.5,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.85,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "心",
+        "胃"
+      ],
+      "meridiansEn": [
+        "Heart",
+        "Stomach"
+      ],
+      "jiao": {
+        "upper": -0.65,
+        "middle": -0.55,
+        "lower": -0.25
+      },
+      "pivotPower": 0.2,
+      "fireReturnPower": 0.55,
+      "cloyingScore": 0,
+      "potency": 0.8,
+      "defaultGrams": 15,
+      "soupColor": "#a6ba77",
+      "giLoad": 0,
+      "flags": {
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "清心胃暑热毒火，开锅数分钟碧绿清汤最清热；阳虚肢冷者忌单饮，配黑豆乌梅则寒温得中。",
+        "en": "Clears summer-heat and Heart-Stomach fire; balanced cleanly when simmered with Black Beans and Smoked Plum."
+      },
+      "qiLabel": {
+        "zh": "寒",
+        "en": "Cold"
+      }
+    },
+    {
+      "id": "chixiaodou",
+      "zh": "赤小豆",
+      "pinyin": "Chì Xiǎo Dòu",
+      "en": "Adzuki Bean",
+      "latin": "Semen Vignae Angularis",
+      "category": "damp-drain",
+      "homology": true,
+      "qiScore": -0.5,
+      "moistDryScore": 2.5,
+      "liftSinkScore": -0.62,
+      "flavors": {
+        "sour": 0.35,
+        "bitter": 0,
+        "sweet": 0.75,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "心",
+        "小肠"
+      ],
+      "meridiansEn": [
+        "Heart",
+        "Small Intestine"
+      ],
+      "jiao": {
+        "upper": -0.2,
+        "middle": 0.05,
+        "lower": -0.45
+      },
+      "pivotPower": 0.35,
+      "fireReturnPower": 0.4,
+      "cloyingScore": 0,
+      "potency": 0.8,
+      "defaultGrams": 15,
+      "soupColor": "#a14b42",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "导心火与湿浊从小肠水液下行排出，祛下肢浮肿湿热要豆（注意选细长赤小豆而非圆红豆）。",
+        "en": "Drains dampness and Heart heat downward via urination; choose slender medicinal adzuki beans over round culinary red beans."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "hongtang",
+      "zh": "红糖",
+      "pinyin": "Hóng Táng",
+      "en": "Unrefined Brown Sugar",
+      "latin": "Saccharum Granorum",
+      "category": "warm-yang",
+      "homology": true,
+      "qiScore": 2.4,
+      "moistDryScore": -0.8,
+      "liftSinkScore": 0.3,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 1,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "胃",
+        "肝"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Stomach",
+        "Liver"
+      ],
+      "jiao": {
+        "upper": 0.25,
+        "middle": 0.65,
+        "lower": 0.45
+      },
+      "pivotPower": 0,
+      "fireReturnPower": 0,
+      "cloyingScore": 0.8,
+      "potency": 0.9,
+      "defaultGrams": 10,
+      "soupColor": "#7e371c",
+      "giLoad": 3,
+      "flags": {},
+      "summary": {
+        "zh": "温经散寒、缓急活血，适于风寒淋雨或虚寒痛经；湿热痘肌及高血糖人群忌投。",
+        "en": "Warms meridians and eases cold menstrual cramping; avoid in damp-heat acne or blood-sugar management."
+      },
+      "qiLabel": {
+        "zh": "温",
+        "en": "Warm"
+      }
+    },
+    {
+      "id": "sangye",
+      "zh": "霜桑叶",
+      "pinyin": "Shuāng Sāng Yè",
+      "en": "Frost Mulberry Leaf",
+      "latin": "Folium Mori",
+      "category": "clear-heat",
+      "homology": true,
+      "qiScore": -2.2,
+      "moistDryScore": -1.4,
+      "liftSinkScore": 0.15,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.5,
+        "sweet": 0.75,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肺",
+        "肝"
+      ],
+      "meridiansEn": [
+        "Lung",
+        "Liver"
+      ],
+      "jiao": {
+        "upper": -0.75,
+        "middle": -0.1,
+        "lower": -0.2
+      },
+      "pivotPower": 0.2,
+      "fireReturnPower": 0.5,
+      "cloyingScore": 0,
+      "potency": 1.25,
+      "defaultGrams": 5,
+      "soupColor": "#b7c77c",
+      "giLoad": 0,
+      "flags": {
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "经霜采摘清肺润燥、清肝止汗，对头面出油燥热及盗汗尤佳。",
+        "en": "Frost-harvested leaf that cools Lung dryness, calms Liver heat, and helps curb night sweats and facial oiliness."
+      },
+      "qiLabel": {
+        "zh": "微寒/凉",
+        "en": "Cool"
+      }
+    },
+    {
+      "id": "luohanguo",
+      "zh": "罗汉果",
+      "pinyin": "Luó Hàn Guǒ",
+      "en": "Monk Fruit",
+      "latin": "Fructus Momordicae",
+      "category": "yin-moist",
+      "homology": true,
+      "qiScore": -2,
+      "moistDryScore": -2,
+      "liftSinkScore": -0.28,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 1,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肺",
+        "大肠"
+      ],
+      "meridiansEn": [
+        "Lung",
+        "Large Intestine"
+      ],
+      "jiao": {
+        "upper": -0.7,
+        "middle": -0.15,
+        "lower": -0.25
+      },
+      "pivotPower": 0.1,
+      "fireReturnPower": 0.45,
+      "cloyingScore": 0,
+      "potency": 1.35,
+      "defaultGrams": 3,
+      "soupColor": "#9b642e",
+      "giLoad": 0,
+      "flags": {
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "清肺利咽润肠且零升糖负担！教师主播用嗓过度佳品，取 1/4 枚（约 3g）即够甜润。",
+        "en": "Zero-glycemic Lung-soothing fruit for hoarse voices and dry bowels; just 3g sweetens a whole pot."
+      },
+      "qiLabel": {
+        "zh": "微寒/凉",
+        "en": "Cool"
+      }
+    },
+    {
+      "id": "pangdahai",
+      "zh": "胖大海",
+      "pinyin": "Pàng Dà Hǎi",
+      "en": "Boat-Fruited Sterculia Seed",
+      "latin": "Semen Sterculiae Lychnophorae",
+      "category": "clear-heat",
+      "homology": true,
+      "qiScore": -2.8,
+      "moistDryScore": -1.3,
+      "liftSinkScore": 0.18,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.8,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肺",
+        "大肠"
+      ],
+      "meridiansEn": [
+        "Lung",
+        "Large Intestine"
+      ],
+      "jiao": {
+        "upper": -0.85,
+        "middle": -0.2,
+        "lower": -0.3
+      },
+      "pivotPower": 0.15,
+      "fireReturnPower": 0.35,
+      "cloyingScore": 0,
+      "potency": 1.4,
+      "defaultGrams": 3,
+      "soupColor": "#9e6c3f",
+      "giLoad": 0,
+      "flags": {
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "肺热失音、急性咽痛救急果，开音通便极快，声复即停勿长期代茶。",
+        "en": "Fast-acting throat opener for acute Lung-heat hoarseness; use short-term rather than daily."
+      },
+      "qiLabel": {
+        "zh": "寒",
+        "en": "Cold"
+      }
+    },
+    {
+      "id": "jiegeng",
+      "zh": "桔梗",
+      "pinyin": "Jié Gěng",
+      "en": "Platycodon Root",
+      "latin": "Radix Platycodonis",
+      "category": "qi-pivot",
+      "homology": true,
+      "qiScore": 0.2,
+      "moistDryScore": 0.9,
+      "liftSinkScore": 0.82,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.7,
+        "sweet": 0,
+        "pungent": 0.7,
+        "salty": 0
+      },
+      "meridians": [
+        "肺"
+      ],
+      "meridiansEn": [
+        "Lung"
+      ],
+      "jiao": {
+        "upper": 0.55,
+        "middle": 0.1,
+        "lower": -0.1
+      },
+      "pivotPower": 0.65,
+      "fireReturnPower": 0,
+      "cloyingScore": 0,
+      "potency": 1.3,
+      "defaultGrams": 5,
+      "soupColor": "#e5d7a9",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "诸药之舟楫，载药上浮直达咽喉胸膈，配甘草即《伤寒论》甘草桔梗利咽汤。",
+        "en": "“Boat of the apothecary” that carries herbal action upward to open Lung Qi and clear phlegm from the throat."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "lugen",
+      "zh": "芦根",
+      "pinyin": "Lú Gēn",
+      "en": "Phragmites Reed Rhizome",
+      "latin": "Rhizoma Phragmitis",
+      "category": "clear-heat",
+      "homology": true,
+      "qiScore": -2.5,
+      "moistDryScore": -2.1,
+      "liftSinkScore": -0.25,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.85,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肺",
+        "胃"
+      ],
+      "meridiansEn": [
+        "Lung",
+        "Stomach"
+      ],
+      "jiao": {
+        "upper": -0.65,
+        "middle": -0.55,
+        "lower": -0.1
+      },
+      "pivotPower": 0.25,
+      "fireReturnPower": 0.55,
+      "cloyingScore": 0,
+      "potency": 1,
+      "defaultGrams": 10,
+      "soupColor": "#e7dfb0",
+      "giLoad": 0,
+      "flags": {
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "清透肺胃燥热生津而不滋腻恋邪，风热感冒初起口干咽燥亦可用。",
+        "en": "Clears Lung-Stomach heat and generates clean fluids without trapping exterior pathogens."
+      },
+      "qiLabel": {
+        "zh": "寒",
+        "en": "Cold"
+      }
+    },
+    {
+      "id": "pugongying",
+      "zh": "蒲公英",
+      "pinyin": "Pú Gōng Yīng",
+      "en": "Dandelion Herb",
+      "latin": "Herba Taraxaci",
+      "category": "clear-heat",
+      "homology": true,
+      "qiScore": -3.4,
+      "moistDryScore": 1.4,
+      "liftSinkScore": -0.62,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.85,
+        "sweet": 0.5,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肝",
+        "胃"
+      ],
+      "meridiansEn": [
+        "Liver",
+        "Stomach"
+      ],
+      "jiao": {
+        "upper": -0.55,
+        "middle": -0.8,
+        "lower": -0.45
+      },
+      "pivotPower": 0.2,
+      "fireReturnPower": 0.45,
+      "cloyingScore": 0,
+      "potency": 1.45,
+      "defaultGrams": 5,
+      "soupColor": "#978d4a",
+      "giLoad": 0,
+      "flags": {
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "清胃火肝火湿热毒结猛药，网红蒲公英茶苦寒度极高，上热下寒与阳虚者单喝必伤脾胃！",
+        "en": "Strongly bitter-cold herb for true damp-heat inflammation; drinking it solo rapidly chills Spleen Yang in cold-belly constitutions."
+      },
+      "qiLabel": {
+        "zh": "寒",
+        "en": "Cold"
+      }
+    },
+    {
+      "id": "zhizi",
+      "zh": "栀子",
+      "pinyin": "Zhī Zǐ",
+      "en": "Cape Jasmine Fruit (Gardenia)",
+      "latin": "Fructus Gardeniae",
+      "category": "clear-heat",
+      "homology": true,
+      "qiScore": -3.5,
+      "moistDryScore": 1.3,
+      "liftSinkScore": -0.78,
+      "flavors": {
+        "sour": 0,
+        "bitter": 1,
+        "sweet": 0,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "心",
+        "肺",
+        "三焦"
+      ],
+      "meridiansEn": [
+        "Heart",
+        "Lung",
+        "Triple Energizer"
+      ],
+      "jiao": {
+        "upper": -0.8,
+        "middle": -0.7,
+        "lower": -0.65
+      },
+      "pivotPower": 0.25,
+      "fireReturnPower": 0.7,
+      "cloyingScore": 0,
+      "potency": 1.5,
+      "defaultGrams": 3,
+      "soupColor": "#e2a329",
+      "giLoad": 0,
+      "flags": {
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "屈曲下行直泻三焦郁火除心烦，汤色橙黄明亮；苦寒滑肠，脾虚便溏慎投。",
+        "en": "Drains constrained fire from all Three Jiaos and calms irritability; very cold—avoid if stools are loose."
+      },
+      "qiLabel": {
+        "zh": "寒",
+        "en": "Cold"
+      }
+    },
+    {
+      "id": "danzhuye",
+      "zh": "淡竹叶",
+      "pinyin": "Dàn Zhú Yè",
+      "en": "Lophatherum Bamboo Leaf",
+      "latin": "Herba Lophatheri",
+      "category": "clear-heat",
+      "homology": true,
+      "qiScore": -2.4,
+      "moistDryScore": 1,
+      "liftSinkScore": -0.58,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.65,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "心",
+        "胃",
+        "小肠"
+      ],
+      "meridiansEn": [
+        "Heart",
+        "Stomach",
+        "Small Intestine"
+      ],
+      "jiao": {
+        "upper": -0.75,
+        "middle": -0.2,
+        "lower": -0.35
+      },
+      "pivotPower": 0.3,
+      "fireReturnPower": 0.72,
+      "cloyingScore": 0,
+      "potency": 1.2,
+      "defaultGrams": 5,
+      "soupColor": "#c7d389",
+      "giLoad": 0,
+      "flags": {
+        "pregnancyCaution": "caution",
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "清心除烦、导舌尖口疮心火从小便排出而不大伤胃气。",
+        "en": "Gently guides Heart fire and tongue-tip ulcers out through urination without harsh bitterness."
+      },
+      "qiLabel": {
+        "zh": "寒",
+        "en": "Cold"
+      }
+    },
+    {
+      "id": "heye",
+      "zh": "荷叶",
+      "pinyin": "Hé Yè",
+      "en": "Lotus Leaf",
+      "latin": "Folium Nelumbinis",
+      "category": "damp-drain",
+      "homology": true,
+      "qiScore": -0.5,
+      "moistDryScore": 1.8,
+      "liftSinkScore": 0.48,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.75,
+        "sweet": 0,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "肝",
+        "脾",
+        "胃"
+      ],
+      "meridiansEn": [
+        "Liver",
+        "Spleen",
+        "Stomach"
+      ],
+      "jiao": {
+        "upper": 0.1,
+        "middle": 0.25,
+        "lower": -0.15
+      },
+      "pivotPower": 0.7,
+      "fireReturnPower": 0.2,
+      "cloyingScore": 0,
+      "potency": 1.15,
+      "defaultGrams": 5,
+      "soupColor": "#9fb46f",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "升发脾胃清阳、化浊消油腻，久坐头昏困重痰湿质佳品。",
+        "en": "Lifts clear Spleen Yang to clear heavy-headed post-meal fog and greasy dampness."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "huoxiang",
+      "zh": "广藿香",
+      "pinyin": "Guǎng Huò Xiāng",
+      "en": "Patchouli / Agastache Herb",
+      "latin": "Herba Pogostemonis",
+      "category": "damp-drain",
+      "homology": true,
+      "qiScore": 1.6,
+      "moistDryScore": 2.3,
+      "liftSinkScore": 0.28,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0,
+        "pungent": 0.9,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "胃",
+        "肺"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Stomach",
+        "Lung"
+      ],
+      "jiao": {
+        "upper": 0.2,
+        "middle": 0.65,
+        "lower": 0
+      },
+      "pivotPower": 0.85,
+      "fireReturnPower": 0.1,
+      "cloyingScore": 0,
+      "potency": 1.3,
+      "defaultGrams": 5,
+      "soupColor": "#9d8c52",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "芳香化湿醒脾要药，专解梅雨桑拿天舌苔白厚腻、恶心困倦与冷饮伤脾。",
+        "en": "Aromatic dampness-transforming herb for humid weather, thick white tongue coating, and iced-drink nausea."
+      },
+      "qiLabel": {
+        "zh": "微温",
+        "en": "Slightly Warm"
+      }
+    },
+    {
+      "id": "sharen",
+      "zh": "砂仁",
+      "pinyin": "Shā Rén",
+      "en": "Amomum Villosum Fruit",
+      "latin": "Fructus Amomi",
+      "category": "qi-pivot",
+      "homology": true,
+      "qiScore": 2.2,
+      "moistDryScore": 2.1,
+      "liftSinkScore": -0.38,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0,
+        "pungent": 0.95,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "胃",
+        "肾"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Stomach",
+        "Kidney"
+      ],
+      "jiao": {
+        "upper": 0,
+        "middle": 0.65,
+        "lower": 0.55
+      },
+      "pivotPower": 0.92,
+      "fireReturnPower": 0.68,
+      "cloyingScore": 0,
+      "potency": 1.55,
+      "defaultGrams": 3,
+      "soupColor": "#a67b44",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "温脾化湿行滞、引气归肾！捣碎后下 3g 即可令熟地黄精麦冬补而不滞，贯通中下焦。",
+        "en": "Aromatic cardamom cousin (crush 3g and add late) that wakes up Spleen movement and guides Qi down to the Kidneys."
+      },
+      "qiLabel": {
+        "zh": "温",
+        "en": "Warm"
+      }
+    },
+    {
+      "id": "baibiandou",
+      "zh": "炒白扁豆",
+      "pinyin": "Chǎo Bái Biǎn Dòu",
+      "en": "Roasted White Hyacinth Bean",
+      "latin": "Semen Lablab Album",
+      "category": "damp-drain",
+      "homology": true,
+      "qiScore": 0.8,
+      "moistDryScore": 1.7,
+      "liftSinkScore": 0.15,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.85,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "胃"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Stomach"
+      ],
+      "jiao": {
+        "upper": 0,
+        "middle": 0.5,
+        "lower": 0
+      },
+      "pivotPower": 0.4,
+      "fireReturnPower": 0.1,
+      "cloyingScore": 0,
+      "potency": 0.8,
+      "defaultGrams": 15,
+      "soupColor": "#e4d5ad",
+      "giLoad": 1,
+      "flags": {},
+      "summary": {
+        "zh": "健脾化湿而不燥烈，最宜脾虚湿盛大便软黏（须彻底炒熟煮透）。",
+        "en": "Gently strengthens Spleen Qi and resolves sticky dampness without harsh dryness (simmer thoroughly)."
+      },
+      "qiLabel": {
+        "zh": "微温",
+        "en": "Slightly Warm"
+      }
+    },
+    {
+      "id": "shanyao",
+      "zh": "怀山药",
+      "pinyin": "Huái Shān Yào",
+      "en": "Chinese Dioscorea Yam",
+      "latin": "Rhizoma Dioscoreae",
+      "category": "qi-tonic",
+      "homology": true,
+      "qiScore": 0,
+      "moistDryScore": -1.1,
+      "liftSinkScore": -0.15,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.95,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "肺",
+        "肾"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Lung",
+        "Kidney"
+      ],
+      "jiao": {
+        "upper": 0.25,
+        "middle": 0.45,
+        "lower": 0.35
+      },
+      "pivotPower": 0.1,
+      "fireReturnPower": 0.25,
+      "cloyingScore": 0.25,
+      "potency": 0.85,
+      "defaultGrams": 15,
+      "soupColor": "#efe7d2",
+      "giLoad": 1,
+      "flags": {
+        "tonic": true
+      },
+      "summary": {
+        "zh": "三焦平补神品，气阴双顾、色白入肺健脾益肾，老幼皆宜。",
+        "en": "Supreme neutral tonic that nourishes Lung, Spleen, and Kidney Qi & Yin simultaneously."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "chaomaiya",
+      "zh": "炒麦芽",
+      "pinyin": "Chǎo Mài Yá",
+      "en": "Roasted Germinated Barley",
+      "latin": "Fructus Hordei Germinatus",
+      "category": "qi-pivot",
+      "homology": true,
+      "qiScore": 0.2,
+      "moistDryScore": 1.1,
+      "liftSinkScore": -0.35,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.85,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "胃",
+        "肝"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Stomach",
+        "Liver"
+      ],
+      "jiao": {
+        "upper": 0,
+        "middle": 0.45,
+        "lower": 0.1
+      },
+      "pivotPower": 0.78,
+      "fireReturnPower": 0.2,
+      "cloyingScore": 0,
+      "potency": 1,
+      "defaultGrams": 10,
+      "soupColor": "#c79b52",
+      "giLoad": 1,
+      "flags": {},
+      "summary": {
+        "zh": "消米面碳水食积、温和疏达肝气，大麦茶清香怡人（哺乳期忌用防回乳）。",
+        "en": "Toasty malted barley that relieves starch bloating and gently vents Liver constraint (avoid while nursing)."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "taoren",
+      "zh": "桃仁",
+      "pinyin": "Táo Rén",
+      "en": "Peach Kernel",
+      "latin": "Semen Persicae",
+      "category": "blood-calm",
+      "homology": true,
+      "qiScore": 0.2,
+      "moistDryScore": -1.4,
+      "liftSinkScore": -0.55,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.8,
+        "sweet": 0.5,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "心",
+        "肝",
+        "大肠"
+      ],
+      "meridiansEn": [
+        "Heart",
+        "Liver",
+        "Large Intestine"
+      ],
+      "jiao": {
+        "upper": 0,
+        "middle": -0.1,
+        "lower": -0.35
+      },
+      "pivotPower": 0.45,
+      "fireReturnPower": 0.2,
+      "cloyingScore": 0.15,
+      "potency": 1.4,
+      "defaultGrams": 5,
+      "soupColor": "#c9a67d",
+      "giLoad": 0,
+      "flags": {
+        "pregnancyCaution": "avoid"
+      },
+      "summary": {
+        "zh": "破血行瘀、润燥滑肠，血瘀质暗斑舌紫便秘适用；【孕期绝对禁用】！",
+        "en": "Breaks stubborn blood stasis and moistens dry bowels; strictly contraindicated during pregnancy."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "honghua",
+      "zh": "红花",
+      "pinyin": "Hóng Huā",
+      "en": "Safflower",
+      "latin": "Flos Carthami",
+      "category": "blood-calm",
+      "homology": "caution",
+      "qiScore": 2,
+      "moistDryScore": 0.8,
+      "liftSinkScore": 0.35,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0,
+        "pungent": 0.9,
+        "salty": 0
+      },
+      "meridians": [
+        "心",
+        "肝"
+      ],
+      "meridiansEn": [
+        "Heart",
+        "Liver"
+      ],
+      "jiao": {
+        "upper": 0.35,
+        "middle": 0.2,
+        "lower": 0.4
+      },
+      "pivotPower": 0.55,
+      "fireReturnPower": 0,
+      "cloyingScore": 0,
+      "potency": 1.6,
+      "defaultGrams": 3,
+      "soupColor": "#d9532f",
+      "giLoad": 0,
+      "flags": {
+        "pregnancyCaution": "avoid"
+      },
+      "summary": {
+        "zh": "活血通经散瘀力强，仅宜血瘀寒凝少佐 1.5–3g；【孕期及出血倾向绝对禁用】！",
+        "en": "Potent blood-invigorating flower (1.5–3g max); strictly contraindicated in pregnancy or bleeding disorders."
+      },
+      "qiLabel": {
+        "zh": "温",
+        "en": "Warm"
+      }
+    },
+    {
+      "id": "molihua",
+      "zh": "茉莉花",
+      "pinyin": "Mò Lì Huā",
+      "en": "Jasmine Blossom",
+      "latin": "Flos Jasmini Sambac",
+      "category": "qi-pivot",
+      "homology": true,
+      "qiScore": 1.2,
+      "moistDryScore": 1,
+      "liftSinkScore": 0.35,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.45,
+        "pungent": 0.8,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "胃",
+        "肝"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Stomach",
+        "Liver"
+      ],
+      "jiao": {
+        "upper": 0.2,
+        "middle": 0.45,
+        "lower": 0.05
+      },
+      "pivotPower": 0.78,
+      "fireReturnPower": 0.15,
+      "cloyingScore": 0,
+      "potency": 1.2,
+      "defaultGrams": 5,
+      "soupColor": "#e6dca2",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "芳香理气开郁、辟秽和中，轻快解困而温而不燥。",
+        "en": "Fragrant blossom that lifts low mood and awakens sluggish Spleen-Stomach Qi without dryness."
+      },
+      "qiLabel": {
+        "zh": "微温",
+        "en": "Slightly Warm"
+      }
+    },
+    {
+      "id": "guihua",
+      "zh": "桂花",
+      "pinyin": "Guì Huā",
+      "en": "Osmanthus Blossom",
+      "latin": "Flos Osmanthi Fragrans",
+      "category": "warm-yang",
+      "homology": true,
+      "qiScore": 1.8,
+      "moistDryScore": 1.2,
+      "liftSinkScore": 0.3,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0.65,
+        "pungent": 0.85,
+        "salty": 0
+      },
+      "meridians": [
+        "肺",
+        "脾",
+        "肾"
+      ],
+      "meridiansEn": [
+        "Lung",
+        "Spleen",
+        "Kidney"
+      ],
+      "jiao": {
+        "upper": 0.3,
+        "middle": 0.5,
+        "lower": 0.2
+      },
+      "pivotPower": 0.65,
+      "fireReturnPower": 0.1,
+      "cloyingScore": 0,
+      "potency": 1.25,
+      "defaultGrams": 3,
+      "soupColor": "#e6c567",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "温肺化饮、散胃寒口臭，配乌梅或雪梨可柔化寒凉并添金秋甜香。",
+        "en": "Warms cold phlegm and Stomach chill while lending golden floral aroma to cooling pear or plum brews."
+      },
+      "qiLabel": {
+        "zh": "温",
+        "en": "Warm"
+      }
+    },
+    {
+      "id": "dingxiang",
+      "zh": "丁香",
+      "pinyin": "Dīng Xiāng",
+      "en": "Clove Bud",
+      "latin": "Flos Caryophylli",
+      "category": "warm-yang",
+      "homology": true,
+      "qiScore": 3.3,
+      "moistDryScore": 2.1,
+      "liftSinkScore": -0.4,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 0,
+        "pungent": 1,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "胃",
+        "肺",
+        "肾"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Stomach",
+        "Lung",
+        "Kidney"
+      ],
+      "jiao": {
+        "upper": 0.15,
+        "middle": 0.85,
+        "lower": 0.55
+      },
+      "pivotPower": 0.55,
+      "fireReturnPower": 0.2,
+      "cloyingScore": 0,
+      "potency": 1.65,
+      "defaultGrams": 3,
+      "soupColor": "#8d5330",
+      "giLoad": 0,
+      "flags": {},
+      "summary": {
+        "zh": "温胃降逆辟口气；注意【十九畏】丁香莫与郁金见，严禁与郁金同投！胃热阴虚忌用。",
+        "en": "Warms Stomach cold and rebellious hiccups; Nineteen Antagonisms: never combine with Curcuma (Yujin)."
+      },
+      "qiLabel": {
+        "zh": "热",
+        "en": "Hot"
+      }
+    },
+    {
+      "id": "yujin",
+      "zh": "郁金",
+      "pinyin": "Yù Jīn",
+      "en": "Curcuma Aromatica Root",
+      "latin": "Radix Curcumae",
+      "category": "qi-pivot",
+      "homology": "caution",
+      "qiScore": -2.2,
+      "moistDryScore": 0.8,
+      "liftSinkScore": -0.45,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.75,
+        "sweet": 0,
+        "pungent": 0.8,
+        "salty": 0
+      },
+      "meridians": [
+        "肝",
+        "心",
+        "肺"
+      ],
+      "meridiansEn": [
+        "Liver",
+        "Heart",
+        "Lung"
+      ],
+      "jiao": {
+        "upper": -0.45,
+        "middle": -0.25,
+        "lower": -0.25
+      },
+      "pivotPower": 0.8,
+      "fireReturnPower": 0.5,
+      "cloyingScore": 0,
+      "potency": 1.35,
+      "defaultGrams": 5,
+      "soupColor": "#d8ab3b",
+      "giLoad": 0,
+      "flags": {
+        "pregnancyCaution": "caution"
+      },
+      "summary": {
+        "zh": "辛寒行气解热郁、清心凉血（药材中唯一凉性行气药）；【十九畏】忌配丁香，孕期慎用。",
+        "en": "Rare cooling Qi-mover that clears Liver-Heart heat constraint; incompatible with Clove (Nineteen Antagonisms)."
+      },
+      "qiLabel": {
+        "zh": "微寒/凉",
+        "en": "Cool"
+      }
+    },
+    {
+      "id": "renshen",
+      "zh": "人参",
+      "pinyin": "Rén Shēn",
+      "en": "Asian Ginseng Root",
+      "latin": "Radix et Rhizoma Ginseng",
+      "category": "qi-tonic",
+      "homology": true,
+      "qiScore": 2.6,
+      "moistDryScore": -0.6,
+      "liftSinkScore": 0.65,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.35,
+        "sweet": 0.95,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "肺",
+        "心",
+        "肾"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Lung",
+        "Heart",
+        "Kidney"
+      ],
+      "jiao": {
+        "upper": 0.85,
+        "middle": 0.75,
+        "lower": 0.45
+      },
+      "pivotPower": 0,
+      "fireReturnPower": 0,
+      "cloyingScore": 0.35,
+      "potency": 1.75,
+      "defaultGrams": 3,
+      "soupColor": "#dec178",
+      "giLoad": 0,
+      "flags": {
+        "tonic": true
+      },
+      "summary": {
+        "zh": "大补元气峻品（人工种植五年以下属新资源食品）；实热、上热下寒未通中焦及外感发烧忌服，忌配莱菔子破气。",
+        "en": "Powerful source-Qi tonic; avoid during fevers, unblocked Upper-Heat, or alongside Qi-dispersing Radish Seed."
+      },
+      "qiLabel": {
+        "zh": "温",
+        "en": "Warm"
+      }
+    },
+    {
+      "id": "haizao",
+      "zh": "海藻",
+      "pinyin": "Hǎi Zǎo",
+      "en": "Sargassum Seaweed",
+      "latin": "Sargassum",
+      "category": "clear-heat",
+      "homology": "caution",
+      "qiScore": -2.6,
+      "moistDryScore": 1.2,
+      "liftSinkScore": -0.65,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0.6,
+        "sweet": 0,
+        "pungent": 0,
+        "salty": 1
+      },
+      "meridians": [
+        "肝",
+        "胃",
+        "肾"
+      ],
+      "meridiansEn": [
+        "Liver",
+        "Stomach",
+        "Kidney"
+      ],
+      "jiao": {
+        "upper": -0.3,
+        "middle": -0.45,
+        "lower": -0.5
+      },
+      "pivotPower": 0.3,
+      "fireReturnPower": 0.35,
+      "cloyingScore": 0,
+      "potency": 1.4,
+      "defaultGrams": 6,
+      "soupColor": "#6d7a58",
+      "giLoad": 0,
+      "flags": {
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "软坚消痰中药对照品；【十八反红线】「藻戟遂芫俱战草」，严禁与甘草同壶配伍！",
+        "en": "Classic phlegm-softening seaweed included as safety reference: strictly forbidden with Licorice Root (Eighteen Incompatibilities)."
+      },
+      "qiLabel": {
+        "zh": "寒",
+        "en": "Cold"
+      }
+    },
+    {
+      "id": "bingtang",
+      "zh": "老冰糖",
+      "pinyin": "Lǎo Bīng Táng",
+      "en": "Crystal Rock Sugar",
+      "latin": "Saccharum",
+      "category": "fruit-grain",
+      "homology": true,
+      "qiScore": -0.3,
+      "moistDryScore": -1.6,
+      "liftSinkScore": -0.15,
+      "flavors": {
+        "sour": 0,
+        "bitter": 0,
+        "sweet": 1,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "脾",
+        "肺"
+      ],
+      "meridiansEn": [
+        "Spleen",
+        "Lung"
+      ],
+      "jiao": {
+        "upper": -0.2,
+        "middle": 0.1,
+        "lower": 0
+      },
+      "pivotPower": 0,
+      "fireReturnPower": 0.1,
+      "cloyingScore": 0.78,
+      "potency": 0.75,
+      "defaultGrams": 5,
+      "soupColor": "#f3ebd3",
+      "giLoad": 3,
+      "flags": {},
+      "summary": {
+        "zh": "甘平微凉润肺和胃，炖梨良伴；但生湿助痰且升糖快，控糖及痰湿湿热质宜省去或改罗汉果。",
+        "en": "Moistens Lung dryness nicely with pear, but adds sugar & phlegm-dampness; swap for Monk Fruit if watching blood sugar."
+      },
+      "qiLabel": {
+        "zh": "平",
+        "en": "Neutral"
+      }
+    },
+    {
+      "id": "lianxin",
+      "zh": "莲子心",
+      "pinyin": "Lián Zǐ Xīn",
+      "en": "Lotus Plumule",
+      "latin": "Plumula Nelumbinis",
+      "category": "clear-heat",
+      "homology": true,
+      "qiScore": -3.6,
+      "moistDryScore": 0.7,
+      "liftSinkScore": -0.72,
+      "flavors": {
+        "sour": 0,
+        "bitter": 1,
+        "sweet": 0,
+        "pungent": 0,
+        "salty": 0
+      },
+      "meridians": [
+        "心",
+        "肾"
+      ],
+      "meridiansEn": [
+        "Heart",
+        "Kidney"
+      ],
+      "jiao": {
+        "upper": -0.95,
+        "middle": -0.45,
+        "lower": -0.15
+      },
+      "pivotPower": 0.15,
+      "fireReturnPower": 0.8,
+      "cloyingScore": 0,
+      "potency": 1.65,
+      "defaultGrams": 3,
+      "soupColor": "#9ab967",
+      "giLoad": 0,
+      "flags": {
+        "coldStomachCaution": true
+      },
+      "summary": {
+        "zh": "直折熬夜心火、交通心肾，舌尖红赤起泡少佐 2–3g 立缓；大苦大寒勿超量久饮。",
+        "en": "Intensely bitter green plumule (2–3g is plenty) that quenches night-owl Heart fire and red painful tongue tips."
+      },
+      "qiLabel": {
+        "zh": "寒",
+        "en": "Cold"
+      }
+    }
+  ]
+}

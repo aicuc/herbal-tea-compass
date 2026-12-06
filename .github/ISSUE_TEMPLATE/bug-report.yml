@@ -1,0 +1,22 @@
+name: "🐛 问题反馈 (Bug Report)"
+description: 反馈寒热算法偏差、配伍禁忌遗漏、界面渲染或移动端适配问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述 · Bug Summary
+      placeholder: 请简述遇到的现象或配伍评分疑问（附上茶方分享链接更佳）
+    validations:
+      required: true
+  - type: input
+    id: share_url
+    attributes:
+      label: 复现茶方链接 · Shareable Brew URL
+      placeholder: https://aicuc.github.io/herbal-tea-compass/?pot=huangqi:10,maidong:6&const=upper-heat-lower-cold
+  - type: textarea
+    id: env
+    attributes:
+      label: 浏览器与设备环境 · Browser & OS
+      placeholder: macOS Chrome 131 / iOS Safari 18

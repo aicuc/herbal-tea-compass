@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Rebuild JSON dataset & verify clean sync
+        run: |
+          npm run build:data
+          git diff --exit-code data/herbal-tea-compass.json
+
+      - name: Run integrity & syntax checks
+        run: npm run check
+
+      - name: Run unit test suite
+        run: npm test
+
+      - name: Dry-run npm package tarball
+        run: npm pack --dry-run

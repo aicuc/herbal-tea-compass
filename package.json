@@ -1,0 +1,75 @@
+{
+  "name": "guancao-herbal-tea-compass",
+  "version": "1.1.0",
+  "description": "GuanCao (观草) — Interactive Oriental Botanical Tea Pairing, Four-Qi Thermal Balance, Three-Jiao Simulator & 24-Solar-Term Apothecary Compass Web Component + Bilingual Dataset. Zero external runtime dependencies.",
+  "type": "module",
+  "main": "./src/lib/index.js",
+  "module": "./src/lib/index.js",
+  "types": "./src/lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/lib/index.js"
+    },
+    "./component": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/lib/herbal-tea-compass.js"
+    },
+    "./compass": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/compass/compass-canvas.js"
+    },
+    "./data": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/data/index.js"
+    },
+    "./data.json": "./data/herbal-tea-compass.json"
+  },
+  "files": [
+    "src/data/",
+    "src/compass/",
+    "src/lib/",
+    "data/herbal-tea-compass.json",
+    "LICENSE",
+    "README.md",
+    "README.en.md"
+  ],
+  "sideEffects": [
+    "./src/lib/herbal-tea-compass.js"
+  ],
+  "scripts": {
+    "start": "node scripts/dev-server.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "build:data": "node scripts/build-data.mjs",
+    "check": "node scripts/check-integrity.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aicuc/herbal-tea-compass.git"
+  },
+  "homepage": "https://aicuc.github.io/herbal-tea-compass/",
+  "bugs": {
+    "url": "https://github.com/aicuc/herbal-tea-compass/issues"
+  },
+  "keywords": [
+    "herbal-tea",
+    "tcm",
+    "botanical",
+    "medicine-food-homology",
+    "solar-terms",
+    "four-qi",
+    "five-flavors",
+    "web-component",
+    "canvas-2d",
+    "visualization",
+    "dataset",
+    "es-modules",
+    "zero-dependency"
+  ],
+  "author": "aicuc",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

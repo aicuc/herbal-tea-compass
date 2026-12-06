@@ -1,0 +1,33 @@
+name: "🍵 贡献新茶方 / 药食同源本草 (Contribute Recipe or Botanical)"
+description: 提交经典节气养生茶配伍或药食同源草本词条（可直接粘贴页面向导生成的 JSON）
+title: "[Contribution] "
+labels: ["enhancement", "good first issue"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 贡献类型 · Contribution Type
+      options:
+        - 新增节气/体质茶方 (Tea Formula Preset)
+        - 新增药食同源本草词条 (Botanical Entry)
+        - 补充多语言翻译 (i18n Translation)
+    validations:
+      required: true
+  - type: textarea
+    id: json_payload
+    attributes:
+      label: 向导生成的 JSON 或配方详情 · JSON Payload / Formula Details
+      description: 可在「观草」主站右上角点击「➕ 贡献茶方/本草」自动生成标准 JSON 后粘贴至此
+      placeholder: |
+        {
+          "id": "pear-citrus-ophiopogon",
+          "zh": "雪梨陈皮麦冬润喉饮",
+          "en": "Snow Pear, Citrus & Ophiopogon Throat Tea"
+        }
+    validations:
+      required: true
+  - type: textarea
+    id: classical_ref
+    attributes:
+      label: 典籍出处或配伍解析（选填） · Classical Reference / Pairing Rationale
+      placeholder: 例如：《中国药典》药食同源目录、《本草纲目》或地方传统凉茶/熟水习俗说明
