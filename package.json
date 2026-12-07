@@ -1,6 +1,6 @@
 {
   "name": "guancao-herbal-tea-compass",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "GuanCao (观草) — Interactive Oriental Botanical Tea Pairing, Four-Qi Thermal Balance, Three-Jiao Simulator & 24-Solar-Term Apothecary Compass Web Component + Bilingual Dataset. Zero external runtime dependencies.",
   "type": "module",
   "main": "./src/lib/index.js",

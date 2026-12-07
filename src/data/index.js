@@ -44,7 +44,9 @@ export {
   ALLOWED_GRAM_STEPS,
   MAX_POT_ITEMS,
   blendSoupColor,
+  evaluateBrewingExtraction,
   evaluateTeaFormula,
+  getHerbExtractionProfile,
   parsePotParam,
   serializePotParam,
   suggestCounterweights

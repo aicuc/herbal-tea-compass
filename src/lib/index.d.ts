@@ -111,6 +111,39 @@ export interface TeaPreset {
   storyEn: string;
 }
 
+export interface BrewingExtractionItem {
+  id: string;
+  zh: string;
+  en: string;
+  profile: 'volatile' | 'medium' | 'dense';
+  extractionPct: number;
+  volatileRetention: number;
+  effectiveYield: number;
+  status: string;
+  tagZh: string;
+  tagEn: string;
+}
+
+export interface BrewingExtractionResult {
+  brewMinutes: number;
+  fireMode: { id: string; zh: string; en: string };
+  soupRichness: number;
+  alertLevel: string;
+  volatileWarning: boolean;
+  underbrewWarning: boolean;
+  items: BrewingExtractionItem[];
+  bannerZh: string;
+  bannerEn: string;
+}
+
+export interface CounterweightChip {
+  type: 'remove' | 'add' | 'adjust';
+  id: string;
+  grams?: number;
+  zh: string;
+  en: string;
+}
+
 export interface SafetyAlert {
   id: string;
   category: string;
@@ -128,6 +161,8 @@ export interface TeaFormulaEvaluation {
   isEmpty: boolean;
   constitution: Constitution;
   solarTerm: SolarTerm;
+  effectiveIdealQiRange?: [number, number];
+  brewing?: BrewingExtractionResult;
   pot: Required<PotItem>[];
   totalGrams: number;
   soupColor: string;
@@ -160,6 +195,7 @@ export interface CounterweightSuggestion {
   reasonZh: string;
   reasonEn: string;
   operations: string[];
+  chips?: CounterweightChip[];
   nextPot: PotItem[];
   projectedScore?: number;
 }
@@ -177,12 +213,20 @@ export declare function getBotanical(idOrName: string): Botanical | null;
 export declare function searchBotanicals(query?: string, filter?: string): Botanical[];
 export declare function getConstitution(id: string): Constitution;
 export declare function resolveCurrentSolarTerm(date?: Date): SolarTerm;
+export declare function evaluateBrewingExtraction(
+  potItems: PotItem[],
+  brewMinutes?: number
+): BrewingExtractionResult;
+export declare function getHerbExtractionProfile(
+  herbId: string
+): 'volatile' | 'medium' | 'dense';
 export declare function evaluateTeaFormula(
   potItems: PotItem[],
   constitutionId?: string,
   options?: {
     solarTermId?: string;
     date?: Date;
+    brewMinutes?: number;
     physiologicalFlags?: {
       acuteColdFever?: boolean;
       pregnant?: boolean;

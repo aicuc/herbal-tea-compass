@@ -1,8 +1,12 @@
 /**
- * GuanCao (观草) — Flagship Standalone Application Controller
+ * GuanCao (观草) v1.2.0 — Tactile Apothecary & Brewing Simulator Controller
  * Zero external runtime dependencies.
  */
 
+import {
+  playHarmonyBell,
+  playTeacupSplashChime
+} from './compass/apothecary-audio.js';
 import { HerbalCompassCanvas } from './compass/compass-canvas.js';
 import { downloadRecipeScrollPng } from './compass/scroll-exporter.js';
 import {
@@ -38,7 +42,9 @@ const state = {
     { id: 'guiyuan', grams: 8 },
     { id: 'pingguo', grams: 15 }
   ],
+  brewMinutes: 20,
   solarTermOverrideId: null,
+  solarPopoverOpen: false,
   searchQuery: '',
   herbFilter: 'all',
   physiologicalFlags: {
@@ -70,14 +76,10 @@ function showToast(msg) {
 function hydrateFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const langParam = params.get('lang');
-  if (langParam === 'en' || langParam === 'zh') {
-    state.lang = langParam;
-  }
+  if (langParam === 'en' || langParam === 'zh') state.lang = langParam;
 
   const themeParam = params.get('theme');
-  if (themeParam === 'night' || themeParam === 'xuan') {
-    state.theme = themeParam;
-  }
+  if (themeParam === 'night' || themeParam === 'xuan') state.theme = themeParam;
 
   const constParam = params.get('const');
   if (constParam && CONSTITUTIONS.some((c) => c.id === constParam)) {
@@ -85,8 +87,11 @@ function hydrateFromUrl() {
   }
 
   const termParam = params.get('term');
-  if (termParam) {
-    state.solarTermOverrideId = termParam;
+  if (termParam) state.solarTermOverrideId = termParam;
+
+  const brewParam = Number.parseInt(params.get('brew') || '', 10);
+  if (Number.isFinite(brewParam) && brewParam >= 3 && brewParam <= 45) {
+    state.brewMinutes = brewParam;
   }
 
   const potParam = params.get('pot');
@@ -113,12 +118,9 @@ function syncUrlState() {
   }
   params.set('const', state.constitutionId);
   params.set('lang', state.lang);
-  if (state.theme === 'night') {
-    params.set('theme', 'night');
-  }
-  if (state.solarTermOverrideId) {
-    params.set('term', state.solarTermOverrideId);
-  }
+  if (state.theme === 'night') params.set('theme', 'night');
+  if (state.solarTermOverrideId) params.set('term', state.solarTermOverrideId);
+  if (state.brewMinutes !== 20) params.set('brew', String(state.brewMinutes));
   const nextUrl = `${window.location.pathname}?${params.toString()}`;
   window.history.replaceState(null, '', nextUrl);
 }
@@ -132,7 +134,7 @@ function applyThemeAndStaticText() {
   document.getElementById('brandSubtitle').textContent = t(L, 'brandSubtitle');
   document.getElementById('quickCheckBtn').textContent = t(L, 'btnQuickCheck');
   document.getElementById('inlineQuickCheckBtn').textContent =
-    L === 'en' ? 'Quick Tongue Check →' : '舌象快测 →';
+    L === 'en' ? 'Quick Check →' : '舌象快测 →';
   document.getElementById('quizToggleBtn').textContent = t(L, 'btnCaseQuiz');
   document.getElementById('exportScrollBtn').textContent = t(L, 'btnExportScroll');
   document.getElementById('shareBrewBtn').textContent = t(L, 'btnShareUrl');
@@ -143,18 +145,19 @@ function applyThemeAndStaticText() {
   document.getElementById('starRepoLink').textContent = t(L, 'btnStarRepo');
 
   document.getElementById('cabinetTitle').textContent = t(L, 'cabinetTitle');
-  document.getElementById('cabinetSub').textContent = t(L, 'cabinetSub');
   document.getElementById('presetsTitle').textContent = t(L, 'presetsTitle');
   document.getElementById('presetCountBadge').textContent =
-    L === 'en' ? `${TEA_PRESETS.length} Brews` : `${TEA_PRESETS.length} 方`;
+    L === 'en' ? `${TEA_PRESETS.length}` : `${TEA_PRESETS.length} 方`;
   document.getElementById('drawerTitle').textContent = t(L, 'drawerTitle');
   document.getElementById('herbSearchInput').placeholder = t(L, 'searchPlaceholder');
 
-  document.getElementById('vesselTitle').textContent = t(L, 'vesselTitle');
   document.getElementById('clearPotBtn').textContent = t(L, 'clearPot');
-  document.getElementById('compassHint').textContent = t(L, 'compassHint');
+  document.getElementById('compassHint').textContent = t(L, 'compassDragHint');
+  document.getElementById('lblSteepMin').textContent = L === 'en' ? '3m Steep' : '3m 闷泡';
+  document.getElementById('lblDecoctMax').textContent = L === 'en' ? '45m Simmer' : '45m 慢煎';
 
   document.getElementById('dossierTitle').textContent = t(L, 'dossierTitle');
+  document.getElementById('detailsSummaryLbl').textContent = t(L, 'detailsSummary');
   document.getElementById('lblFourQi').textContent = t(L, 'metricFourQi');
   document.getElementById('lblMoistDry').textContent = t(L, 'metricMoistDry');
   document.getElementById('lblLiftSink').textContent = t(L, 'metricLiftSink');
@@ -162,12 +165,11 @@ function applyThemeAndStaticText() {
 
   document.getElementById('physioTitle').textContent = t(L, 'physioTitle');
   document.getElementById('demoShibafanBtn').textContent =
-    L === 'en' ? '🧪 Test 18-Ban' : '🧪 测十八反';
+    L === 'en' ? '🧪 18-Ban Demo' : '🧪 测十八反';
   document.getElementById('lblFlagFever').textContent = t(L, 'flagFever');
   document.getElementById('lblFlagPregnant').textContent = t(L, 'flagPregnant');
   document.getElementById('lblFlagSugar').textContent = t(L, 'flagSugar');
   document.getElementById('safetySectionTitle').textContent = t(L, 'safetySection');
-  document.getElementById('brewingSectionTitle').textContent = t(L, 'brewingSection');
   document.getElementById('acupointSectionTitle').textContent = t(L, 'acupointSection');
   document.getElementById('disclaimerFoot').textContent = t(L, 'disclaimer');
   document.getElementById('resetSolarBtn').textContent = t(L, 'solarTermReset');
@@ -181,7 +183,7 @@ function renderConstitutions() {
     const label =
       state.lang === 'en'
         ? featured
-          ? '🔥❄️ Upper-Heat/Low-Cold'
+          ? '🔥❄️ Upper-Heat/Cold'
           : c.en.split(' ')[0]
         : featured
         ? '🔥❄️ 上热下寒'
@@ -192,7 +194,7 @@ function renderConstitutions() {
       aria-checked="${active}"
       class="const-chip ${featured ? 'featured' : ''} ${active ? 'active' : ''}"
       data-const-id="${c.id}"
-      title="${state.lang === 'en' ? c.en : `${c.zh}：${c.prevalenceNote.zh}`}"
+      title="${state.lang === 'en' ? c.en : `${c.zh}：${c.tongueSign.zh}`}"
     >${label}</button>`;
   }).join('');
 }
@@ -201,14 +203,17 @@ function renderPresets() {
   const strip = document.getElementById('presetStrip');
   strip.innerHTML = TEA_PRESETS.map((p) => {
     const active = state.activePresetId === p.id;
+    const icon = p.tagZh.split(' ')[0] || '🍵';
+    const shortName =
+      state.lang === 'en'
+        ? p.en.replace(/^(Viral |Balanced |Classical |Song-Dynasty |Night-Owl )/, '')
+        : p.zh.replace(/^(网红|古法|宋代|熬夜)/, '');
     return `<button
       type="button"
       class="preset-card ${p.isContrastTrap ? 'trap' : ''} ${active ? 'active' : ''}"
       data-preset-id="${p.id}"
-    >
-      <span class="preset-card-title">${state.lang === 'en' ? p.en : p.zh}</span>
-      <span class="preset-card-tag">${state.lang === 'en' ? p.tagEn : p.tagZh}</span>
-    </button>`;
+      title="${state.lang === 'en' ? `${p.en} (${p.tagEn})` : `${p.zh}（${p.tagZh}）`}"
+    >${icon} ${shortName}</button>`;
   }).join('');
 }
 
@@ -232,52 +237,115 @@ function renderFilterTabs() {
     .join('');
 }
 
+/**
+ * Compact 2-Column 中药百子柜 Apothecary Drawer Grid (18+ tiles visible, draggable, zero paragraphs!)
+ */
 function renderHerbDrawer() {
   const listEl = document.getElementById('herbDrawerList');
   const matches = searchBotanicals(state.searchQuery, state.herbFilter);
   const inPotMap = new Map(state.pot.map((p) => [p.id, p.grams]));
+  const L = state.lang;
 
   document.getElementById('herbCountBadge').textContent =
-    state.lang === 'en' ? `${matches.length}/${BOTANICALS.length}` : `${matches.length}/${BOTANICALS.length} 味`;
+    L === 'en' ? `${matches.length}/${BOTANICALS.length}` : `${matches.length}/${BOTANICALS.length}`;
 
   listEl.innerHTML = matches
     .map((b) => {
       const inPotGrams = inPotMap.get(b.id);
       const qiClass = b.qiScore >= 0.6 ? 'warm' : b.qiScore <= -0.6 ? 'cool' : 'neutral';
-      const qiStr = `${b.qiScore > 0 ? '+' : ''}${b.qiScore}`;
-      return `<div class="herb-row ${inPotGrams ? 'in-pot' : ''}">
-        <div class="herb-info">
-          <div class="herb-title-line">
-            <span class="herb-name-zh">${state.lang === 'en' ? b.en : b.zh}</span>
-            <span class="herb-name-en">${state.lang === 'en' ? b.zh : b.en}</span>
-            <span class="qi-tag ${qiClass}">${
-        state.lang === 'en' ? b.qiLabel.en : b.qiLabel.zh
-      } ${qiStr}</span>
-          </div>
-          <p class="herb-desc">${state.lang === 'en' ? b.summary.en : b.summary.zh}</p>
+      const qiShort =
+        b.qiScore >= 0.6
+          ? `${L === 'en' ? 'W' : '温'}+${b.qiScore}`
+          : b.qiScore <= -0.6
+          ? `${L === 'en' ? 'C' : '凉'}${b.qiScore}`
+          : L === 'en'
+          ? 'N 0'
+          : '平 0';
+      const displayName = L === 'en' ? b.en.split(' ')[0] : b.zh;
+      const tipText =
+        L === 'en'
+          ? `${b.en} (${b.zh}) · ${b.summary.en}`
+          : `${b.zh} (${b.en}) · ${b.summary.zh}`;
+
+      return `<div
+        class="herb-tile ${inPotGrams ? 'in-pot' : ''}"
+        draggable="true"
+        data-drag-herb="${b.id}"
+        title="${tipText.replace(/"/g, '&quot;')}"
+      >
+        <div class="herb-tile-left">
+          <span class="herb-dot" style="background:${b.soupColor};"></span>
+          <span class="herb-tile-name">${displayName}</span>
+          <span class="qi-tag ${qiClass}">${qiShort}</span>
         </div>
-        <button
-          type="button"
-          class="toss-btn ${inPotGrams ? 'active' : ''}"
-          data-toss-id="${b.id}"
-        >${inPotGrams ? `✓ ${inPotGrams}g` : t(state.lang, 'tossBtn')}</button>
+        <div class="herb-tile-actions">
+          <button type="button" class="herb-info-btn" data-info-id="${b.id}" aria-label="Info">?</button>
+          <button
+            type="button"
+            class="toss-mini-btn ${inPotGrams ? 'active' : ''}"
+            data-toss-id="${b.id}"
+          >${inPotGrams ? `${inPotGrams}g` : '+'}</button>
+        </div>
       </div>`;
     })
     .join('');
 }
 
-function renderVesselDock(ev) {
+function renderSolarStrip(ev) {
   const L = state.lang;
+  const term = ev.solarTerm;
+  const todayTerm = resolveCurrentSolarTerm();
+  const seasonIcon =
+    term.season === 'winter'
+      ? '❄️'
+      : term.season === 'summer'
+      ? '☀️'
+      : term.season === 'spring'
+      ? '🌱'
+      : '🍂';
+
+  document.getElementById('solarTermSeal').textContent = `${seasonIcon} ${term.zh}`;
+  document.getElementById('solarCompactText').textContent =
+    L === 'en' ? `${term.en} · ${term.climateEn}` : term.climateZh;
+  document.getElementById('solarTipText').textContent = L === 'en' ? term.tipEn : term.tipZh;
+  document.getElementById('solarPopover').hidden = !state.solarPopoverOpen;
+  document.getElementById('solarPillBtn').setAttribute(
+    'aria-expanded',
+    String(state.solarPopoverOpen)
+  );
+  document.getElementById('resetSolarBtn').hidden =
+    !state.solarTermOverrideId || state.solarTermOverrideId === todayTerm.id;
+}
+
+function renderVesselAndBrewingDock(ev) {
+  const L = state.lang;
+  const brew = ev.brewing;
+
+  // Brewing flame slider & extraction feedback
+  const slider = document.getElementById('brewTimeSlider');
+  if (Number(slider.value) !== state.brewMinutes) {
+    slider.value = String(state.brewMinutes);
+  }
+  document.getElementById('fireModeBadge').textContent = `${
+    L === 'en' ? brew.fireMode.en : brew.fireMode.zh
+  } ${brew.brewMinutes}m`;
+
+  const extPill = document.getElementById('extractionStatusPill');
+  extPill.textContent = L === 'en' ? brew.bannerEn : brew.bannerZh;
+  extPill.title = extPill.textContent;
+  extPill.classList.toggle('warn', brew.volatileWarning);
+  extPill.classList.toggle('under', !brew.volatileWarning && brew.underbrewWarning);
+
   document.getElementById('soupSwatch').style.background = ev.soupColor;
-  document.getElementById('totalWeightBadge').textContent = `${t(L, 'totalWeight')} ${ev.totalGrams}g`;
+  document.getElementById('totalWeightBadge').textContent = `${ev.totalGrams}g`;
 
   const container = document.getElementById('vesselItems');
   if (ev.pot.length === 0) {
-    container.innerHTML = `<div style="font-size:12px;color:var(--ink-muted);padding:4px 2px;">${
+    container.innerHTML = `<span style="font-size:11.5px;color:var(--ink-muted);">${
       L === 'en'
-        ? 'No botanicals in vessel yet — click “+ Steep” on the left or choose one of the 12 presets.'
-        : '茶壶尚空 —— 点击左侧药屉「+ 投壶」或选择上方十二款网红/经典茶方体验。'
-    }</div>`;
+        ? 'Empty teapot — drag herbs onto compass or click [+]'
+        : '茶壶尚空 · 可从左侧将药材拖入罗盘，或点 [+] 投壶'
+    }</span>`;
     return;
   }
 
@@ -287,41 +355,23 @@ function renderVesselDock(ev) {
         ? GRAM_OPTIONS
         : [...GRAM_OPTIONS, item.grams].sort((a, b) => a - b);
       return `<div class="pot-chip">
-        <div class="pot-chip-top">
-          <span>${L === 'en' ? item.herb.en.split(' ')[0] : item.herb.zh} <small style="opacity:0.7;">${
-        item.grams
-      }g</small></span>
-          <button type="button" class="pot-remove" data-remove-id="${item.id}" title="Remove">×</button>
-        </div>
+        <span class="pot-chip-name">${
+          L === 'en' ? item.herb.en.split(' ')[0] : item.herb.zh
+        }</span>
         <div class="gram-steps">
           ${steps
             .map(
               (g) =>
                 `<button type="button" class="gram-btn ${
                   item.grams === g ? 'active' : ''
-                }" data-gram-id="${item.id}" data-gram-val="${g}">${g}g</button>`
+                }" data-gram-id="${item.id}" data-gram-val="${g}">${g}</button>`
             )
             .join('')}
         </div>
+        <button type="button" class="pot-remove" data-remove-id="${item.id}" title="Remove">×</button>
       </div>`;
     })
     .join('');
-}
-
-function renderSolarBanner(ev) {
-  const L = state.lang;
-  const term = ev.solarTerm;
-  const todayTerm = resolveCurrentSolarTerm();
-  document.getElementById('solarTermSeal').textContent = term.zh;
-  document.getElementById('solarTermHeading').textContent =
-    L === 'en'
-      ? `${t(L, 'solarTermPrefix')} · ${term.zh} ${term.en}`
-      : `${t(L, 'solarTermPrefix')} · ${term.zh} (${term.en})`;
-  document.getElementById('solarClimatePill').textContent =
-    L === 'en' ? term.climateEn : term.climateZh;
-  document.getElementById('solarTipText').textContent = L === 'en' ? term.tipEn : term.tipZh;
-  document.getElementById('resetSolarBtn').hidden =
-    !state.solarTermOverrideId || state.solarTermOverrideId === todayTerm.id;
 }
 
 function renderRightDossier(ev, suggestion) {
@@ -332,14 +382,95 @@ function renderRightDossier(ev, suggestion) {
   harmonyPill.textContent = `${t(L, 'harmonyLabel')} ${ev.harmonyScore} / 100`;
   harmonyPill.classList.toggle('low', ev.harmonyScore < 65);
 
-  // Diagnosis card
+  // Status Card
   const card = document.getElementById('diagnosisCard');
   card.setAttribute('data-status', ev.status);
   document.getElementById('diagnosisHeadline').textContent =
     L === 'en' ? ev.headlineEn : ev.headlineZh;
+
+  // Visual Three-Jiao Balance Meters (-4 .. +4 mapped to 0% .. 100%)
+  const jiaoRows = [
+    {
+      label: t(L, 'jiaoUpper'),
+      score: ev.jiaoState.upper
+    },
+    {
+      label: t(L, 'jiaoMiddle'),
+      score: ev.jiaoState.middle,
+      isPivot: true
+    },
+    {
+      label: t(L, 'jiaoLower'),
+      score: ev.jiaoState.lower
+    }
+  ];
+
+  document.getElementById('jiaoMeters').innerHTML = jiaoRows
+    .map((jr) => {
+      const pct = Math.max(6, Math.min(94, Math.round(((jr.score + 4) / 8) * 100)));
+      const isHot = jr.score >= 1.55;
+      const isCold = jr.score <= -1.25;
+      const color = isHot ? 'var(--cinnabar)' : isCold ? 'var(--celadon)' : 'var(--moss)';
+      const stateTag = isHot
+        ? L === 'en'
+          ? `🔥 +${jr.score}`
+          : `🔥 热 +${jr.score}`
+        : isCold
+        ? L === 'en'
+          ? `❄️ ${jr.score}`
+          : `❄️ 寒 ${jr.score}`
+        : jr.isPivot && !ev.middleFlowOpen
+        ? L === 'en'
+          ? `⛔ Blocked`
+          : `⛔ 枢滞`
+        : L === 'en'
+        ? `☯ ${jr.score > 0 ? '+' : ''}${jr.score}`
+        : `☯ 平 ${jr.score > 0 ? '+' : ''}${jr.score}`;
+
+      return `<div class="jiao-meter-row">
+        <span class="jiao-lbl">${jr.label}</span>
+        <div class="jiao-track">
+          <span class="jiao-mid-tick"></span>
+          <span class="jiao-thumb" style="left:${pct}%;background:${color};"></span>
+        </div>
+        <span class="jiao-val" style="color:${color};">${stateTag}</span>
+      </div>`;
+    })
+    .join('');
+
+  // Visual Counterweight Diff Chips
+  const chipsContainer = document.getElementById('counterweightChips');
+  const chips = suggestion.chips || [];
+  if (suggestion.needed && chips.length > 0) {
+    chipsContainer.hidden = false;
+    chipsContainer.innerHTML = chips
+      .map(
+        (ch, idx) =>
+          `<button
+            type="button"
+            class="cw-chip ${ch.type}"
+            data-chip-idx="${idx}"
+            title="${L === 'en' ? 'Click to apply this step' : '点击单独执行此味加减'}"
+          >${L === 'en' ? ch.en : ch.zh}</button>`
+      )
+      .join('');
+  } else {
+    chipsContainer.hidden = true;
+    chipsContainer.innerHTML = '';
+  }
+
+  // Prominent 1-Click Rebalance Button
+  const rebalanceBtn = document.getElementById('rebalanceBtn');
+  if (suggestion.needed) {
+    rebalanceBtn.hidden = false;
+    rebalanceBtn.textContent = L === 'en' ? suggestion.labelEn : suggestion.labelZh;
+  } else {
+    rebalanceBtn.hidden = true;
+  }
+
+  // Collapsed <details> prose
   document.getElementById('diagnosisBody').textContent =
     L === 'en' ? ev.diagnosisEn : ev.diagnosisZh;
-
   const presetNote = document.getElementById('presetStoryNote');
   const activePreset = state.activePresetId ? getPreset(state.activePresetId) : null;
   if (activePreset) {
@@ -349,100 +480,41 @@ function renderRightDossier(ev, suggestion) {
     presetNote.hidden = true;
   }
 
-  const rebalanceBtn = document.getElementById('rebalanceBtn');
-  const rebalanceReason = document.getElementById('rebalanceReason');
-  if (suggestion.needed) {
-    rebalanceBtn.hidden = false;
-    rebalanceReason.hidden = false;
-    rebalanceBtn.textContent = L === 'en' ? suggestion.labelEn : suggestion.labelZh;
-    rebalanceReason.textContent = L === 'en' ? suggestion.reasonEn : suggestion.reasonZh;
-  } else {
-    rebalanceBtn.hidden = true;
-    rebalanceReason.hidden = false;
-    rebalanceReason.textContent = L === 'en' ? suggestion.labelEn : suggestion.labelZh;
-  }
-
-  // 4-Axis Metrics
+  // 4-Axis Compact Metrics
   const qiPrefix = ev.qiScore > 0 ? '+' : '';
-  const qiWord =
-    ev.qiScore >= 1.5
-      ? L === 'en'
-        ? 'Warm'
-        : '偏温热'
-      : ev.qiScore <= -1.5
-      ? L === 'en'
-        ? 'Cool'
-        : '偏寒凉'
-      : L === 'en'
-      ? 'Balanced'
-      : '平和';
-  document.getElementById('valFourQi').textContent = `${qiPrefix}${ev.qiScore} · ${qiWord}`;
-
+  document.getElementById('valFourQi').textContent = `${qiPrefix}${ev.qiScore}`;
   const moistPrefix = ev.moistDryScore > 0 ? '+' : '';
-  const moistWord =
-    ev.moistDryScore <= -1.0
-      ? L === 'en'
-        ? 'Moist'
-        : '滋阴生津'
-      : ev.moistDryScore >= 1.0
-      ? L === 'en'
-        ? 'Draining'
-        : '燥湿理气'
-      : L === 'en'
-      ? 'Even'
-      : '润燥得中';
-  document.getElementById('valMoistDry').textContent = `${moistPrefix}${ev.moistDryScore} · ${moistWord}`;
-
-  const liftPrefix = ev.liftSinkScore > 0 ? '+' : '';
-  const liftWord =
-    ev.liftSinkScore > 0.22
-      ? L === 'en'
-        ? '↑ Lift'
-        : '↑ 升浮'
-      : ev.liftSinkScore < -0.22
-      ? L === 'en'
-        ? '↓ Sink'
-        : '↓ 沉降'
-      : L === 'en'
-      ? '⇅ Even'
-      : '⇅ 升降均';
-  document.getElementById('valLiftSink').textContent = `${liftPrefix}${ev.liftSinkScore} · ${liftWord}`;
-
+  document.getElementById('valMoistDry').textContent = `${moistPrefix}${ev.moistDryScore}`;
+  const liftWord = ev.liftSinkScore > 0.2 ? '↑' : ev.liftSinkScore < -0.2 ? '↓' : '⇅';
+  document.getElementById('valLiftSink').textContent = `${liftWord} ${ev.liftSinkScore}`;
   document.getElementById('valPivot').textContent = ev.middleFlowOpen
-    ? `☯ ${t(L, 'stateOpen')} (${ev.pivotScore})`
-    : `⛔ ${t(L, 'stateBlocked')} (${ev.pivotScore})`;
+    ? `☯ ${t(L, 'stateOpen')}`
+    : `⛔ ${t(L, 'stateBlocked')}`;
 
-  // Safety alerts
+  // Compact 1-Line Safety Pills (hover for full text)
   const safetyList = document.getElementById('safetyList');
   if (!ev.safetyAlerts.length) {
     safetyList.innerHTML = `<div class="safety-ok">${t(L, 'safetyClear')}</div>`;
   } else {
     safetyList.innerHTML = ev.safetyAlerts
-      .map(
-        (al) => `<div class="safety-item ${al.severity}">
-          <strong>${L === 'en' ? al.badgeEn : al.badgeZh} · ${
-          L === 'en' ? al.titleEn : al.titleZh
-        }</strong>
-          <span>${L === 'en' ? al.detailEn : al.detailZh}</span>
-        </div>`
-      )
+      .map((al) => {
+        const titleTxt = L === 'en' ? `${al.badgeEn} · ${al.titleEn}` : `${al.badgeZh} · ${al.titleZh}`;
+        const detailTxt = L === 'en' ? al.detailEn : al.detailZh;
+        return `<div class="safety-pill ${al.severity}" title="${detailTxt.replace(/"/g, '&quot;')}">
+          ${titleTxt}
+        </div>`;
+      })
       .join('');
   }
 
-  // Brewing & Constitution Principle
-  document.getElementById('brewingGuideText').textContent = `🍵 ${
-    L === 'en' ? ev.brewingGuideEn : ev.brewingGuideZh
-  }`;
-  document.getElementById('constitutionPrincipleText').textContent = `🧭 ${
-    L === 'en' ? ev.constitution.pairingPrinciple.en : ev.constitution.pairingPrinciple.zh
-  }`;
-
-  // Acupoint synergy cards
+  // GuanXue 3D Acupoint Cards (concise 1-line role)
   document.getElementById('acupointCards').innerHTML = ev.acupoints
     .map(
-      (pt) => `<a class="acupoint-card" href="${pt.url}" target="_blank" rel="noopener">
+      (pt) => `<a class="acupoint-card" href="${pt.url}" target="_blank" rel="noopener" title="${
+        L === 'en' ? pt.roleEn : pt.roleZh
+      }">
         <div class="acupoint-card-head">
-          <span>${L === 'en' ? pt.en : `${pt.zh} · ${pt.code}`}</span>
+          <span>${L === 'en' ? pt.code : pt.zh} <small>${pt.code}</small></span>
           <small>${t(L, 'acupointJump')}</small>
         </div>
         <p>${L === 'en' ? pt.roleEn : pt.roleZh}</p>
@@ -451,13 +523,36 @@ function renderRightDossier(ev, suggestion) {
     .join('');
 }
 
+function addOrBumpHerbInPot(herbId) {
+  const herb = getBotanical(herbId);
+  if (!herb) return false;
+  const existing = state.pot.find((p) => p.id === herb.id);
+  if (existing) {
+    const nextIdx = (GRAM_OPTIONS.indexOf(existing.grams) + 1) % GRAM_OPTIONS.length;
+    existing.grams = GRAM_OPTIONS[nextIdx];
+    state.activePresetId = null;
+    recomputeAndRender(false);
+    return true;
+  }
+  if (state.pot.length >= MAX_POT_ITEMS) {
+    showToast(t(state.lang, 'potFullMsg'));
+    return false;
+  }
+  state.pot.push({ id: herb.id, grams: herb.defaultGrams });
+  state.activePresetId = null;
+  recomputeAndRender(false);
+  return true;
+}
+
 function recomputeAndRender(immediateCanvas = false) {
   currentEvaluation = evaluateTeaFormula(state.pot, state.constitutionId, {
     solarTermId: state.solarTermOverrideId,
+    brewMinutes: state.brewMinutes,
     physiologicalFlags: state.physiologicalFlags
   });
   currentSuggestion = suggestCounterweights(state.pot, state.constitutionId, {
     solarTermId: state.solarTermOverrideId,
+    brewMinutes: state.brewMinutes,
     physiologicalFlags: state.physiologicalFlags
   });
 
@@ -466,8 +561,8 @@ function recomputeAndRender(immediateCanvas = false) {
   renderPresets();
   renderFilterTabs();
   renderHerbDrawer();
-  renderSolarBanner(currentEvaluation);
-  renderVesselDock(currentEvaluation);
+  renderSolarStrip(currentEvaluation);
+  renderVesselAndBrewingDock(currentEvaluation);
   renderRightDossier(currentEvaluation, currentSuggestion);
 
   if (compass) {
@@ -478,7 +573,7 @@ function recomputeAndRender(immediateCanvas = false) {
   syncUrlState();
 }
 
-/* ================= MODAL 1: 30-SECOND CONSTITUTION QUICK CHECK ================= */
+/* ================= MODALS (Quick Check, Blind Quiz & Contributor Wizard) ================= */
 function renderQuickCheckModal() {
   const L = state.lang;
   document.getElementById('quickModalTitle').textContent = t(L, 'quickCheckTitle');
@@ -512,9 +607,7 @@ function renderQuickCheckModal() {
           : `辨识结果：${res.primary.zh}（${res.primary.badgeZh}）`
       }</strong>
       <span style="font-size:12px;">${
-        L === 'en'
-          ? `Tongue clue: ${res.primary.tongueSign.en}. ${res.primary.pairingPrinciple.en}`
-          : `典型舌象：${res.primary.tongueSign.zh}。配伍法度：${res.primary.pairingPrinciple.zh}`
+        L === 'en' ? res.primary.tongueSign.en : `典型舌象：${res.primary.tongueSign.zh}`
       }</span>
       <button type="button" class="rebalance-cta" id="applyQuickConstBtn" data-target-const="${
         res.primary.id
@@ -525,19 +618,17 @@ function renderQuickCheckModal() {
   `;
 }
 
-/* ================= MODAL 2: INTERACTIVE BLIND-TEST CASE QUIZ ================= */
 function renderCaseQuizModal() {
   const L = state.lang;
   document.getElementById('quizModalTitle').textContent = t(L, 'quizTitle');
   const body = document.getElementById('quizModalBody');
   const quiz = TEA_PAIRING_QUIZZES[state.quizIndex % TEA_PAIRING_QUIZZES.length];
-  const chosen =
-    state.quizSelectedOpt !== null ? quiz.options[state.quizSelectedOpt] : null;
+  const chosen = state.quizSelectedOpt !== null ? quiz.options[state.quizSelectedOpt] : null;
 
   body.innerHTML = `
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
       ${TEA_PAIRING_QUIZZES.map(
-        (qz, idx) => `
+        (_, idx) => `
         <button type="button" class="filter-tab ${
           idx === state.quizIndex ? 'active' : ''
         }" data-quiz-tab="${idx}">
@@ -573,10 +664,10 @@ function renderCaseQuizModal() {
               chosen.correct
                 ? L === 'en'
                   ? '✅ Master Apothecary Diagnosis!'
-                  : '✅ 辨证精准！深得寒温升降之妙'
+                  : '✅ 辨证精准！'
                 : L === 'en'
-                ? '💡 Review Classical Counter-Pairing:'
-                : '💡 辨证纠偏解析：'
+                ? '💡 Classical Counter-Pairing:'
+                : '💡 辨证纠偏：'
             }</strong>
             <span style="font-size:12.5px;line-height:1.5;">${
               L === 'en' ? chosen.explainEn : chosen.explainZh
@@ -590,7 +681,6 @@ function renderCaseQuizModal() {
   `;
 }
 
-/* ================= MODAL 3: ZERO-CODE CONTRIBUTOR WIZARD ================= */
 function renderContributeModal() {
   const L = state.lang;
   document.getElementById('contributeModalTitle').textContent = t(L, 'contributeTitle');
@@ -602,31 +692,26 @@ function renderContributeModal() {
     en: 'Custom Balanced Apothecary Brew',
     recommendedConstitution: state.constitutionId,
     pot: state.pot,
-    brewingZh: currentEvaluation?.brewingGuideZh || '小火慢煮 20 分钟温饮',
-    storyZh: '基于观草罗盘配平验证之食养茶方'
+    brewingZh: currentEvaluation?.brewingGuideZh || '小火慢煮 20 分钟温饮'
   };
 
   const jsonStr = JSON.stringify(samplePreset, null, 2);
   const issueTitle = encodeURIComponent(`[Recipe Contribution] ${samplePreset.zh} (${samplePreset.en})`);
-  const issueBody = encodeURIComponent(
-    `### Contributed Herbal Tea Formula / Botanical\n\nTarget Constitution: \`${state.constitutionId}\`\nShare URL: \`https://aicuc.github.io/herbal-tea-compass/?pot=${serializePotParam(
-      state.pot
-    )}&const=${state.constitutionId}\`\n\n\`\`\`json\n${jsonStr}\n\`\`\`\n`
-  );
+  const issueBody = encodeURIComponent(`\`\`\`json\n${jsonStr}\n\`\`\`\n`);
 
   body.innerHTML = `
-    <p style="margin:0;font-size:12.5px;color:var(--ink-secondary);">${t(L, 'contributeIntro')}</p>
+    <p style="margin:0;font-size:12px;color:var(--ink-secondary);">${t(L, 'contributeIntro')}</p>
     <div class="wizard-grid">
       <label class="wizard-field">
         <span>${L === 'en' ? 'Recipe Chinese Name' : '茶方中文名称'}</span>
         <input type="text" id="wizZh" value="雪梨陈皮麦冬润喉饮" />
       </label>
       <label class="wizard-field">
-        <span>${L === 'en' ? 'Recipe English Name' : '茶方英文名称 (English)'}</span>
+        <span>${L === 'en' ? 'Recipe English Name' : '茶方英文名称'}</span>
         <input type="text" id="wizEn" value="Snow Pear, Citrus & Ophiopogon Throat Tea" />
       </label>
       <label class="wizard-field">
-        <span>${L === 'en' ? 'Target Constitution' : '最适体质底色'}</span>
+        <span>${L === 'en' ? 'Target Constitution' : '最适体质'}</span>
         <select id="wizConst">
           ${CONSTITUTIONS.map(
             (c) =>
@@ -637,28 +722,28 @@ function renderContributeModal() {
         </select>
       </label>
       <label class="wizard-field">
-        <span>${L === 'en' ? 'Simmering Method' : '煎煮焖泡建议'}</span>
-        <input type="text" id="wizBrew" value="${currentEvaluation?.brewingGuideZh || '沸水焖泡 15 分钟'}" />
+        <span>${L === 'en' ? 'Simmering Method' : '煎煮火候'}</span>
+        <input type="text" id="wizBrew" value="${state.brewMinutes} min" />
       </label>
     </div>
     <pre class="json-preview" id="wizJsonPreview">${jsonStr}</pre>
     <div class="wizard-actions">
       <button type="button" class="tool-btn accent-celadon" id="wizCopyJsonBtn">
-        📋 ${L === 'en' ? 'Copy JSON Entry' : '一键复制 JSON 片段'}
+        📋 ${L === 'en' ? 'Copy JSON' : '复制 JSON'}
       </button>
       <a
         class="tool-btn accent-amber"
         href="https://github.com/aicuc/herbal-tea-compass/edit/main/src/data/presets.js"
         target="_blank"
         rel="noopener"
-      >🍴 ${L === 'en' ? '1-Click Fork & Edit presets.js' : '一键 Fork 并编辑 presets.js'}</a>
+      >🍴 ${L === 'en' ? 'Fork & Edit presets.js' : 'Fork 编辑 presets.js'}</a>
       <a
         class="tool-btn star-link"
         id="wizIssueLink"
         href="https://github.com/aicuc/herbal-tea-compass/issues/new?title=${issueTitle}&body=${issueBody}"
         target="_blank"
         rel="noopener"
-      >🚀 ${L === 'en' ? 'Submit Pre-filled GitHub Issue' : '一键提交预填 GitHub Issue'}</a>
+      >🚀 ${L === 'en' ? 'Submit GitHub Issue' : '提交预填 Issue'}</a>
     </div>
   `;
 
@@ -682,10 +767,10 @@ function renderContributeModal() {
     };
     const nextJson = JSON.stringify(entry, null, 2);
     document.getElementById('wizJsonPreview').textContent = nextJson;
-    const link = document.getElementById('wizIssueLink');
-    link.href = `https://github.com/aicuc/herbal-tea-compass/issues/new?title=${encodeURIComponent(
-      `[Recipe Contribution] ${zh} (${en})`
-    )}&body=${encodeURIComponent(`\`\`\`json\n${nextJson}\n\`\`\``)}`;
+    document.getElementById('wizIssueLink').href =
+      `https://github.com/aicuc/herbal-tea-compass/issues/new?title=${encodeURIComponent(
+        `[Recipe Contribution] ${zh}`
+      )}&body=${encodeURIComponent(`\`\`\`json\n${nextJson}\n\`\`\``)}`;
   };
 
   ['wizZh', 'wizEn', 'wizConst', 'wizBrew'].forEach((id) => {
@@ -694,16 +779,13 @@ function renderContributeModal() {
 
   document.getElementById('wizCopyJsonBtn')?.addEventListener('click', async () => {
     const txt = document.getElementById('wizJsonPreview').textContent;
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(txt);
-    }
-    showToast(state.lang === 'en' ? '✅ Copied JSON to clipboard!' : '✅ 已复制标准茶方 JSON！');
+    if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(txt).catch(() => {});
+    showToast(state.lang === 'en' ? '✅ Copied JSON!' : '✅ 已复制茶方 JSON！');
   });
 }
 
 /* ================= EVENT DELEGATION & BOOTSTRAP ================= */
 function bindAppEvents() {
-  // Constitution selection
   document.getElementById('constitutionGrid').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-const-id]');
     if (!btn) return;
@@ -711,7 +793,6 @@ function bindAppEvents() {
     recomputeAndRender(false);
   });
 
-  // Preset selection
   document.getElementById('presetStrip').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-preset-id]');
     if (!btn) return;
@@ -719,10 +800,11 @@ function bindAppEvents() {
     if (!preset) return;
     state.activePresetId = preset.id;
     state.pot = preset.pot.map((x) => ({ ...x }));
+    playTeacupSplashChime();
+    if (compass) compass.triggerSplash('#c58b2a');
     recomputeAndRender(false);
   });
 
-  // Search & filter botanicals
   document.getElementById('herbSearchInput').addEventListener('input', (e) => {
     state.searchQuery = e.target.value;
     renderHerbDrawer();
@@ -736,11 +818,32 @@ function bindAppEvents() {
     renderHerbDrawer();
   });
 
-  // Toss / remove from drawer
-  document.getElementById('herbDrawerList').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-toss-id]');
-    if (!btn) return;
-    const id = btn.dataset.tossId;
+  // Drag-and-drop start from Apothecary Drawer Grid!
+  const drawerEl = document.getElementById('herbDrawerList');
+  drawerEl.addEventListener('dragstart', (e) => {
+    const tile = e.target.closest('[data-drag-herb]');
+    if (!tile || !e.dataTransfer) return;
+    e.dataTransfer.setData('text/plain', tile.dataset.dragHerb);
+    e.dataTransfer.effectAllowed = 'copy';
+  });
+
+  drawerEl.addEventListener('click', (e) => {
+    const infoBtn = e.target.closest('[data-info-id]');
+    if (infoBtn) {
+      const herb = getBotanical(infoBtn.dataset.infoId);
+      if (herb) {
+        showToast(
+          state.lang === 'en'
+            ? `${herb.en} (${herb.zh}): ${herb.summary.en}`
+            : `${herb.zh}（性${herb.qiLabel.zh}）：${herb.summary.zh}`
+        );
+      }
+      return;
+    }
+
+    const tossBtn = e.target.closest('[data-toss-id]');
+    if (!tossBtn) return;
+    const id = tossBtn.dataset.tossId;
     const existingIdx = state.pot.findIndex((p) => p.id === id);
     if (existingIdx !== -1) {
       state.pot.splice(existingIdx, 1);
@@ -756,6 +859,26 @@ function bindAppEvents() {
     if (!herb) return;
     state.pot.push({ id: herb.id, grams: herb.defaultGrams });
     state.activePresetId = null;
+    playTeacupSplashChime();
+    if (compass) compass.triggerSplash(herb.soupColor);
+    recomputeAndRender(false);
+  });
+
+  // Solar Pill Popover & Reset
+  document.getElementById('solarPillBtn').addEventListener('click', () => {
+    state.solarPopoverOpen = !state.solarPopoverOpen;
+    document.getElementById('solarPopover').hidden = !state.solarPopoverOpen;
+  });
+
+  document.getElementById('resetSolarBtn').addEventListener('click', () => {
+    state.solarTermOverrideId = null;
+    if (compass) compass.wheelOffset = 0;
+    recomputeAndRender(false);
+  });
+
+  // Brewing Flame & Simmer Slider (3 min <-> 45 min)
+  document.getElementById('brewTimeSlider').addEventListener('input', (e) => {
+    state.brewMinutes = Number(e.target.value);
     recomputeAndRender(false);
   });
 
@@ -785,21 +908,40 @@ function bindAppEvents() {
     recomputeAndRender(false);
   });
 
-  document.getElementById('resetSolarBtn').addEventListener('click', () => {
-    state.solarTermOverrideId = null;
+  // Individual Counterweight Chip Click!
+  document.getElementById('counterweightChips').addEventListener('click', (e) => {
+    const chipBtn = e.target.closest('[data-chip-idx]');
+    if (!chipBtn || !currentSuggestion?.chips) return;
+    const ch = currentSuggestion.chips[Number(chipBtn.dataset.chipIdx)];
+    if (!ch) return;
+
+    if (ch.type === 'remove') {
+      state.pot = state.pot.filter((p) => p.id !== ch.id);
+    } else if (ch.type === 'adjust') {
+      const item = state.pot.find((p) => p.id === ch.id);
+      if (item) item.grams = ch.grams;
+    } else if (ch.type === 'add') {
+      if (state.pot.length >= MAX_POT_ITEMS) state.pot.pop();
+      state.pot.push({ id: ch.id, grams: ch.grams });
+    }
+    state.activePresetId = null;
+    playTeacupSplashChime();
+    if (compass) compass.triggerSplash('#287271');
     recomputeAndRender(false);
   });
 
-  // 1-Click Smart Rebalance!
+  // 1-Click Full Rebalance!
   document.getElementById('rebalanceBtn').addEventListener('click', () => {
     if (!currentSuggestion?.needed || !currentSuggestion.nextPot.length) return;
     state.pot = currentSuggestion.nextPot.map((x) => ({ ...x }));
     state.activePresetId = null;
+    playHarmonyBell();
+    if (compass) compass.triggerSplash('#287271');
     recomputeAndRender(false);
     showToast(
       state.lang === 'en'
-        ? '⚖️ Rebalanced! Compass needle & Three-Jiao restored to harmony.'
-        : '⚖️ 已智能反佐配平！三焦气机与四气指针恢复通泰。'
+        ? '⚖️ Rebalanced! Three-Jiao restored to golden harmony.'
+        : '⚖️ 已智能反佐配平！三焦气机恢复通泰。'
     );
   });
 
@@ -827,12 +969,11 @@ function bindAppEvents() {
     recomputeAndRender(false);
     showToast(
       state.lang === 'en'
-        ? '⛔ Loaded Licorice + Sargassum to demonstrate 18-Incompatibilities!'
-        : '⛔ 已投入「甘草 + 海藻」演示【十八反】硬性红线拦截！'
+        ? '⛔ Loaded Licorice + Sargassum (18-Incompatibilities Alert!)'
+        : '⛔ 已投「甘草 + 海藻」触发【十八反】红线拦截！'
     );
   });
 
-  // Topbar Controls: Theme, Lang, Share URL, Export Scroll PNG
   document.getElementById('themeToggleBtn').addEventListener('click', () => {
     state.theme = state.theme === 'xuan' ? 'night' : 'xuan';
     recomputeAndRender(false);
@@ -845,13 +986,8 @@ function bindAppEvents() {
 
   document.getElementById('shareBrewBtn').addEventListener('click', async () => {
     syncUrlState();
-    const shareUrl = window.location.href;
     if (navigator.clipboard?.writeText) {
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-      } catch {
-        // Ignore clipboard permission errors in headless environments
-      }
+      await navigator.clipboard.writeText(window.location.href).catch(() => {});
     }
     showToast(t(state.lang, 'btnCopiedUrl'));
   });
@@ -861,12 +997,12 @@ function bindAppEvents() {
     downloadRecipeScrollPng(currentEvaluation, { lang: state.lang });
     showToast(
       state.lang === 'en'
-        ? '📜 Exported 1200×1600 2x Retina Xuan-Paper Recipe Scroll PNG!'
+        ? '📜 Exported 1200×1600 2x Retina Recipe Scroll PNG!'
         : '📜 已导出 1200×1600 高清宣纸茶方笺 PNG！'
     );
   });
 
-  // Modals open/close
+  // Modals
   const openModal = (id) => {
     document.getElementById(id).hidden = false;
   };
@@ -883,7 +1019,6 @@ function bindAppEvents() {
     });
   });
 
-  // Quick Check Modal
   const openQuick = () => {
     renderQuickCheckModal();
     openModal('constitutionModal');
@@ -904,15 +1039,10 @@ function bindAppEvents() {
       closeModal('constitutionModal');
       recomputeAndRender(false);
       const c = getConstitution(state.constitutionId);
-      showToast(
-        state.lang === 'en'
-          ? `🩺 Switched lens to ${c.en}`
-          : `🩺 已切换至【${c.zh}】三焦透镜`
-      );
+      showToast(state.lang === 'en' ? `🩺 Lens: ${c.en}` : `🩺 已切换【${c.zh}】透镜`);
     }
   });
 
-  // Case Quiz Modal (#quizToggleBtn)
   document.getElementById('quizToggleBtn').addEventListener('click', () => {
     renderCaseQuizModal();
     openModal('quizModal');
@@ -948,11 +1078,11 @@ function bindAppEvents() {
         state.activePresetId = null;
       }
       closeModal('quizModal');
+      playHarmonyBell();
       recomputeAndRender(false);
     }
   });
 
-  // Contributor Wizard Modal
   document.getElementById('contributeBtn').addEventListener('click', () => {
     renderContributeModal();
     openModal('contributeModal');
@@ -970,13 +1100,25 @@ function init() {
       state.solarTermOverrideId = termId;
       recomputeAndRender(false);
     },
-    onSelectHerbNode: (herbId) => {
+    onDropHerb: (herbId) => {
+      addOrBumpHerbInPot(herbId);
+    },
+    onAdjustHerbGrams: (herbId, nextGrams) => {
+      const item = state.pot.find((p) => p.id === herbId);
+      if (item) {
+        item.grams = nextGrams;
+        state.activePresetId = null;
+        recomputeAndRender(false);
+      }
+    },
+    onRemoveHerb: (herbId) => {
       const herb = getBotanical(herbId);
+      state.pot = state.pot.filter((p) => p.id !== herbId);
+      state.activePresetId = null;
+      recomputeAndRender(false);
       if (herb) {
         showToast(
-          state.lang === 'en'
-            ? `${herb.en}: ${herb.summary.en}`
-            : `${herb.zh}：${herb.summary.zh}`
+          state.lang === 'en' ? `Removed ${herb.en}` : `已从茶壶移出 ${herb.zh}`
         );
       }
     }

@@ -38,7 +38,7 @@ const pkg = JSON.parse(await readFile(path.join(rootDir, 'package.json'), 'utf8'
 if (pkg.dependencies && Object.keys(pkg.dependencies).length > 0) {
   errors.push('package.json must have zero external runtime dependencies.');
 }
-if (pkg.name !== 'guancao-herbal-tea-compass' || pkg.version !== '1.1.0') {
+if (pkg.name !== 'guancao-herbal-tea-compass' || pkg.version !== '1.2.0') {
   errors.push(`Unexpected package identity: ${pkg.name}@${pkg.version}`);
 }
 

@@ -22,7 +22,7 @@ const outDir = path.join(rootDir, 'data');
 const outPath = path.join(outDir, 'herbal-tea-compass.json');
 
 const payload = {
-  schemaVersion: '1.1.0',
+  schemaVersion: '1.2.0',
   project: 'guancao-herbal-tea-compass',
   titleZh: '观草 · 东方节气食养与体质寒热养生茶配伍互动罗盘',
   titleEn: 'GuanCao — Interactive Oriental Botanical Tea Pairing, Thermal Balance & 24-Solar-Term Apothecary Compass',

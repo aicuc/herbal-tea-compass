@@ -11,6 +11,174 @@ import { resolveCurrentSolarTerm, getSolarTermById } from './solar-terms.js';
 export const ALLOWED_GRAM_STEPS = [3, 5, 6, 8, 10, 15];
 export const MAX_POT_ITEMS = 6;
 
+const VOLATILE_HERB_IDS = new Set([
+  'bohe',
+  'meiguihua',
+  'juhua',
+  'zisuye',
+  'jinyinhua',
+  'molihua',
+  'guihua',
+  'huoxiang',
+  'sharen',
+  'rougui',
+  'sangye',
+  'dingxiang'
+]);
+
+const DENSE_HERB_IDS = new Set([
+  'huangqi',
+  'maidong',
+  'fuling',
+  'wumei',
+  'chaoyiyiren',
+  'qianshi',
+  'lianzi',
+  'baihe',
+  'yuzhu',
+  'huangjing',
+  'shihu',
+  'xiyangshen',
+  'dangshen',
+  'wuzhimaotao',
+  'heidou',
+  'lvdou',
+  'chixiaodou',
+  'shanyao',
+  'suanzaoren',
+  'juemingzi',
+  'renshen',
+  'haizao',
+  'taoren',
+  'baibiandou',
+  'ganjiang'
+]);
+
+export function getHerbExtractionProfile(herbId) {
+  if (VOLATILE_HERB_IDS.has(herbId)) return 'volatile';
+  if (DENSE_HERB_IDS.has(herbId)) return 'dense';
+  return 'medium';
+}
+
+/**
+ * Simulates real-time brewing extraction & volatile essential oil loss from 3 min to 45 min.
+ */
+export function evaluateBrewingExtraction(potItems = [], brewMinutes = 20) {
+  const mins = clamp(Math.round(Number(brewMinutes) || 20), 3, 45);
+  const fireMode =
+    mins <= 8
+      ? { id: 'steep', zh: '🫖 沸水闷泡', en: '🫖 Quick Steep' }
+      : mins <= 23
+      ? { id: 'simmer', zh: '🔥 文火轻煎', en: '🔥 Gentle Simmer' }
+      : { id: 'decoct', zh: '🍲 文火慢煎', en: '🍲 Deep Decoction' };
+
+  const soupRichness = Number(clamp(0.24 + ((mins - 3) / 42) * 0.76, 0.22, 1.0).toFixed(2));
+  const items = [];
+  const overboiledNamesZh = [];
+  const overboiledNamesEn = [];
+  const underbrewedNamesZh = [];
+  const underbrewedNamesEn = [];
+
+  for (const entry of potItems || []) {
+    const herb = entry.herb || getBotanical(entry?.id);
+    if (!herb) continue;
+    const profile = getHerbExtractionProfile(herb.id);
+    let extractionPct = 85;
+    let volatileRetention = 100;
+    let status = 'optimal';
+    let tagZh = '✨ 适中';
+    let tagEn = '✨ Optimal';
+
+    if (profile === 'volatile') {
+      extractionPct = Math.round(clamp(70 + ((Math.min(mins, 12) - 3) / 9) * 28, 70, 98));
+      if (mins <= 10) {
+        volatileRetention = 100;
+        tagZh = '🌸 芳香正盛';
+        tagEn = '🌸 Peak Aroma';
+      } else if (mins <= 20) {
+        volatileRetention = Math.round(100 - ((mins - 10) / 10) * 20);
+        tagZh = '🌿 香气渐释';
+        tagEn = '🌿 Releasing';
+      } else {
+        volatileRetention = Math.round(clamp(78 - ((mins - 20) / 25) * 52, 24, 76));
+        status = 'overboiled';
+        tagZh = '💨 挥发散失·宜后下';
+        tagEn = '💨 Oils Lost · Add Late';
+        overboiledNamesZh.push(herb.zh);
+        overboiledNamesEn.push(herb.en.split(' ')[0]);
+      }
+    } else if (profile === 'dense') {
+      if (mins < 12) {
+        extractionPct = Math.round(clamp(26 + ((mins - 3) / 9) * 28, 26, 54));
+        status = 'underbrewed';
+        tagZh = '⏳ 药力未透';
+        tagEn = '⏳ Under-steeped';
+        underbrewedNamesZh.push(herb.zh);
+        underbrewedNamesEn.push(herb.en.split(' ')[0]);
+      } else if (mins < 24) {
+        extractionPct = Math.round(clamp(56 + ((mins - 12) / 12) * 32, 56, 88));
+        tagZh = '🔥 津液渐出';
+        tagEn = '🔥 Simmering';
+      } else {
+        extractionPct = Math.round(clamp(90 + ((mins - 24) / 21) * 10, 90, 100));
+        tagZh = '✨ 多糖尽出';
+        tagEn = '✨ Full Extract';
+      }
+    } else {
+      extractionPct = Math.round(clamp(52 + ((mins - 3) / 22) * 46, 52, 99));
+      tagZh = mins < 7 ? '🫖 轻润初释' : '✨ 醇和得宜';
+      tagEn = mins < 7 ? '🫖 Light Infusion' : '✨ Balanced';
+    }
+
+    const effectiveYield =
+      profile === 'volatile'
+        ? clamp((extractionPct / 100) * (0.5 + 0.5 * (volatileRetention / 100)), 0.45, 1.05)
+        : clamp(extractionPct / 90, 0.42, 1.12);
+
+    items.push({
+      id: herb.id,
+      zh: herb.zh,
+      en: herb.en,
+      profile,
+      extractionPct,
+      volatileRetention,
+      effectiveYield: Number(effectiveYield.toFixed(2)),
+      status,
+      tagZh,
+      tagEn
+    });
+  }
+
+  let bannerZh = `${fireMode.zh} ${mins}min · 汤色醇和`;
+  let bannerEn = `${fireMode.en} ${mins}m · Balanced extraction`;
+  let alertLevel = 'ok';
+
+  if (overboiledNamesZh.length > 0) {
+    alertLevel = 'volatile-loss';
+    bannerZh = `💨 ${overboiledNamesZh.join('/')} 久煎挥发油散失 · 宜关火前5分钟后下！`;
+    bannerEn = `💨 ${overboiledNamesEn.join('/')} losing volatile oils (>20m) — add late!`;
+  } else if (underbrewedNamesZh.length > 0) {
+    alertLevel = 'underbrewed';
+    bannerZh = `⏳ ${underbrewedNamesZh.slice(0, 2).join('/')} 闷泡仅析出约40% · 宜滑至 25min+ 慢煎`;
+    bannerEn = `⏳ ${underbrewedNamesEn.slice(0, 2).join('/')} under-extracted — simmer 25m+`;
+  } else if (mins >= 25) {
+    bannerZh = `✨ 慢煎 ${mins}min · 根果多糖与津液充分析出`;
+    bannerEn = `✨ ${mins}m Decoction · Full root & seed polysaccharides extracted`;
+  }
+
+  return {
+    brewMinutes: mins,
+    fireMode,
+    soupRichness,
+    alertLevel,
+    volatileWarning: overboiledNamesZh.length > 0,
+    underbrewWarning: underbrewedNamesZh.length > 0,
+    items,
+    bannerZh,
+    bannerEn
+  };
+}
+
 function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
 }
@@ -91,6 +259,18 @@ export function evaluateTeaFormula(potItems = [], constitutionId = 'upper-heat-l
     (options.solarTermId && getSolarTermById(options.solarTermId)) ||
     resolveCurrentSolarTerm(options.date);
   const physiologicalFlags = options.physiologicalFlags || {};
+  const seasonalQiOffset =
+    solarTerm.season === 'winter'
+      ? 0.35
+      : solarTerm.season === 'summer'
+      ? -0.35
+      : solarTerm.season === 'spring'
+      ? 0.1
+      : -0.1;
+  const effectiveIdealQiRange = [
+    Number((constitution.idealQiRange[0] + seasonalQiOffset).toFixed(2)),
+    Number((constitution.idealQiRange[1] + seasonalQiOffset).toFixed(2))
+  ];
 
   const normalizedPot = [];
   const seen = new Set();
@@ -103,14 +283,24 @@ export function evaluateTeaFormula(potItems = [], constitutionId = 'upper-heat-l
     if (normalizedPot.length >= MAX_POT_ITEMS) break;
   }
 
+  const brewing = evaluateBrewingExtraction(normalizedPot, options.brewMinutes ?? 20);
+  const yieldMap = new Map(brewing.items.map((bi) => [bi.id, bi.effectiveYield]));
+  const useExtractionPhysics = options.brewMinutes !== undefined;
+
   const totalGrams = normalizedPot.reduce((s, x) => s + x.grams, 0);
-  const totalEffectiveWeight = normalizedPot.reduce((s, x) => s + x.grams * x.herb.potency, 0);
+  const totalEffectiveWeight = normalizedPot.reduce((s, x) => {
+    const y = useExtractionPhysics ? yieldMap.get(x.id) || 1 : 1;
+    return s + x.grams * x.herb.potency * y;
+  }, 0);
 
   if (normalizedPot.length === 0) {
+    const emptyBrew = evaluateBrewingExtraction([], options.brewMinutes ?? 20);
     return {
       isEmpty: true,
       constitution,
       solarTerm,
+      effectiveIdealQiRange,
+      brewing: emptyBrew,
       pot: [],
       totalGrams: 0,
       soupColor: '#e8dec8',
@@ -154,8 +344,9 @@ export function evaluateTeaFormula(potItems = [], constitutionId = 'upper-heat-l
 
   for (const item of normalizedPot) {
     const { herb, grams } = item;
-    const eff = grams * herb.potency;
-    const share = eff / totalEffectiveWeight;
+    const y = useExtractionPhysics ? yieldMap.get(item.id) || 1 : 1;
+    const eff = grams * herb.potency * y;
+    const share = eff / Math.max(0.01, totalEffectiveWeight);
 
     // Cinnamon special pharmacology: <= 3.5g acts as 引火归元 without blasting upper heat; > 5g pushes heat up
     const isSmallCinnamon = herb.id === 'rougui' && grams <= 3.5;
@@ -403,6 +594,8 @@ export function evaluateTeaFormula(potItems = [], constitutionId = 'upper-heat-l
     isEmpty: false,
     constitution,
     solarTerm,
+    effectiveIdealQiRange,
+    brewing,
     pot: normalizedPot.map(({ id, grams, herb }) => ({ id, grams, herb })),
     totalGrams,
     soupColor: blendSoupColor(normalizedPot),
@@ -448,6 +641,7 @@ export function suggestCounterweights(potItems = [], constitutionId = 'upper-hea
       reasonZh: '',
       reasonEn: '',
       operations: [],
+      chips: [],
       nextPot: []
     };
   }
@@ -460,6 +654,7 @@ export function suggestCounterweights(potItems = [], constitutionId = 'upper-hea
       reasonZh: '四气寒热、五味升降与三焦底色高度契合，无需改动。',
       reasonEn: 'Four-Qi temperature and Three-Jiao pathways are already smoothly balanced.',
       operations: [],
+      chips: [],
       nextPot: currentEval.pot.map(({ id, grams }) => ({ id, grams }))
     };
   }
@@ -694,20 +889,64 @@ export function suggestCounterweights(potItems = [], constitutionId = 'upper-hea
     checkAfter = evaluateTeaFormula(draft, constitutionId, options);
   }
 
+  // Build structured visual diff chips comparing currentEval.pot -> draft
+  const prevMap = new Map(currentEval.pot.map((p) => [p.id, p.grams]));
+  const nextMap = new Map(draft.map((p) => [p.id, p.grams]));
+  const chips = [];
+
+  for (const [id] of prevMap) {
+    if (!nextMap.has(id)) {
+      const h = getBotanical(id);
+      if (h) {
+        chips.push({
+          type: 'remove',
+          id,
+          zh: `− 撤${h.zh}`,
+          en: `− ${h.en.split(' ')[0]}`
+        });
+      }
+    }
+  }
+  for (const [id, nextG] of nextMap) {
+    const h = getBotanical(id);
+    if (!h) continue;
+    if (!prevMap.has(id)) {
+      chips.push({
+        type: 'add',
+        id,
+        grams: nextG,
+        zh: `+ ${h.zh} ${nextG}g`,
+        en: `+ ${h.en.split(' ')[0]} ${nextG}g`
+      });
+    } else if (prevMap.get(id) !== nextG) {
+      const arrow = nextG < prevMap.get(id) ? '↓' : '↑';
+      chips.push({
+        type: 'adjust',
+        id,
+        grams: nextG,
+        zh: `${arrow} ${h.zh} ${nextG}g`,
+        en: `${arrow} ${h.en.split(' ')[0]} ${nextG}g`
+      });
+    }
+  }
+
   const summaryZh = opsZh.length ? opsZh.slice(0, 5).join(' · ') : '智能重构寒温配伍';
   const summaryEn = opsEn.length ? opsEn.slice(0, 5).join(' · ') : 'Rebalance thermal counterweights';
 
   return {
     needed: true,
-    labelZh: `⚖️ 一键配平：${summaryZh}`,
-    labelEn: `⚖️ 1-Click Rebalance: ${summaryEn}`,
-    reasonZh: `配平后契合度由 ${currentEval.harmonyScore} 升至 ${checkAfter.harmonyScore}（四气 ${
+    labelZh: `⚖️ 一键配平 (${currentEval.harmonyScore} → ${checkAfter.harmonyScore}分)`,
+    labelEn: `⚖️ 1-Click Rebalance (${currentEval.harmonyScore} → ${checkAfter.harmonyScore})`,
+    fullLabelZh: `⚖️ 一键配平：${summaryZh}`,
+    fullLabelEn: `⚖️ 1-Click Rebalance: ${summaryEn}`,
+    reasonZh: `契合度 ${currentEval.harmonyScore} → ${checkAfter.harmonyScore} · 四气 ${
       checkAfter.qiScore > 0 ? '+' : ''
-    }${checkAfter.qiScore}），三焦升降恢复通畅。`,
-    reasonEn: `Lifts Harmony Score from ${currentEval.harmonyScore} → ${checkAfter.harmonyScore} (Four-Qi ${
+    }${checkAfter.qiScore}`,
+    reasonEn: `Harmony ${currentEval.harmonyScore} → ${checkAfter.harmonyScore} · Four-Qi ${
       checkAfter.qiScore > 0 ? '+' : ''
-    }${checkAfter.qiScore}) with balanced Three-Jiao flow.`,
+    }${checkAfter.qiScore}`,
     operations: opsZh,
+    chips,
     nextPot: draft,
     projectedScore: checkAfter.harmonyScore
   };

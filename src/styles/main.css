@@ -1,16 +1,15 @@
 /* ==========================================================================
-   GuanCao (观草) — Ming-Song《本草纲目》Botanical Xuan-Paper Scroll & Celadon UI
-   Primary: Aged Handmade Xuan Rice-Paper (#f6f0e2) + Pine-Soot Ink (#22302a)
-   Switchable: Night Lantern Tea Mode (#15120e) + Glowing Amber Tea-Soup
+   GuanCao (观草) v1.2.0 — Tactile Low-Text Apothecary Grid & Brewing Simulator
+   Ming-Song Xuan-Paper Scroll (#f6f0e2) + Night Lantern Tea Mode (#15120e)
    ========================================================================== */
 
 :root,
 [data-theme="xuan"] {
   --bg-page: #f6f0e2;
   --bg-page-2: #ede3ce;
-  --bg-panel: rgba(252, 248, 239, 0.92);
+  --bg-panel: rgba(252, 248, 239, 0.94);
   --bg-card: #faf5e8;
-  --bg-card-hover: #f3ead6;
+  --bg-card-hover: #f2e8d2;
   --bg-subtle: #efe5cf;
   --ink-primary: #22302a;
   --ink-secondary: #4e5d54;
@@ -18,13 +17,13 @@
   --border-hairline: #d9c8ac;
   --border-strong: #bfa782;
   --cinnabar: #c0392b;
-  --cinnabar-bg: rgba(192, 57, 43, 0.10);
+  --cinnabar-bg: rgba(192, 57, 43, 0.11);
   --celadon: #287271;
-  --celadon-bg: rgba(40, 114, 113, 0.11);
+  --celadon-bg: rgba(40, 114, 113, 0.12);
   --amber: #c58b2a;
-  --amber-bg: rgba(197, 139, 42, 0.13);
+  --amber-bg: rgba(197, 139, 42, 0.14);
   --moss: #5c7a4e;
-  --moss-bg: rgba(92, 122, 78, 0.12);
+  --moss-bg: rgba(92, 122, 78, 0.13);
   --shadow-soft: 0 8px 26px rgba(58, 44, 24, 0.07);
   --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "Baskerville", "Georgia", serif;
   --font-kaiti: "Kaiti SC", "STKaiti", "KaiTi", "Georgia", serif;
@@ -34,9 +33,9 @@
 [data-theme="night"] {
   --bg-page: #15120e;
   --bg-page-2: #1d1813;
-  --bg-panel: rgba(31, 26, 20, 0.94);
+  --bg-panel: rgba(31, 26, 20, 0.95);
   --bg-card: #262019;
-  --bg-card-hover: #30281f;
+  --bg-card-hover: #31291f;
   --bg-subtle: #201a14;
   --ink-primary: #efe6d5;
   --ink-secondary: #c2b49d;
@@ -44,14 +43,14 @@
   --border-hairline: rgba(226, 168, 75, 0.24);
   --border-strong: rgba(226, 168, 75, 0.45);
   --cinnabar: #e35d4b;
-  --cinnabar-bg: rgba(227, 93, 75, 0.16);
+  --cinnabar-bg: rgba(227, 93, 75, 0.17);
   --celadon: #4eb0ac;
-  --celadon-bg: rgba(78, 176, 172, 0.16);
+  --celadon-bg: rgba(78, 176, 172, 0.17);
   --amber: #e2a84b;
-  --amber-bg: rgba(226, 168, 75, 0.16);
+  --amber-bg: rgba(226, 168, 75, 0.17);
   --moss: #81ad6e;
-  --moss-bg: rgba(129, 173, 110, 0.16);
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.42);
+  --moss-bg: rgba(129, 173, 110, 0.17);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.44);
 }
 
 *,
@@ -82,7 +81,6 @@ body {
   }
 }
 
-/* Subtle rice-paper grain & botanical corner line art */
 body::before {
   content: "";
   position: fixed;
@@ -90,32 +88,30 @@ body::before {
   pointer-events: none;
   z-index: 0;
   opacity: 0.35;
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 3px,
-      rgba(148, 120, 76, 0.035) 3px,
-      rgba(148, 120, 76, 0.035) 4px
-    );
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(148, 120, 76, 0.035) 3px,
+    rgba(148, 120, 76, 0.035) 4px
+  );
 }
 
 .botanical-watermark {
   position: fixed;
   right: 12px;
   bottom: 8px;
-  width: 190px;
-  height: 190px;
+  width: 180px;
+  height: 180px;
   color: var(--border-strong);
-  opacity: 0.22;
+  opacity: 0.20;
   pointer-events: none;
   z-index: 0;
 }
 
-/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -132,24 +128,23 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 16px;
+  gap: 10px;
+  padding: 7px 14px;
   background: var(--bg-panel);
   border-bottom: 1.5px solid var(--border-hairline);
-  box-shadow: 0 2px 12px rgba(45, 34, 18, 0.04);
   flex-shrink: 0;
 }
 
 .brand-cluster {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   min-width: 0;
 }
 
 .chop-seal {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 6px;
   background: var(--cinnabar);
   color: #fff8ee;
@@ -159,10 +154,9 @@ body::before {
   place-items: center;
   text-align: center;
   font-family: var(--font-kaiti);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: 1px;
+  line-height: 1.06;
   flex-shrink: 0;
 }
 
@@ -173,24 +167,23 @@ body::before {
 .brand-heading-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .brand-titles h1 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 17.5px;
+  font-size: 16.5px;
   font-weight: 700;
-  letter-spacing: 0.4px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .version-pill {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
-  padding: 1px 7px;
+  padding: 1px 6px;
   border-radius: 999px;
   background: var(--amber-bg);
   color: var(--amber);
@@ -199,7 +192,7 @@ body::before {
 
 .brand-titles p {
   margin: 1px 0 0;
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -209,7 +202,7 @@ body::before {
 .toolbar-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
@@ -220,16 +213,16 @@ body::before {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 10px;
+  padding: 5px 9px;
   border-radius: 7px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-card);
   color: var(--ink-primary);
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   text-decoration: none;
-  transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
   white-space: nowrap;
 }
 
@@ -264,9 +257,9 @@ body::before {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 348px minmax(410px, 1fr) 368px;
-  gap: 12px;
-  padding: 10px 14px 12px;
+  grid-template-columns: 356px minmax(440px, 1fr) 354px;
+  gap: 10px;
+  padding: 8px 12px 10px;
 }
 
 .panel {
@@ -278,22 +271,21 @@ body::before {
   position: relative;
 }
 
-/* Classical inner book corner accent */
 .panel::after {
   content: "";
   position: absolute;
   inset: 4px;
-  border: 1px solid rgba(176, 136, 72, 0.12);
+  border: 1px solid rgba(176, 136, 72, 0.11);
   border-radius: 9px;
   pointer-events: none;
 }
 
-/* ================= LEFT CABINET ================= */
+/* ================= LEFT CABINET (中药百子柜) ================= */
 .left-cabinet {
   display: flex;
   flex-direction: column;
-  padding: 10px 11px;
-  gap: 9px;
+  padding: 9px 10px;
+  gap: 8px;
   overflow: hidden;
 }
 
@@ -301,6 +293,7 @@ body::before {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  gap: 5px;
 }
 
 .section-head {
@@ -313,15 +306,8 @@ body::before {
 .section-head h2 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--ink-primary);
-}
-
-.section-sub {
-  margin: 2px 0 6px;
-  font-size: 11px;
-  color: var(--ink-muted);
 }
 
 .mini-link-btn {
@@ -330,25 +316,26 @@ body::before {
   background: none;
   padding: 0;
   cursor: pointer;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--celadon);
   text-decoration: none;
+  white-space: nowrap;
 }
 .mini-link-btn:hover {
   text-decoration: underline;
 }
 
 .count-badge {
-  font-size: 10.5px;
-  padding: 1px 7px;
+  font-size: 10px;
+  padding: 1px 6px;
   border-radius: 999px;
   background: var(--bg-subtle);
   color: var(--ink-secondary);
   font-weight: 600;
 }
 
-/* 9+1 Constitution Selector Grid */
+/* 9+1 Constitution Chips */
 .constitution-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -358,24 +345,23 @@ body::before {
 .const-chip {
   appearance: none;
   cursor: pointer;
-  padding: 5px 3px;
-  border-radius: 7px;
+  padding: 4px 3px;
+  border-radius: 6px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-card);
   color: var(--ink-primary);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   text-align: center;
-  line-height: 1.2;
-  transition: all 0.14s ease;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: all 0.12s ease;
 }
 
 .const-chip.featured {
   grid-column: span 2;
-  border-color: rgba(192, 57, 43, 0.38);
+  border-color: rgba(192, 57, 43, 0.4);
 }
 
 .const-chip:hover {
@@ -387,16 +373,21 @@ body::before {
   background: var(--cinnabar);
   color: #fff9ef;
   border-color: var(--cinnabar);
-  box-shadow: 0 2px 8px rgba(192, 57, 43, 0.25);
 }
 
-/* 12 Viral & Classical Tea Presets */
+.constitution-block,
+.presets-block {
+  flex-shrink: 0;
+}
+
+/* 12 Compact Presets (2-Column Pill Strip) */
 .preset-strip {
-  margin-top: 5px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5px;
-  max-height: 124px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 4px;
+  max-height: 94px;
   overflow-y: auto;
   padding-right: 2px;
 }
@@ -405,15 +396,20 @@ body::before {
   appearance: none;
   cursor: pointer;
   text-align: left;
-  padding: 6px 8px;
-  border-radius: 8px;
+  min-width: 0;
+  min-height: 26px;
+  line-height: 1.3;
+  padding: 4px 7px;
+  border-radius: 7px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-card);
   color: var(--ink-primary);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  transition: all 0.14s ease;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.12s ease;
 }
 
 .preset-card:hover {
@@ -424,71 +420,56 @@ body::before {
 .preset-card.active {
   border-color: var(--celadon);
   background: var(--celadon-bg);
+  color: var(--celadon);
 }
 
 .preset-card.trap.active {
   border-color: var(--cinnabar);
   background: var(--cinnabar-bg);
+  color: var(--cinnabar);
 }
 
-.preset-card-title {
-  font-size: 11.5px;
-  font-weight: 700;
-  line-height: 1.25;
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.preset-card-tag {
-  font-size: 10px;
-  color: var(--ink-muted);
-}
-
-/* 64 Botanicals Drawer */
+/* 2-Column Tactile 中药百子柜 Apothecary Drawer Grid (18+ Visible at Once, Zero Paragraph Bloat!) */
 .drawer-block {
   flex: 1;
   min-height: 0;
 }
 
 .drawer-controls {
-  margin: 5px 0 6px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .search-input {
   width: 100%;
-  padding: 6px 10px;
+  padding: 5px 9px;
   border-radius: 7px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-card);
   color: var(--ink-primary);
-  font-size: 12px;
+  font-size: 11.5px;
   outline: none;
 }
-
 .search-input:focus {
   border-color: var(--celadon);
 }
 
 .filter-tabs {
   display: flex;
-  gap: 4px;
+  gap: 3px;
   flex-wrap: wrap;
 }
 
 .filter-tab {
   appearance: none;
   cursor: pointer;
-  padding: 3px 8px;
+  padding: 2px 7px;
   border-radius: 999px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-card);
   color: var(--ink-secondary);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
 }
 
@@ -502,62 +483,72 @@ body::before {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-right: 3px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  align-content: start;
+  padding-right: 2px;
 }
 
-.herb-row {
+.herb-tile {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 7px 9px;
-  border-radius: 8px;
+  gap: 4px;
+  padding: 5px 6px;
+  border-radius: 7px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-card);
-  transition: border-color 0.14s ease, background 0.14s ease;
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
 }
 
-.herb-row:hover {
+.herb-tile:active {
+  cursor: grabbing;
+}
+
+.herb-tile:hover {
   border-color: var(--border-strong);
   background: var(--bg-card-hover);
 }
 
-.herb-row.in-pot {
+.herb-tile.in-pot {
   border-color: var(--celadon);
   background: var(--celadon-bg);
 }
 
-.herb-info {
+.herb-tile-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   min-width: 0;
   flex: 1;
 }
 
-.herb-title-line {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+.herb-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
-.herb-name-zh {
+.herb-tile-name {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 13.5px;
-}
-
-.herb-name-en {
-  font-size: 11px;
-  color: var(--ink-muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .qi-tag {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 999px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .qi-tag.warm {
@@ -573,111 +564,149 @@ body::before {
   color: var(--amber);
 }
 
-.herb-desc {
-  margin: 2px 0 0;
-  font-size: 11px;
-  color: var(--ink-secondary);
-  line-height: 1.35;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.herb-tile-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
 }
 
-.toss-btn {
+.herb-info-btn {
+  appearance: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--ink-muted);
+  font-size: 10.5px;
+  padding: 1px 3px;
+  border-radius: 4px;
+}
+.herb-info-btn:hover {
+  color: var(--ink-primary);
+  background: var(--bg-subtle);
+}
+
+.toss-mini-btn {
   appearance: none;
   cursor: pointer;
-  flex-shrink: 0;
-  padding: 5px 9px;
-  border-radius: 7px;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 5px;
   border: 1px solid var(--celadon);
   background: transparent;
   color: var(--celadon);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 700;
-  transition: all 0.14s ease;
+  line-height: 1;
 }
 
-.toss-btn:hover {
+.toss-mini-btn:hover,
+.toss-mini-btn.active {
   background: var(--celadon);
   color: #fff9ef;
 }
 
-.toss-btn.active {
-  background: var(--celadon);
-  color: #fff9ef;
-}
-
-/* ================= CENTER STAGE ================= */
+/* ================= CENTER STAGE (20% LARGER COMPASS + BREWING SLIDER) ================= */
 .center-stage {
   display: flex;
   flex-direction: column;
-  padding: 10px 12px;
-  gap: 6px;
+  padding: 8px 11px;
+  gap: 5px;
   overflow: hidden;
 }
 
-.solar-banner {
-  padding: 7px 10px;
-  border-radius: 9px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-hairline);
-  flex-shrink: 0;
-}
-
-.solar-banner-main {
+.solar-strip-bar {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
-.solar-seal {
-  padding: 4px 8px;
-  border-radius: 6px;
+.solar-pill-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.solar-compact-pill {
+  appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  max-width: 100%;
+}
+
+.solar-compact-pill:hover {
+  border-color: var(--border-strong);
+}
+
+.solar-pill-seal {
+  padding: 2px 7px;
+  border-radius: 999px;
   background: var(--cinnabar);
   color: #fff8ee;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 14px;
-  flex-shrink: 0;
-}
-
-.solar-copy {
-  min-width: 0;
-  flex: 1;
-}
-
-.solar-title-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 12.5px;
-}
-
-.solar-climate-pill {
-  font-size: 11px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--bg-card);
-  color: var(--ink-secondary);
-  border: 1px solid var(--border-hairline);
-}
-
-.solar-copy p {
-  margin: 2px 0 0;
   font-size: 11.5px;
-  color: var(--ink-secondary);
-  line-height: 1.35;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+}
+
+.solar-compact-pill .caret {
+  color: var(--ink-muted);
+  font-size: 10px;
+}
+
+.mini-reset-pill {
+  appearance: none;
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--celadon);
+  background: var(--celadon-bg);
+  color: var(--celadon);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.tactile-micro-hint {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.solar-popover {
+  position: absolute;
+  top: 34px;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-soft);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.solar-popover p {
+  margin: 0;
 }
 
 .compass-viewport {
   flex: 1;
-  min-height: 290px;
+  min-height: 330px;
   position: relative;
   display: flex;
   align-items: center;
@@ -688,131 +717,128 @@ body::before {
   display: block;
 }
 
-.compass-hint {
-  margin: 0;
-  text-align: center;
-  font-size: 11px;
-  color: var(--ink-muted);
-  flex-shrink: 0;
-}
-
-/* Active Brewing Vessel Bar */
+/* Active Brewing Vessel Dock + Interactive Flame Slider */
 .vessel-dock {
   flex-shrink: 0;
   background: var(--bg-subtle);
   border: 1px solid var(--border-hairline);
   border-radius: 9px;
-  padding: 8px 10px;
+  padding: 6px 9px;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.vessel-head {
+.brewing-flame-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fire-mode-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  border: 1px solid rgba(197, 139, 42, 0.35);
+  white-space: nowrap;
+}
+
+.flame-slider-track {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flame-end-lbl {
+  font-size: 10px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.brew-slider {
+  flex: 1;
+  height: 5px;
+  cursor: pointer;
+  accent-color: var(--cinnabar);
+}
+
+.extraction-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-hairline);
+  white-space: nowrap;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.extraction-pill.warn {
+  background: var(--cinnabar-bg);
+  color: var(--cinnabar);
+  border-color: rgba(192, 57, 43, 0.42);
+}
+
+.extraction-pill.under {
+  background: var(--celadon-bg);
+  color: var(--celadon);
+  border-color: rgba(40, 114, 113, 0.38);
+}
+
+.vessel-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-.vessel-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.soup-cup {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 2px solid var(--border-strong);
-  display: inline-block;
-}
-
-.vessel-head h3 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 13px;
-}
-
-.vessel-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink-secondary);
-}
-
-.mini-danger-btn {
-  appearance: none;
-  cursor: pointer;
-  border: 1px solid rgba(192, 57, 43, 0.35);
-  background: transparent;
-  color: var(--cinnabar);
-  border-radius: 5px;
-  padding: 2px 7px;
-  font-size: 11px;
-  font-weight: 600;
-}
-.mini-danger-btn:hover {
-  background: var(--cinnabar-bg);
-}
-
 .vessel-items {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-  gap: 6px;
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
 }
 
 .pot-chip {
   background: var(--bg-card);
   border: 1px solid var(--border-hairline);
-  border-radius: 8px;
-  padding: 5px 7px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.pot-chip-top {
-  display: flex;
+  border-radius: 7px;
+  padding: 3px 6px;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  font-size: 12px;
-  font-weight: 700;
+  gap: 5px;
+  font-size: 11.5px;
 }
 
-.pot-remove {
-  appearance: none;
-  border: none;
-  background: none;
-  cursor: pointer;
-  color: var(--ink-muted);
-  font-size: 14px;
-  line-height: 1;
-  padding: 0 3px;
-}
-.pot-remove:hover {
-  color: var(--cinnabar);
+.pot-chip-name {
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .gram-steps {
-  display: flex;
-  gap: 3px;
+  display: inline-flex;
+  gap: 2px;
 }
 
 .gram-btn {
   appearance: none;
   cursor: pointer;
-  flex: 1;
-  padding: 2px 0;
+  padding: 1px 4px;
   border-radius: 4px;
   border: 1px solid var(--border-hairline);
   background: transparent;
   color: var(--ink-secondary);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
 }
 
@@ -822,11 +848,58 @@ body::before {
   border-color: var(--amber);
 }
 
-/* ================= RIGHT DOSSIER ================= */
+.pot-remove {
+  appearance: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 2px;
+}
+.pot-remove:hover {
+  color: var(--cinnabar);
+}
+
+.vessel-side-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+}
+
+.soup-cup {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  display: inline-block;
+}
+
+.mini-danger-btn {
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid rgba(192, 57, 43, 0.35);
+  background: transparent;
+  color: var(--cinnabar);
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.mini-danger-btn:hover {
+  background: var(--cinnabar-bg);
+}
+
+/* ================= RIGHT DOSSIER (VISUAL METERS & CHIPS OVER PROSE!) ================= */
 .right-dossier {
   display: flex;
   flex-direction: column;
-  padding: 10px 12px;
+  padding: 9px 11px;
   overflow: hidden;
 }
 
@@ -836,12 +909,12 @@ body::before {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-right: 3px;
+  gap: 9px;
+  padding-right: 2px;
 }
 
 .harmony-pill {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   padding: 2px 9px;
   border-radius: 999px;
@@ -859,13 +932,13 @@ body::before {
 }
 
 .diagnosis-card {
-  padding: 11px 12px;
+  padding: 10px 11px;
   border-radius: 10px;
   border: 1.5px solid var(--celadon);
   background: var(--celadon-bg);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
 }
 
 .diagnosis-card[data-status="fire-trap"],
@@ -885,31 +958,110 @@ body::before {
 .diagnosis-header h3 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 14.5px;
-  line-height: 1.3;
+  font-size: 13.5px;
+  line-height: 1.25;
 }
 
-.diagnosis-body {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.52;
-  color: var(--ink-primary);
+/* Visual Three-Jiao Balance Meters */
+.jiao-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 7px 9px;
 }
 
-.preset-story-note {
-  margin: 0;
-  padding-top: 6px;
-  border-top: 1px dashed var(--border-strong);
-  font-size: 11.5px;
-  line-height: 1.45;
+.jiao-meter-row {
+  display: grid;
+  grid-template-columns: 74px 1fr 62px;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+}
+
+.jiao-lbl {
+  font-weight: 700;
   color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.jiao-track {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(40, 114, 113, 0.35) 0%, rgba(92, 122, 78, 0.25) 50%, rgba(192, 57, 43, 0.38) 100%);
+}
+
+.jiao-mid-tick {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 1.5px;
+  background: var(--border-strong);
+}
+
+.jiao-thumb {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--bg-card);
+  transition: left 0.28s ease;
+}
+
+.jiao-val {
+  text-align: right;
+  font-weight: 700;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+/* Visual Counterweight Diff Chips */
+.counterweight-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cw-chip {
+  appearance: none;
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-card);
+  transition: transform 0.12s ease;
+}
+
+.cw-chip:hover {
+  transform: translateY(-1px);
+}
+
+.cw-chip.remove {
+  color: var(--cinnabar);
+  border-color: rgba(192, 57, 43, 0.4);
+}
+.cw-chip.add {
+  color: var(--celadon);
+  border-color: rgba(40, 114, 113, 0.45);
+}
+.cw-chip.adjust {
+  color: var(--amber);
+  border-color: rgba(197, 139, 42, 0.45);
 }
 
 .rebalance-cta {
   appearance: none;
   cursor: pointer;
   width: 100%;
-  padding: 9px 12px;
+  padding: 8px 12px;
   border-radius: 8px;
   border: none;
   background: linear-gradient(135deg, #c0392b 0%, #b56527 100%);
@@ -917,8 +1069,8 @@ body::before {
   font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(192, 57, 43, 0.25);
-  transition: transform 0.14s ease, opacity 0.14s ease;
+  box-shadow: 0 3px 10px rgba(192, 57, 43, 0.24);
+  transition: transform 0.12s ease, opacity 0.12s ease;
 }
 
 .rebalance-cta:hover {
@@ -926,26 +1078,53 @@ body::before {
   opacity: 0.96;
 }
 
-.rebalance-sub {
-  margin: 0;
+/* Collapsible <details> for TCM mechanistic prose */
+.tcm-details {
   font-size: 11px;
   color: var(--ink-secondary);
 }
 
+.tcm-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  user-select: none;
+  color: var(--ink-secondary);
+}
+
+.tcm-details-body {
+  margin-top: 6px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  line-height: 1.48;
+}
+
+.tcm-details-body p {
+  margin: 0;
+}
+.tcm-details-body p + p {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--border-hairline);
+}
+
+/* 4-Axis Compact Metrics */
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 6px;
+  gap: 5px;
 }
 
 .metric-tile {
-  padding: 7px 9px;
-  border-radius: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
   background: var(--bg-card);
   border: 1px solid var(--border-hairline);
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
 }
 
 .metric-label {
@@ -954,22 +1133,20 @@ body::before {
 }
 
 .metric-value {
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
-  color: var(--ink-primary);
 }
 
 .dossier-section {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .dossier-section h4 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 12.5px;
-  color: var(--ink-primary);
+  font-size: 12px;
 }
 
 .sub-head {
@@ -981,19 +1158,19 @@ body::before {
 .physio-flags {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
 }
 
 .flag-chip {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border-radius: 7px;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 6px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-card);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
 }
 
@@ -1002,82 +1179,63 @@ body::before {
   accent-color: var(--cinnabar);
 }
 
-.safety-list {
+/* Compact Safety Badge Pills */
+.safety-pills {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
-.safety-item {
-  padding: 8px 10px;
-  border-radius: 8px;
-  border-left: 3.5px solid var(--amber);
+.safety-pill {
+  padding: 5px 8px;
+  border-radius: 7px;
+  border-left: 3px solid var(--amber);
   background: var(--bg-card);
-  font-size: 11.5px;
-  line-height: 1.45;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.safety-item.danger {
+.safety-pill.danger {
   border-left-color: var(--cinnabar);
   background: var(--cinnabar-bg);
+  color: var(--cinnabar);
 }
 
-.safety-item.info {
+.safety-pill.info {
   border-left-color: var(--celadon);
 }
 
-.safety-item strong {
-  display: block;
-  margin-bottom: 2px;
-}
-
 .safety-ok {
-  padding: 7px 10px;
-  border-radius: 8px;
+  padding: 5px 8px;
+  border-radius: 7px;
   background: var(--moss-bg);
   color: var(--moss);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
 }
 
-.brewing-box {
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-hairline);
-  font-size: 11.5px;
-  line-height: 1.48;
-}
-
-.brewing-box p {
-  margin: 0;
-}
-.brewing-box p + p {
-  margin-top: 5px;
-  padding-top: 5px;
-  border-top: 1px dashed var(--border-hairline);
-  color: var(--ink-secondary);
-}
-
-/* Sister Project GuanXue Acupoint Synergy Cards */
+/* Sister Project GuanXue Acupoint Synergy Pills */
 .acupoint-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
 }
 
 .acupoint-card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 4px;
-  padding: 8px 9px;
-  border-radius: 8px;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 7px;
   background: var(--bg-card);
   border: 1px solid rgba(40, 114, 113, 0.35);
   text-decoration: none;
   color: var(--ink-primary);
-  transition: transform 0.14s ease, background 0.14s ease;
+  transition: transform 0.12s ease, background 0.12s ease;
 }
 
 .acupoint-card:hover {
@@ -1090,38 +1248,40 @@ body::before {
   align-items: center;
   justify-content: space-between;
   font-weight: 700;
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--celadon);
 }
 
 .acupoint-card p {
   margin: 0;
-  font-size: 11px;
-  line-height: 1.38;
+  font-size: 10px;
   color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .disclaimer-foot {
-  margin: 2px 0 0;
-  font-size: 10.5px;
-  line-height: 1.4;
+  margin: 0;
+  font-size: 10px;
   color: var(--ink-muted);
 }
 
 /* ================= MODALS & TOAST ================= */
 .toast {
   position: fixed;
-  bottom: 20px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 60;
-  padding: 9px 18px;
+  padding: 8px 16px;
   border-radius: 999px;
   background: var(--ink-primary);
   color: var(--bg-page);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  max-width: 90vw;
 }
 
 .modal-backdrop {
@@ -1162,7 +1322,7 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 13px 18px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--border-hairline);
   background: var(--bg-panel);
 }
@@ -1170,7 +1330,7 @@ body::before {
 .modal-header h3 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 16.5px;
+  font-size: 16px;
 }
 
 .modal-close {
@@ -1184,17 +1344,17 @@ body::before {
 }
 
 .modal-body {
-  padding: 16px 18px;
+  padding: 15px 16px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .q-block {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
 .q-block h4 {
@@ -1206,7 +1366,7 @@ body::before {
   appearance: none;
   cursor: pointer;
   text-align: left;
-  padding: 9px 12px;
+  padding: 8px 11px;
   border-radius: 8px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-card);
@@ -1236,13 +1396,13 @@ body::before {
 }
 
 .result-banner {
-  padding: 12px 14px;
+  padding: 11px 13px;
   border-radius: 10px;
   border: 1.5px solid var(--celadon);
   background: var(--celadon-bg);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .wizard-grid {
@@ -1259,8 +1419,7 @@ body::before {
 }
 
 .wizard-field input,
-.wizard-field select,
-.wizard-field textarea {
+.wizard-field select {
   padding: 7px 9px;
   border-radius: 7px;
   border: 1px solid var(--border-hairline);
@@ -1272,13 +1431,13 @@ body::before {
 
 .json-preview {
   margin: 0;
-  padding: 12px;
+  padding: 11px;
   border-radius: 8px;
   background: #1b1713;
   color: #efe6d5;
   font-size: 12px;
   overflow-x: auto;
-  max-height: 190px;
+  max-height: 180px;
 }
 
 .wizard-actions {
@@ -1306,7 +1465,7 @@ body::before {
     overflow: visible;
   }
   .herb-drawer-list {
-    max-height: 320px;
+    max-height: 310px;
   }
   .compass-viewport {
     height: 390px;

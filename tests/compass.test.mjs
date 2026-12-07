@@ -13,9 +13,11 @@ import {
   TEA_PRESETS,
   botanicals,
   constitutions,
+  evaluateBrewingExtraction,
   evaluateSafetyAlerts,
   evaluateTeaFormula,
   getBotanical,
+  getHerbExtractionProfile,
   getPreset,
   parsePotParam,
   presets,
@@ -199,4 +201,58 @@ test('URL pot param parser, serializer, presets, quick check & GuanXue deep link
   for (const qz of TEA_PAIRING_QUIZZES) {
     assert.equal(qz.options.filter((o) => o.correct).length, 1);
   }
+});
+
+test('v1.2.0 Brewing Flame & Simmer Extraction Physics (3 min <-> 45 min) + Counterweight Diff Chips', () => {
+  assert.equal(getHerbExtractionProfile('bohe'), 'volatile');
+  assert.equal(getHerbExtractionProfile('huangqi'), 'dense');
+  assert.equal(getHerbExtractionProfile('chenpi'), 'medium');
+
+  const mixedPot = [
+    { id: 'huangqi', grams: 10 },
+    { id: 'bohe', grams: 3 },
+    { id: 'meiguihua', grams: 5 }
+  ];
+
+  // Quick 5-min steep: volatile aroma at 100%, dense root under-extracted
+  const quickSteep = evaluateBrewingExtraction(mixedPot, 5);
+  assert.equal(quickSteep.fireMode.id, 'steep');
+  assert.equal(quickSteep.volatileWarning, false);
+  assert.equal(quickSteep.underbrewWarning, true);
+  assert.ok(quickSteep.soupRichness < 0.4);
+
+  // Long 35-min decoction: triggers volatile oil loss warning on Peppermint & Rose, while Astragalus reaches >90%
+  const longSimmer = evaluateBrewingExtraction(mixedPot, 35);
+  assert.equal(longSimmer.fireMode.id, 'decoct');
+  assert.equal(longSimmer.volatileWarning, true);
+  assert.ok(longSimmer.bannerZh.includes('挥发油散失'));
+  const hqItem = longSimmer.items.find((i) => i.id === 'huangqi');
+  const boheItem = longSimmer.items.find((i) => i.id === 'bohe');
+  assert.ok(hqItem.extractionPct >= 90);
+  assert.equal(boheItem.status, 'overboiled');
+  assert.ok(longSimmer.soupRichness > 0.8);
+
+  // Counterweight structured diff chips & seasonal sweet-spot shift
+  const suggestion = suggestCounterweights(
+    [
+      { id: 'huangqi', grams: 10 },
+      { id: 'hongzao', grams: 10 },
+      { id: 'guiyuan', grams: 8 }
+    ],
+    'upper-heat-lower-cold'
+  );
+  assert.ok(Array.isArray(suggestion.chips) && suggestion.chips.length >= 3);
+  assert.ok(suggestion.chips.some((c) => c.type === 'remove' && c.id === 'guiyuan'));
+  assert.ok(suggestion.chips.some((c) => c.type === 'add' && c.id === 'maidong'));
+
+  const summerEval = evaluateTeaFormula([{ id: 'maidong', grams: 6 }], 'balanced', {
+    solarTermId: 'xiazhi',
+    brewMinutes: 15
+  });
+  const winterEval = evaluateTeaFormula([{ id: 'maidong', grams: 6 }], 'balanced', {
+    solarTermId: 'daxue',
+    brewMinutes: 30
+  });
+  assert.ok(winterEval.effectiveIdealQiRange[0] > summerEval.effectiveIdealQiRange[0]);
+  assert.ok(winterEval.brewing.soupRichness > summerEval.brewing.soupRichness);
 });

@@ -39,11 +39,11 @@ Millions of people copy trending herbal wellness teas from social media (*Astrag
 
 ## ✨ Key Features
 
-- 🧭 **Celestial Multi-Axis Alchemy Compass (High-DPI HTML5 Canvas)**
-  - **Outer Ring**: **24 Solar Terms (`二十四节气`)** calendar-synced wheel with seasonal tea guidance.
-  - **Upper & Lower Arcs**: **Four-Qi Thermal Needle (`Great Cold -5 ⟷ Neutral 0 ⟷ Great Heat +5`)** overlaid with your constitution’s ideal sweet-spot + **Moistening vs Damp-Drying Gauge**.
-  - **Middle Ring**: **Wu Xing Five-Flavors Pentagon Radar (`Sour · Bitter · Sweet · Pungent · Salty`)** & orbiting herb medallions.
-  - **Inner Sanctuary**: **Three-Jiao《内景图》Body Silhouette (`Upper · Middle · Lower Jiao`)** + shimmering brewed tea-soup pigmentation & ascending/descending (`升降浮沉`) Qi particle currents.
+- 🧭 **Tactile Drag-to-Pot & Wooden Astrolabe Alchemy Compass (High-DPI HTML5 Canvas)**
+  - **Compact 2-Column Apothecary Drawer Grid**: Zero wall-of-text fatigue (18+ herbs visible at once)—drag any botanical tile straight into the celadon teapot for concentric tea-ripples & synthesized Web Audio porcelain chimes; click/scroll orbiting herb medallions to step grams (`3g → 15g`) or flick outward to remove.
+  - **Spin-to-Scrub 24-Solar-Term Wheel**: Grab and rotate the outer astrolabe ring continuously through `Start of Spring → Summer Solstice → Major Snow`, watching the seasonal sweet-spot arc glide live.
+  - **🔥 Interactive Brewing Flame Slider (`3 min Quick Steep ⟷ 45 min Deep Decoction`)**: Simulates real-time tea-soup pigmentation, steam density, and extraction kinetics—flashing `💨 Volatile Oils Lost — Add Late!` past `20 min` for delicate flowers/leaves (`Peppermint / Rose / Perilla`) while extracting dense roots/beans (`Astragalus / Ophiopogon / Poria`) at `25–35 min`.
+  - **Visual Three-Jiao Balance Meters & Counterweight Chips**: Scannable thermal sliders (`Upper · Middle · Lower Jiao`) and clickable diff pills (`− Longan` · `+ Ophiopogon 6g` · `+ Citrus Peel 3g`).
 - ⚖️ **1-Click Smart Rebalance (`suggestCounterweights`)**
   - Diagnoses *Upper-Jiao Fire Traps*, *Cold Spleen Damage*, *Cloying Damp Overload*, and *Yin Scorching*, then rebalances gram weights and counter-herbs in a single click.
 - 🛡️ **Hard Classical Contraindication & Safety Engine**
