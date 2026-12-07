@@ -191,7 +191,7 @@ test('URL pot param parser, serializer, presets, quick check & GuanXue deep link
   const check = scoreQuickConstitutionCheck([0, 0, 0]);
   assert.equal(check.primary.id, 'upper-heat-lower-cold');
 
-  // GuanXue deep links point to https://aicuc.github.io/3d-acupoint-atlas/?point=...
+  // GuanXue deep links point to https://xuewei.hicuc.com/?point=...
   const ev = evaluateTeaFormula([{ id: 'maidong', grams: 6 }], 'upper-heat-lower-cold');
   assert.equal(ev.acupoints.length, 2);
   assert.ok(ev.acupoints[0].url.startsWith(`${ACUPOINT_ATLAS_BASE}?point=`));

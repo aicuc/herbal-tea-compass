@@ -281,7 +281,7 @@ export function renderRecipeScrollDataUrl(evaluation, options = {}) {
   ctx.fillStyle = '#22302a';
   ctx.font = '600 21px "PingFang SC", sans-serif';
   ctx.fillText(
-    '🌐 Interactive Compass: https://aicuc.github.io/herbal-tea-compass/',
+    '🌐 Interactive Compass: https://guancao.hicuc.com/',
     96,
     H - 92
   );

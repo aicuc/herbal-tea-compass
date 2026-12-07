@@ -5,7 +5,7 @@
 
 [**🇨🇳 简体中文**](./README.md) · [**🇺🇸 English**](./README.en.md)
 
-[![Live Demo](https://img.shields.io/badge/🌐_在线交互罗盘-Live_Demo-287271?style=for-the-badge)](https://aicuc.github.io/herbal-tea-compass/)
+[![Live Demo](https://img.shields.io/badge/🌐_在线交互罗盘-Live_Demo-287271?style=for-the-badge)](https://guancao.hicuc.com/)
 [![GitHub Stars](https://img.shields.io/github/stars/aicuc/herbal-tea-compass?style=for-the-badge&logo=github&color=c58b2a)](https://github.com/aicuc/herbal-tea-compass/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/aicuc/herbal-tea-compass?style=for-the-badge&logo=github&color=c0392b)](https://github.com/aicuc/herbal-tea-compass/network/members)
 [![CI](https://img.shields.io/github/actions/workflow/status/aicuc/herbal-tea-compass/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/aicuc/herbal-tea-compass/actions/workflows/ci.yml)
@@ -14,7 +14,7 @@
 **为什么网红「黄芪苹果红枣桂圆水」别人喝了气色好，你连喝两天却满脸爆痘、口腔溃疡、嗓子冒烟？**  
 *融合宋明《本草纲目》手工宣纸青瓷美学与多轴物理模拟的零依赖开源食养配伍罗盘、双语药食同源数据集与可嵌入 `<herbal-tea-compass>` Web Component。*
 
-[**👉 立即打开在线互动罗盘 (Live Demo)**](https://aicuc.github.io/herbal-tea-compass/) · [**🧩 Web Component 嵌入示例**](https://aicuc.github.io/herbal-tea-compass/examples/embed-demo.html) · [**🤝 零代码贡献茶方 (Good First Issues)**](https://github.com/aicuc/herbal-tea-compass/issues/new/choose)
+[**👉 立即打开在线互动罗盘 (Live Demo)**](https://guancao.hicuc.com/) · [**🧩 Web Component 嵌入示例**](https://guancao.hicuc.com/examples/embed-demo.html) · [**🤝 零代码贡献茶方 (Good First Issues)**](https://github.com/aicuc/herbal-tea-compass/issues/new/choose)
 
 </div>
 
@@ -132,13 +132,13 @@ npm pack --dry-run   # 预检 npm 发布包结构
 
 | 项目 | 垂直领域 | 在线交互预览 | GitHub 仓库 |
 | :--- | :--- | :--- | :--- |
-| **🏺 观穴 GuanXue** | 3D 东方人体经络穴位与《人纪》骨度取穴图谱 | [在线体验](https://aicuc.github.io/3d-acupoint-atlas/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
-| **🎯 观筋 GuanJin** | 3D 肌筋膜激痛点与牵涉痛反查图谱 | [在线体验](https://aicuc.github.io/trigger-point-atlas/) | [aicuc/trigger-point-atlas](https://github.com/aicuc/trigger-point-atlas) |
-| **🍵 观草 GuanCao** | 东方节气食养与「体质寒热 × 养生茶配伍」互动罗盘 | [在线体验](https://aicuc.github.io/herbal-tea-compass/) | [aicuc/herbal-tea-compass](https://github.com/aicuc/herbal-tea-compass) |
-| **🏯 观构 GuanGou** | 3D 东方古建斗拱榫卯与屋顶规制爆炸拆解图谱 | [在线体验](https://aicuc.github.io/dougong-3d-atlas/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
-| **🚨 破门 PoMen** | 3D 新能源车断电机械开门与破窗逃生图谱 | [在线体验](https://aicuc.github.io/ev-escape-atlas/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
-| **🏠 透壁 TouBi** | 3D 房屋隐蔽工程与反味/漏水/串串房排查沙盘 | [在线体验](https://aicuc.github.io/home-xray-lab/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
-| **💊 辨药 BianYao** | 家庭药箱混吃冲突与中成药隐形西药雷达 | [在线体验](https://aicuc.github.io/otc-conflict-radar/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
+| **🏺 观穴 GuanXue** | 3D 东方人体经络穴位与《人纪》骨度取穴图谱 | [在线体验](https://xuewei.hicuc.com/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
+| **🎯 观筋 GuanJin** | 3D 肌筋膜激痛点与牵涉痛反查图谱 | [在线体验](https://guantong.hicuc.com/) | [aicuc/trigger-point-atlas](https://github.com/aicuc/trigger-point-atlas) |
+| **🍵 观草 GuanCao** | 东方节气食养与「体质寒热 × 养生茶配伍」互动罗盘 | [在线体验](https://guancao.hicuc.com/) | [aicuc/herbal-tea-compass](https://github.com/aicuc/herbal-tea-compass) |
+| **🏯 观构 GuanGou** | 3D 东方古建斗拱榫卯与屋顶规制爆炸拆解图谱 | [在线体验](https://guangou.hicuc.com/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
+| **🚨 破门 PoMen** | 3D 新能源车断电机械开门与破窗逃生图谱 | [在线体验](https://pomen.hicuc.com/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
+| **🏠 透壁 TouBi** | 3D 房屋隐蔽工程与反味/漏水/串串房排查沙盘 | [在线体验](https://toubi.hicuc.com/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
+| **💊 辨药 BianYao** | 家庭药箱混吃冲突与中成药隐形西药雷达 | [在线体验](https://bianyao.hicuc.com/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
 
 ---
 

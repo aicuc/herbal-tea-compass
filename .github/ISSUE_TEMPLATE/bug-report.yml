@@ -14,7 +14,7 @@ body:
     id: share_url
     attributes:
       label: 复现茶方链接 · Shareable Brew URL
-      placeholder: https://aicuc.github.io/herbal-tea-compass/?pot=huangqi:10,maidong:6&const=upper-heat-lower-cold
+      placeholder: https://guancao.hicuc.com/?pot=huangqi:10,maidong:6&const=upper-heat-lower-cold
   - type: textarea
     id: env
     attributes:

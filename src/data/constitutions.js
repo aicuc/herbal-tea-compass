@@ -3,7 +3,7 @@
  * Includes deep links to sister project GuanXue (3d-acupoint-atlas).
  */
 
-export const ACUPOINT_ATLAS_BASE = 'https://aicuc.github.io/3d-acupoint-atlas/';
+export const ACUPOINT_ATLAS_BASE = 'https://xuewei.hicuc.com/';
 
 export function buildAcupointUrl(code) {
   return `${ACUPOINT_ATLAS_BASE}?point=${encodeURIComponent(code)}`;

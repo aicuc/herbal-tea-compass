@@ -5,7 +5,7 @@
 
 [**🇺🇸 English**](./README.en.md) · [**🇨🇳 简体中文**](./README.md)
 
-[![Live Demo](https://img.shields.io/badge/🌐_Interactive_Compass-Live_Demo-287271?style=for-the-badge)](https://aicuc.github.io/herbal-tea-compass/?lang=en)
+[![Live Demo](https://img.shields.io/badge/🌐_Interactive_Compass-Live_Demo-287271?style=for-the-badge)](https://guancao.hicuc.com/?lang=en)
 [![GitHub Stars](https://img.shields.io/github/stars/aicuc/herbal-tea-compass?style=for-the-badge&logo=github&color=c58b2a)](https://github.com/aicuc/herbal-tea-compass/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/aicuc/herbal-tea-compass?style=for-the-badge&logo=github&color=c0392b)](https://github.com/aicuc/herbal-tea-compass/network/members)
 [![CI](https://img.shields.io/github/actions/workflow/status/aicuc/herbal-tea-compass/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/aicuc/herbal-tea-compass/actions/workflows/ci.yml)
@@ -14,7 +14,7 @@
 **Why do viral “Astragalus + Jujube + Longan” herbal teas leave modern night-owls with acne, mouth ulcers, and sore throats?**  
 *A zero-dependency Ming-Song Xuan-paper & celadon interactive pairing simulator, 64-item bilingual Medicine-Food dataset, and installable `<herbal-tea-compass>` Web Component.*
 
-[**👉 Launch Interactive Compass (English)**](https://aicuc.github.io/herbal-tea-compass/?lang=en) · [**🧩 Web Component Embed Demo**](https://aicuc.github.io/herbal-tea-compass/examples/embed-demo.html) · [**🤝 Contribute a Recipe (Zero Code)**](https://github.com/aicuc/herbal-tea-compass/issues/new/choose)
+[**👉 Launch Interactive Compass (English)**](https://guancao.hicuc.com/?lang=en) · [**🧩 Web Component Embed Demo**](https://guancao.hicuc.com/examples/embed-demo.html) · [**🤝 Contribute a Recipe (Zero Code)**](https://github.com/aicuc/herbal-tea-compass/issues/new/choose)
 
 </div>
 
@@ -119,13 +119,13 @@ Explore and ⭐ **Star / Fork** our sister zero-dependency interactive Web Compo
 
 | Project | Domain | Live Demo | Repository |
 | :--- | :--- | :--- | :--- |
-| **🏺 GuanXue (观穴)** | 3D Oriental Acupoint, Meridian & Bone-Cun Locating Atlas | [Live Demo](https://aicuc.github.io/3d-acupoint-atlas/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
-| **🎯 GuanJin (观筋)** | 3D Myofascial Trigger Point & Referred Pain Atlas | [Live Demo](https://aicuc.github.io/trigger-point-atlas/) | [aicuc/trigger-point-atlas](https://github.com/aicuc/trigger-point-atlas) |
-| **🍵 GuanCao (观草)** | Oriental Botanical Tea Pairing, Thermal Balance & Solar-Term Compass | [Live Demo](https://aicuc.github.io/herbal-tea-compass/?lang=en) | [aicuc/herbal-tea-compass](https://github.com/aicuc/herbal-tea-compass) |
-| **🏯 GuanGou (观构)** | 3D Classical Dougong Bracket & Timber Architecture Exploded Atlas | [Live Demo](https://aicuc.github.io/dougong-3d-atlas/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
-| **🚨 PoMen (破门)** | 3D EV Power-Loss Mechanical Door Release & Escape Atlas | [Live Demo](https://aicuc.github.io/ev-escape-atlas/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
-| **🏠 TouBi (透壁)** | 3D Home Hidden Plumbing, Odor & Leak X-Ray Sandbox | [Live Demo](https://aicuc.github.io/home-xray-lab/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
-| **💊 BianYao (辨药)** | Household OTC Drug Conflict & Hidden Ingredient Radar | [Live Demo](https://aicuc.github.io/otc-conflict-radar/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
+| **🏺 GuanXue (观穴)** | 3D Oriental Acupoint, Meridian & Bone-Cun Locating Atlas | [Live Demo](https://xuewei.hicuc.com/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
+| **🎯 GuanJin (观筋)** | 3D Myofascial Trigger Point & Referred Pain Atlas | [Live Demo](https://guantong.hicuc.com/) | [aicuc/trigger-point-atlas](https://github.com/aicuc/trigger-point-atlas) |
+| **🍵 GuanCao (观草)** | Oriental Botanical Tea Pairing, Thermal Balance & Solar-Term Compass | [Live Demo](https://guancao.hicuc.com/?lang=en) | [aicuc/herbal-tea-compass](https://github.com/aicuc/herbal-tea-compass) |
+| **🏯 GuanGou (观构)** | 3D Classical Dougong Bracket & Timber Architecture Exploded Atlas | [Live Demo](https://guangou.hicuc.com/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
+| **🚨 PoMen (破门)** | 3D EV Power-Loss Mechanical Door Release & Escape Atlas | [Live Demo](https://pomen.hicuc.com/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
+| **🏠 TouBi (透壁)** | 3D Home Hidden Plumbing, Odor & Leak X-Ray Sandbox | [Live Demo](https://toubi.hicuc.com/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
+| **💊 BianYao (辨药)** | Household OTC Drug Conflict & Hidden Ingredient Radar | [Live Demo](https://bianyao.hicuc.com/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
 
 ---
 

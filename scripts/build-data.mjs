@@ -27,8 +27,8 @@ const payload = {
   titleZh: '观草 · 东方节气食养与体质寒热养生茶配伍互动罗盘',
   titleEn: 'GuanCao — Interactive Oriental Botanical Tea Pairing, Thermal Balance & 24-Solar-Term Apothecary Compass',
   repository: 'https://github.com/aicuc/herbal-tea-compass',
-  liveDemo: 'https://aicuc.github.io/herbal-tea-compass/',
-  sisterAcupointAtlas: 'https://aicuc.github.io/3d-acupoint-atlas/',
+  liveDemo: 'https://guancao.hicuc.com/',
+  sisterAcupointAtlas: 'https://xuewei.hicuc.com/',
   counts: {
     botanicals: BOTANICALS.length,
     constitutions: CONSTITUTIONS.length,
